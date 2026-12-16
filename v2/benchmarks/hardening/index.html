@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release and recovery · glTF loader</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/endurance.css">
+<script type="module" src="/endurance.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Release and recovery</h1>
+  <p>Run a compressed scene through repeated loads, interrupted decodes and releases.</p>
+  <nav><a href="/">Scene benchmarks</a><a href="/motion">Animations</a><a href="/compression">Compression</a><a href="/endurance/report/index.html">Test report</a></nav>
+</header>
+<main>
+  <div class="controls">
+    <label class="field grow">Scene<select id="model" disabled></select></label>
+    <label class="field">Cycles<select id="count"><option>10</option><option>50</option><option>100</option><option>500</option></select></label>
+    <button id="start" class="primary" disabled>Run test</button>
+    <button id="stop" disabled>Stop</button>
+    <button id="save" disabled>Export JSON</button>
+  </div>
+  <div class="summary"><p id="status" role="status">Checking local scenes…</p><span id="total"></span></div>
+  <progress max="1" value="0" aria-label="Completed cycles"></progress>
+  <div class="panels">
+    <figure>
+      <canvas width="480" height="320" aria-label="Last rendered frame before release"></canvas>
+      <figcaption id="caption">Snapshot before release</figcaption>
+    </figure>
+    <section>
+      <h2>Renderer resources</h2>
+      <table>
+      <thead><tr><th>Stage</th><th>Geometries</th><th>Textures</th></tr></thead>
+      <tbody>
+        <tr><th>Open</th><td id="baseG">–</td><td id="baseT">–</td></tr>
+        <tr><th>Loaded</th><td id="loadG">–</td><td id="loadT">–</td></tr>
+        <tr><th>Released</th><td id="freeG">–</td><td id="freeT">–</td></tr>
+      </tbody></table>
+      <dl><div><dt>Failures retried</dt><dd id="failed">–</dd></div><div><dt>Aborts retried</dt><dd id="aborted">–</dd></div></dl>
+      <p id="renderer"></p>
+    </section>
+  </div>
+  <p id="details"></p>
+  <p id="prepare" hidden>For the animated scenes, run <code>bun run characters:prepare</code> from <code>v2</code>, then reload this page.</p>
+  <details>
+    <summary>What each cycle checks</summary>
+    <p>Two callers request the same branch. After mounting, the test samples a pose, detaches the branch, remounts it without a download and releases it. Each reload must create a fresh object. The first two cycles in each group of four inject a failure and a cancellation after decode, then retry.</p>
+    <p>The picture is a saved frame. The test releases the actual branch after each cycle and compares renderer counts with the open scene. The automated hardware run also checks weak references before and after resetting WebGL bindings. Browser resource counts alone cannot establish heap or GPU memory use.</p>
+  </details>
+</main></body></html>

@@ -1,0 +1,148 @@
+{
+  "source": "/fixtures/vehicle/vehicle.gltf",
+  "encoders": {
+    "draco3dgltf": "1.5.9",
+    "meshoptimizer": "1.1.1",
+    "@gpu-tex-enc/basis": "1.16.4"
+  },
+  "variants": {
+    "draco": {
+      "url": "/extensions/fixtures/draco/vehicle.gltf",
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ],
+      "resources": [
+        {
+          "uri": "geometry/body.drc",
+          "encoding": "KHR_draco_mesh_compression",
+          "branch": "Body",
+          "rawBytes": 840,
+          "bytes": 212,
+          "sha256": "c5276941431c611f9d65322a93dea3eab92d69e4b6e8e5fac259b05f7019d10e"
+        },
+        {
+          "uri": "branches/interior/interior.drc",
+          "encoding": "KHR_draco_mesh_compression",
+          "branch": "Interior",
+          "rawBytes": 840,
+          "bytes": 212,
+          "sha256": "4c45797596d1802d0ba82f438ff6b4ca9b3e471f4172be6ed100e1920af4ffc5"
+        },
+        {
+          "uri": "branches/interior/textures/interior.png",
+          "encoding": "none",
+          "branch": "Interior",
+          "rawBytes": 220,
+          "bytes": 220,
+          "sha256": "0da597ed50de5d29daa59bec4b2f57aee992668484e3fd96bbae14d248b5891d"
+        }
+      ]
+    },
+    "meshopt": {
+      "url": "/extensions/fixtures/meshopt/vehicle.gltf",
+      "extensions": [
+        "EXT_meshopt_compression"
+      ],
+      "resources": [
+        {
+          "uri": "geometry/body.bin",
+          "encoding": "none",
+          "branch": "Body",
+          "rawBytes": 840,
+          "bytes": 840,
+          "sha256": "ce520e7b0461bc888bb12cf49cb6748f21710b1f912a0eb82377e74ad8f2507e"
+        },
+        {
+          "uri": "branches/interior/interior.bin",
+          "encoding": "EXT_meshopt_compression",
+          "branch": "Interior",
+          "rawBytes": 840,
+          "bytes": 340,
+          "sha256": "d4904803eb56cb00f54f485255206b712265b6f5fcc7cab7942f66d752a3c3ab"
+        },
+        {
+          "uri": "branches/interior/textures/interior.png",
+          "encoding": "none",
+          "branch": "Interior",
+          "rawBytes": 220,
+          "bytes": 220,
+          "sha256": "0da597ed50de5d29daa59bec4b2f57aee992668484e3fd96bbae14d248b5891d"
+        }
+      ]
+    },
+    "ktx2": {
+      "url": "/extensions/fixtures/ktx2/vehicle.gltf",
+      "extensions": [
+        "KHR_texture_basisu"
+      ],
+      "resources": [
+        {
+          "uri": "geometry/body.bin",
+          "encoding": "none",
+          "branch": "Body",
+          "rawBytes": 840,
+          "bytes": 840,
+          "sha256": "ce520e7b0461bc888bb12cf49cb6748f21710b1f912a0eb82377e74ad8f2507e"
+        },
+        {
+          "uri": "branches/interior/interior.bin",
+          "encoding": "none",
+          "branch": "Interior",
+          "rawBytes": 840,
+          "bytes": 840,
+          "sha256": "a1b13878101dc2f938def5095122f74a5dea2a8e3a973bfe2f1a6c86e6084297"
+        },
+        {
+          "uri": "branches/interior/textures/interior.ktx2",
+          "encoding": "KHR_texture_basisu ETC1S",
+          "branch": "Interior",
+          "rawBytes": 16384,
+          "bytes": 757,
+          "sha256": "1a4e5216ec63d72305e2f0e0194db62c74c28bf3bf52b57f6f261d6bcea27711"
+        }
+      ]
+    },
+    "combined": {
+      "url": "/extensions/fixtures/combined/vehicle.gltf",
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "EXT_meshopt_compression",
+        "KHR_texture_basisu"
+      ],
+      "resources": [
+        {
+          "uri": "geometry/body.bin",
+          "encoding": "EXT_meshopt_compression",
+          "branch": "Body",
+          "rawBytes": 840,
+          "bytes": 340,
+          "sha256": "4892a91fe70eb24246fd75b4d626c733128fad2887e03d9e89ad1398862699f2"
+        },
+        {
+          "uri": "branches/interior/interior.drc",
+          "encoding": "KHR_draco_mesh_compression",
+          "branch": "Interior",
+          "rawBytes": 840,
+          "bytes": 212,
+          "sha256": "4c45797596d1802d0ba82f438ff6b4ca9b3e471f4172be6ed100e1920af4ffc5"
+        },
+        {
+          "uri": "branches/interior/seat/seat.bin",
+          "encoding": "EXT_meshopt_compression",
+          "branch": "Interior",
+          "rawBytes": 840,
+          "bytes": 340,
+          "sha256": "d4904803eb56cb00f54f485255206b712265b6f5fcc7cab7942f66d752a3c3ab"
+        },
+        {
+          "uri": "branches/interior/textures/interior.ktx2",
+          "encoding": "KHR_texture_basisu UASTC",
+          "branch": "Interior",
+          "rawBytes": 16384,
+          "bytes": 607,
+          "sha256": "e68c88ae38aab487324853544779598965a4c33ec32ec129965dbb4f894bcaf7"
+        }
+      ]
+    }
+  }
+}

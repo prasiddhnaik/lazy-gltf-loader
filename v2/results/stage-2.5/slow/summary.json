@@ -1,0 +1,1918 @@
+{
+  "metadata": {
+    "started": "2026-12-16T01:07:25.828Z",
+    "info": {
+      "devices": [
+        {
+          "vendorId": 4203,
+          "deviceId": 0,
+          "vendorString": "Google Inc. (Apple)",
+          "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Version 26.6.2 (Build 25G83))",
+          "driverVendor": "Apple",
+          "driverVersion": "26.6.2"
+        }
+      ],
+      "features": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      },
+      "version": "158.0.8127.108",
+      "executablePath": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+      "args": [
+        "--mute-audio",
+        "--enable-gpu",
+        "--disable-software-rasterizer",
+        "--use-angle=metal",
+        "--disk-cache-size=536870912"
+      ]
+    },
+    "profiles": [
+      {
+        "name": "10 Mbps · 80 ms",
+        "latency": 80,
+        "mbps": 10
+      }
+    ],
+    "machine": "Apple M3",
+    "os": "25.6.0",
+    "modelHashes": {
+      "vehicle/scene.gltf": {
+        "size": 2555,
+        "sha256": "e00408abdc522b49e6585c2af3d900f8de9763a431747d6433fcb9d3e2de82d9"
+      },
+      "vehicle/base.glb": {
+        "size": 1996,
+        "sha256": "072cf8fafbf94939985d19f5f7c4ff86d1ebc189063641a59e2e743c8a3f9274"
+      },
+      "vehicle/detail.glb": {
+        "size": 2800,
+        "sha256": "49a87434648aeaec50a4d891e0cfe3070a684d4c9384eadac4095992bc76169c"
+      },
+      "vehicle/body.bin": {
+        "size": 840,
+        "sha256": "ce520e7b0461bc888bb12cf49cb6748f21710b1f912a0eb82377e74ad8f2507e"
+      },
+      "vehicle/interior.bin": {
+        "size": 840,
+        "sha256": "a1b13878101dc2f938def5095122f74a5dea2a8e3a973bfe2f1a6c86e6084297"
+      },
+      "vehicle/interior.png": {
+        "size": 220,
+        "sha256": "0da597ed50de5d29daa59bec4b2f57aee992668484e3fd96bbae14d248b5891d"
+      },
+      "CesiumMilkTruck/scene.gltf": {
+        "size": 4617,
+        "sha256": "c06a4f16efefc09d70ed2eac5f7648975c6bacd88277652131adf50ce6f9f627"
+      },
+      "CesiumMilkTruck/base.glb": {
+        "size": 335800,
+        "sha256": "a5d4fbbb30b2dde5b9ead8b655de26bc6358e66fa5d4d781f20edd3b8fcdf4ea"
+      },
+      "CesiumMilkTruck/detail.glb": {
+        "size": 251884,
+        "sha256": "65f2025421e1c6f17e51edd1ad49eeb4be4183994725cfab1bf171968d42727c"
+      },
+      "CesiumMilkTruck/CesiumMilkTruck_data.bin": {
+        "size": 146092,
+        "sha256": "6783d6e3151b9ca72c64cf694cdb6964de3a2cffcf62015c1d91e358df434046"
+      },
+      "CesiumMilkTruck/CesiumMilkTruck.jpg": {
+        "size": 218979,
+        "sha256": "5041b9dcdc5c1587648d829fee1f2e4df373befb29aaf15742d39f83d64e7e2e"
+      },
+      "ToyCar/scene.gltf": {
+        "size": 4839,
+        "sha256": "3a68814224d8422048cc6d4863a2c18f9a68c478537d9039df5222c40e34e12a"
+      },
+      "ToyCar/base.glb": {
+        "size": 4126872,
+        "sha256": "f7e93f89c44dc39bbd9abec9d6c07faf02229bcf7d8edb91e4a06b00a106c190"
+      },
+      "ToyCar/detail.glb": {
+        "size": 1309196,
+        "sha256": "3daa91afc2f9de2c5d9fe40989d8dca8820b59e1bed19cfef191e21f1df4acfb"
+      },
+      "ToyCar/ToyCar.bin": {
+        "size": 3664368,
+        "sha256": "2f264fe41cedb20914817b891a9f02438f2e5049e17f0983b13245f93aeb9ceb"
+      },
+      "ToyCar/ToyCar_normal.png": {
+        "size": 98429,
+        "sha256": "f3af8fd862a8a1ed13b6cf508d4edc3df6a484c43ed32bc5927a03b452515833"
+      },
+      "ToyCar/ToyCar_emissive.png": {
+        "size": 83739,
+        "sha256": "f35fdda6764b6b6521296326143a654f6cae13c082fd6021e766677c422cf7e6"
+      },
+      "ToyCar/ToyCar_basecolor.png": {
+        "size": 196648,
+        "sha256": "7d51b5df33344f00dbc248f9a6043a7eaa6864b9f7ece1fb90f884a425423ed7"
+      },
+      "ToyCar/ToyCar_occlusion_roughness_metallic.png": {
+        "size": 457137,
+        "sha256": "22911f36dc5e9a3b2acc6dfb8f7946f4c963b5296ab10e8dc6cce260140ce8a3"
+      },
+      "ToyCar/Fabric_normal.png": {
+        "size": 294759,
+        "sha256": "24aee901f99facf761329b374b46a83d83060fecac88aa290e2cb92c2f6b90c2"
+      },
+      "ToyCar/Fabric_occlusion.png": {
+        "size": 191518,
+        "sha256": "b9e421842b576be7cf98a8fb8103ebf371b1d3d13eb226379ec4b5d8b8db3fcd"
+      },
+      "ToyCar/Fabric_baseColor.png": {
+        "size": 412812,
+        "sha256": "2d37e6edee4d5249c7076847cd47a732596c0385ce596d8a8d92746b4b902ef7"
+      },
+      "ToyCar/ToyCar_clearcoat.png": {
+        "size": 15362,
+        "sha256": "0dee4964f011c50bb1942cdc4f373f7e85277a3bbd75ae9f45261b763618f0ec"
+      },
+      "AntiqueCamera/scene.gltf": {
+        "size": 3311,
+        "sha256": "810f376d63d7b018db7630a0c814339e22dc267f2d6f515db816fdf4573e22a0"
+      },
+      "AntiqueCamera/base.glb": {
+        "size": 8882664,
+        "sha256": "f69ab0891ef4e86af4b754ee12f64630f8c78968cc6b736402405ff8f303ee71"
+      },
+      "AntiqueCamera/detail.glb": {
+        "size": 8657584,
+        "sha256": "4cff3e00cfbb694434006548c33ad63241b8b5b0ef82789881fa412e46d9a8d8"
+      },
+      "AntiqueCamera/AntiqueCamera.bin": {
+        "size": 798092,
+        "sha256": "12f20fc50360bff836ca5753e1d8eadf60d461e28dd088a4a37d9daaff2f265d"
+      },
+      "AntiqueCamera/camera_camera_Normal.png": {
+        "size": 4826705,
+        "sha256": "7d43acfe4bdbc98ca17eaa7ec42bc0ea46b049b34d52f65e23e573cd4b896bd1"
+      },
+      "AntiqueCamera/camera_camera_BaseColor.png": {
+        "size": 1551223,
+        "sha256": "06def92ef51ce4034906f32a6d2e994423a775b4b310e2f6751c699d214154b8"
+      },
+      "AntiqueCamera/camera_tripod_BaseColor.png": {
+        "size": 4427688,
+        "sha256": "3b7027564cf5bd231a09ec07cd9e5c09e1af8ede062c6c6236bba4234dd55b95"
+      },
+      "AntiqueCamera/camera_tripod_Normal.png": {
+        "size": 2578920,
+        "sha256": "76e1d0eb3ae6f3f75cabce31a3e56029269c26ba293045e0c31f5eb13184e58d"
+      },
+      "AntiqueCamera/camera_camera_Roughness.png": {
+        "size": 1949894,
+        "sha256": "77e4c194c401aee044e2a8c25d0a7599ff6ea34dc981b93b7109687a3149ad7a"
+      },
+      "AntiqueCamera/camera_tripod_Roughness.png": {
+        "size": 1404147,
+        "sha256": "0fa63e80d1e7e9b9bf6090d6ab90ab4aedfafb9e68ad79d470115b10ac14f9ae"
+      }
+    },
+    "rounds": [
+      {
+        "iteration": 0,
+        "time": "2026-12-16T01:07:25.829Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 1,
+        "time": "2026-12-16T01:07:33.368Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 2,
+        "time": "2026-12-16T01:07:40.863Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 3,
+        "time": "2026-12-16T01:07:48.181Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 4,
+        "time": "2026-12-16T01:07:56.635Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 5,
+        "time": "2026-12-16T01:08:04.122Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 6,
+        "time": "2026-12-16T01:08:11.616Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 7,
+        "time": "2026-12-16T01:08:18.927Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 8,
+        "time": "2026-12-16T01:08:26.300Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 9,
+        "time": "2026-12-16T01:08:33.664Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 10,
+        "time": "2026-12-16T01:08:40.931Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 11,
+        "time": "2026-12-16T01:08:48.268Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 12,
+        "time": "2026-12-16T01:08:55.580Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 13,
+        "time": "2026-12-16T01:09:02.878Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 14,
+        "time": "2026-12-16T01:09:10.248Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 15,
+        "time": "2026-12-16T01:09:17.594Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 16,
+        "time": "2026-12-16T01:09:24.915Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 17,
+        "time": "2026-12-16T01:09:32.301Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 18,
+        "time": "2026-12-16T01:09:39.644Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      },
+      {
+        "iteration": 19,
+        "time": "2026-12-16T01:09:47.031Z",
+        "power": {
+          "supply": "Now drawing from 'Battery Power'",
+          "percent": 13,
+          "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+        }
+      }
+    ]
+  },
+  "groups": [
+    {
+      "model": "vehicle",
+      "network": "10 Mbps · 80 ms",
+      "cache": "cold",
+      "mode": "stock",
+      "samples": 20,
+      "overBudget": 20,
+      "longGaps": 20,
+      "initialMs": {
+        "median": 206.75,
+        "p95": 210.40000000223517,
+        "min": 197.30000000074506,
+        "max": 215
+      },
+      "initialReadyMs": {
+        "median": 183.84999999962747,
+        "p95": 188,
+        "min": 176.69999999925494,
+        "max": 193
+      },
+      "initialDrawMs": {
+        "median": 21.700000001117587,
+        "p95": 22.699999999254942,
+        "min": 15,
+        "max": 23.699999999254942
+      },
+      "activationMs": {
+        "median": 43.19999999925494,
+        "p95": 46.19999999925494,
+        "min": 34.69999999925494,
+        "max": 46.19999999925494
+      },
+      "activationReadyMs": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "activationDrawMs": {
+        "median": 11,
+        "p95": 12.199999999254942,
+        "min": 8,
+        "max": 12.5
+      },
+      "maxGapMs": {
+        "median": 33.400000000000034,
+        "p95": 33.400000000000034,
+        "min": 33.39999999999998,
+        "max": 33.400000000000034
+      },
+      "fps": {
+        "median": 30,
+        "p95": 30.01500750375187,
+        "min": 29.98500749625187,
+        "max": 30.015007503751878
+      },
+      "initialBytes": {
+        "median": 5655,
+        "p95": 5655,
+        "min": 5655,
+        "max": 5655
+      },
+      "activationBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "geometryBytes": {
+        "median": 1680,
+        "p95": 1680,
+        "min": 1680,
+        "max": 1680
+      },
+      "textureBytes": {
+        "median": 16384,
+        "p95": 16384,
+        "min": 16384,
+        "max": 16384
+      },
+      "geometries": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "textures": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "drawCalls": {
+        "median": 3,
+        "p95": 3,
+        "min": 3,
+        "max": 3
+      },
+      "triangles": {
+        "median": 36,
+        "p95": 36,
+        "min": 36,
+        "max": 36
+      }
+    },
+    {
+      "model": "vehicle",
+      "network": "10 Mbps · 80 ms",
+      "cache": "cold",
+      "mode": "lazy",
+      "samples": 20,
+      "overBudget": 20,
+      "longGaps": 20,
+      "initialMs": {
+        "median": 206,
+        "p95": 211.39999999850988,
+        "min": 187.80000000074506,
+        "max": 267.5
+      },
+      "initialReadyMs": {
+        "median": 181.55000000074506,
+        "p95": 184.20000000298023,
+        "min": 171.20000000298023,
+        "max": 243.69999999925494
+      },
+      "initialDrawMs": {
+        "median": 23.149999998509884,
+        "p95": 25.699999999254942,
+        "min": 10.300000000745058,
+        "max": 26.800000000745058
+      },
+      "activationMs": {
+        "median": 108.65000000037253,
+        "p95": 115.19999999925494,
+        "min": 99.10000000149012,
+        "max": 133
+      },
+      "activationReadyMs": {
+        "median": 89.09999999962747,
+        "p95": 93.10000000149012,
+        "min": 86,
+        "max": 95.69999999925494
+      },
+      "activationDrawMs": {
+        "median": 10.600000001490116,
+        "p95": 14.300000000745058,
+        "min": 6.900000002235174,
+        "max": 15.100000001490116
+      },
+      "maxGapMs": {
+        "median": 33.400000000000034,
+        "p95": 33.40000000000009,
+        "min": 33.39999999999998,
+        "max": 33.40000000000009
+      },
+      "fps": {
+        "median": 30.00375093773443,
+        "p95": 30.007501875468872,
+        "min": 29.996250468691414,
+        "max": 30.007501875468872
+      },
+      "initialBytes": {
+        "median": 3995,
+        "p95": 3995,
+        "min": 3995,
+        "max": 3995
+      },
+      "activationBytes": {
+        "median": 1660,
+        "p95": 1660,
+        "min": 1660,
+        "max": 1660
+      },
+      "geometryBytes": {
+        "median": 1680,
+        "p95": 1680,
+        "min": 1680,
+        "max": 1680
+      },
+      "textureBytes": {
+        "median": 16384,
+        "p95": 16384,
+        "min": 16384,
+        "max": 16384
+      },
+      "geometries": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "textures": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "drawCalls": {
+        "median": 3,
+        "p95": 3,
+        "min": 3,
+        "max": 3
+      },
+      "triangles": {
+        "median": 36,
+        "p95": 36,
+        "min": 36,
+        "max": 36
+      }
+    },
+    {
+      "model": "vehicle",
+      "network": "10 Mbps · 80 ms",
+      "cache": "cold",
+      "mode": "split",
+      "samples": 20,
+      "overBudget": 20,
+      "longGaps": 20,
+      "initialMs": {
+        "median": 112.34999999962747,
+        "p95": 123.10000000149012,
+        "min": 105.39999999850988,
+        "max": 124.20000000298023
+      },
+      "initialReadyMs": {
+        "median": 92.45000000111759,
+        "p95": 94.19999999925494,
+        "min": 89.10000000149012,
+        "max": 94.39999999850988
+      },
+      "initialDrawMs": {
+        "median": 16.34999999962747,
+        "p95": 18.599999997764826,
+        "min": 12.5,
+        "max": 19.600000001490116
+      },
+      "activationMs": {
+        "median": 113.10000000149012,
+        "p95": 114.89999999850988,
+        "min": 109,
+        "max": 115.39999999850988
+      },
+      "activationReadyMs": {
+        "median": 91.94999999925494,
+        "p95": 93.30000000074506,
+        "min": 90.10000000149012,
+        "max": 94.30000000074506
+      },
+      "activationDrawMs": {
+        "median": 13.300000000745058,
+        "p95": 14.899999998509884,
+        "min": 8.199999999254942,
+        "max": 15.199999999254942
+      },
+      "maxGapMs": {
+        "median": 33.400000000000034,
+        "p95": 33.400000000000034,
+        "min": 33.39999999999998,
+        "max": 33.400000000000034
+      },
+      "fps": {
+        "median": 29.996250468691414,
+        "p95": 30.007501875468872,
+        "min": 29.996250468691407,
+        "max": 30.007501875468872
+      },
+      "initialBytes": {
+        "median": 2296,
+        "p95": 2296,
+        "min": 2296,
+        "max": 2296
+      },
+      "activationBytes": {
+        "median": 3100,
+        "p95": 3100,
+        "min": 3100,
+        "max": 3100
+      },
+      "geometryBytes": {
+        "median": 1680,
+        "p95": 1680,
+        "min": 1680,
+        "max": 1680
+      },
+      "textureBytes": {
+        "median": 16384,
+        "p95": 16384,
+        "min": 16384,
+        "max": 16384
+      },
+      "geometries": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "textures": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "drawCalls": {
+        "median": 3,
+        "p95": 3,
+        "min": 3,
+        "max": 3
+      },
+      "triangles": {
+        "median": 36,
+        "p95": 36,
+        "min": 36,
+        "max": 36
+      }
+    },
+    {
+      "model": "vehicle",
+      "network": "10 Mbps · 80 ms",
+      "cache": "warm",
+      "mode": "stock",
+      "samples": 20,
+      "overBudget": 20,
+      "longGaps": 20,
+      "initialMs": {
+        "median": 18.09999999962747,
+        "p95": 46.900000002235174,
+        "min": 14.899999998509884,
+        "max": 48.20000000298023
+      },
+      "initialReadyMs": {
+        "median": 4.800000000745058,
+        "p95": 5.400000002235174,
+        "min": 4,
+        "max": 5.5
+      },
+      "initialDrawMs": {
+        "median": 9.849999999627471,
+        "p95": 11.199999999254942,
+        "min": 7.300000000745058,
+        "max": 11.700000002980232
+      },
+      "activationMs": {
+        "median": 42.95000000111759,
+        "p95": 44.099999997764826,
+        "min": 40,
+        "max": 44.29999999701977
+      },
+      "activationReadyMs": {
+        "median": 0,
+        "p95": 0.10000000149011612,
+        "min": 0,
+        "max": 0.10000000149011612
+      },
+      "activationDrawMs": {
+        "median": 9.599999999627471,
+        "p95": 10.800000000745058,
+        "min": 6,
+        "max": 11.199999999254942
+      },
+      "maxGapMs": {
+        "median": 33.400000000000034,
+        "p95": 33.5,
+        "min": 33.39999999999998,
+        "max": 33.5
+      },
+      "fps": {
+        "median": 30,
+        "p95": 30.000000000000004,
+        "min": 29.98500749625187,
+        "max": 30.015007503751878
+      },
+      "initialBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "activationBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "geometryBytes": {
+        "median": 1680,
+        "p95": 1680,
+        "min": 1680,
+        "max": 1680
+      },
+      "textureBytes": {
+        "median": 16384,
+        "p95": 16384,
+        "min": 16384,
+        "max": 16384
+      },
+      "geometries": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "textures": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "drawCalls": {
+        "median": 3,
+        "p95": 3,
+        "min": 3,
+        "max": 3
+      },
+      "triangles": {
+        "median": 36,
+        "p95": 36,
+        "min": 36,
+        "max": 36
+      }
+    },
+    {
+      "model": "vehicle",
+      "network": "10 Mbps · 80 ms",
+      "cache": "warm",
+      "mode": "lazy",
+      "samples": 20,
+      "overBudget": 20,
+      "longGaps": 20,
+      "initialMs": {
+        "median": 38.849999997764826,
+        "p95": 46.599999997764826,
+        "min": 13.899999998509884,
+        "max": 49.69999999925494
+      },
+      "initialReadyMs": {
+        "median": 4.450000001117587,
+        "p95": 4.899999998509884,
+        "min": 2.899999998509884,
+        "max": 5.199999999254942
+      },
+      "initialDrawMs": {
+        "median": 11.050000000745058,
+        "p95": 11.899999998509884,
+        "min": 8.5,
+        "max": 12.699999999254942
+      },
+      "activationMs": {
+        "median": 43.70000000111759,
+        "p95": 44.399999998509884,
+        "min": 39.30000000074506,
+        "max": 44.400000002235174
+      },
+      "activationReadyMs": {
+        "median": 2.5,
+        "p95": 3,
+        "min": 2.099999997764826,
+        "max": 3.099999997764826
+      },
+      "activationDrawMs": {
+        "median": 10.399999998509884,
+        "p95": 11,
+        "min": 6.400000002235174,
+        "max": 11.099999997764826
+      },
+      "maxGapMs": {
+        "median": 33.400000000000006,
+        "p95": 33.5,
+        "min": 33.39999999999998,
+        "max": 33.50000000000003
+      },
+      "fps": {
+        "median": 30,
+        "p95": 30.015007503751878,
+        "min": 29.999999999999996,
+        "max": 30.015007503751878
+      },
+      "initialBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "activationBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "geometryBytes": {
+        "median": 1680,
+        "p95": 1680,
+        "min": 1680,
+        "max": 1680
+      },
+      "textureBytes": {
+        "median": 16384,
+        "p95": 16384,
+        "min": 16384,
+        "max": 16384
+      },
+      "geometries": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "textures": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "drawCalls": {
+        "median": 3,
+        "p95": 3,
+        "min": 3,
+        "max": 3
+      },
+      "triangles": {
+        "median": 36,
+        "p95": 36,
+        "min": 36,
+        "max": 36
+      }
+    },
+    {
+      "model": "vehicle",
+      "network": "10 Mbps · 80 ms",
+      "cache": "warm",
+      "mode": "split",
+      "samples": 20,
+      "overBudget": 20,
+      "longGaps": 20,
+      "initialMs": {
+        "median": 20,
+        "p95": 40.69999999925494,
+        "min": 16.099999997764826,
+        "max": 41.69999999925494
+      },
+      "initialReadyMs": {
+        "median": 2.400000002235174,
+        "p95": 2.900000002235174,
+        "min": 2.100000001490116,
+        "max": 3.099999997764826
+      },
+      "initialDrawMs": {
+        "median": 10.25,
+        "p95": 11.199999999254942,
+        "min": 8.900000002235174,
+        "max": 12.300000000745058
+      },
+      "activationMs": {
+        "median": 42.599999997764826,
+        "p95": 43.600000001490116,
+        "min": 41.400000002235174,
+        "max": 43.69999999925494
+      },
+      "activationReadyMs": {
+        "median": 3.199999999254942,
+        "p95": 3.399999998509884,
+        "min": 2.900000002235174,
+        "max": 3.900000002235174
+      },
+      "activationDrawMs": {
+        "median": 9.300000000745058,
+        "p95": 10.100000001490116,
+        "min": 8.599999997764826,
+        "max": 10.399999998509884
+      },
+      "maxGapMs": {
+        "median": 33.400000000000006,
+        "p95": 33.400000000000034,
+        "min": 33.39999999999998,
+        "max": 33.5
+      },
+      "fps": {
+        "median": 30,
+        "p95": 30.015007503751875,
+        "min": 29.98500749625187,
+        "max": 30.015007503751878
+      },
+      "initialBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "activationBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "geometryBytes": {
+        "median": 1680,
+        "p95": 1680,
+        "min": 1680,
+        "max": 1680
+      },
+      "textureBytes": {
+        "median": 16384,
+        "p95": 16384,
+        "min": 16384,
+        "max": 16384
+      },
+      "geometries": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "textures": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "drawCalls": {
+        "median": 3,
+        "p95": 3,
+        "min": 3,
+        "max": 3
+      },
+      "triangles": {
+        "median": 36,
+        "p95": 36,
+        "min": 36,
+        "max": 36
+      }
+    },
+    {
+      "model": "CesiumMilkTruck",
+      "network": "10 Mbps · 80 ms",
+      "cache": "cold",
+      "mode": "stock",
+      "samples": 20,
+      "overBudget": 20,
+      "longGaps": 20,
+      "initialMs": {
+        "median": 534.25,
+        "p95": 541.1999999992549,
+        "min": 525.0999999977648,
+        "max": 564.8000000007451
+      },
+      "initialReadyMs": {
+        "median": 487.09999999962747,
+        "p95": 492.8999999985099,
+        "min": 482.5,
+        "max": 510.1000000014901
+      },
+      "initialDrawMs": {
+        "median": 46.25,
+        "p95": 51,
+        "min": 41.69999999925494,
+        "max": 53.19999999925494
+      },
+      "activationMs": {
+        "median": 11.949999999254942,
+        "p95": 18.5,
+        "min": 4.399999998509884,
+        "max": 19
+      },
+      "activationReadyMs": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0.10000000149011612
+      },
+      "activationDrawMs": {
+        "median": 1.199999999254942,
+        "p95": 3.300000000745058,
+        "min": 1,
+        "max": 3.800000000745058
+      },
+      "maxGapMs": {
+        "median": 33.40000000000009,
+        "p95": 33.40000000000009,
+        "min": 33.39999999999998,
+        "max": 33.5
+      },
+      "fps": {
+        "median": 30,
+        "p95": 30.015007503751878,
+        "min": 29.98500749625187,
+        "max": 30.015007503751878
+      },
+      "initialBytes": {
+        "median": 370588,
+        "p95": 370588,
+        "min": 370588,
+        "max": 370588
+      },
+      "activationBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "geometryBytes": {
+        "median": 144976,
+        "p95": 144976,
+        "min": 144976,
+        "max": 144976
+      },
+      "textureBytes": {
+        "median": 16777216,
+        "p95": 16777216,
+        "min": 16777216,
+        "max": 16777216
+      },
+      "geometries": {
+        "median": 4,
+        "p95": 4,
+        "min": 4,
+        "max": 4
+      },
+      "textures": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "drawCalls": {
+        "median": 5,
+        "p95": 5,
+        "min": 5,
+        "max": 5
+      },
+      "triangles": {
+        "median": 3624,
+        "p95": 3624,
+        "min": 3624,
+        "max": 3624
+      }
+    },
+    {
+      "model": "CesiumMilkTruck",
+      "network": "10 Mbps · 80 ms",
+      "cache": "cold",
+      "mode": "lazy",
+      "samples": 20,
+      "overBudget": 20,
+      "longGaps": 20,
+      "initialMs": {
+        "median": 537.1500000003725,
+        "p95": 541.5,
+        "min": 533.1999999992549,
+        "max": 547.6000000014901
+      },
+      "initialReadyMs": {
+        "median": 488.5499999988824,
+        "p95": 493.0999999977648,
+        "min": 485.4000000022352,
+        "max": 496.80000000074506
+      },
+      "initialDrawMs": {
+        "median": 46.54999999888241,
+        "p95": 49.400000002235174,
+        "min": 44.5,
+        "max": 50.600000001490116
+      },
+      "activationMs": {
+        "median": 12.650000000372529,
+        "p95": 17.199999999254942,
+        "min": 3,
+        "max": 33.900000002235174
+      },
+      "activationReadyMs": {
+        "median": 0.7999999970197678,
+        "p95": 0.9000000022351742,
+        "min": 0.6999999992549419,
+        "max": 0.9000000022351742
+      },
+      "activationDrawMs": {
+        "median": 1.199999999254942,
+        "p95": 3.600000001490116,
+        "min": 0.8999999985098839,
+        "max": 3.800000000745058
+      },
+      "maxGapMs": {
+        "median": 33.39999999999998,
+        "p95": 33.40000000000009,
+        "min": 33.39999999999998,
+        "max": 33.40000000000009
+      },
+      "fps": {
+        "median": 30,
+        "p95": 30.015007503751878,
+        "min": 29.98500749625187,
+        "max": 30.015007503751878
+      },
+      "initialBytes": {
+        "median": 370588,
+        "p95": 370588,
+        "min": 370588,
+        "max": 370588
+      },
+      "activationBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "geometryBytes": {
+        "median": 144976,
+        "p95": 144976,
+        "min": 144976,
+        "max": 144976
+      },
+      "textureBytes": {
+        "median": 16777216,
+        "p95": 16777216,
+        "min": 16777216,
+        "max": 16777216
+      },
+      "geometries": {
+        "median": 4,
+        "p95": 4,
+        "min": 4,
+        "max": 4
+      },
+      "textures": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "drawCalls": {
+        "median": 5,
+        "p95": 5,
+        "min": 5,
+        "max": 5
+      },
+      "triangles": {
+        "median": 3624,
+        "p95": 3624,
+        "min": 3624,
+        "max": 3624
+      }
+    },
+    {
+      "model": "CesiumMilkTruck",
+      "network": "10 Mbps · 80 ms",
+      "cache": "cold",
+      "mode": "split",
+      "samples": 20,
+      "overBudget": 20,
+      "longGaps": 20,
+      "initialMs": {
+        "median": 422,
+        "p95": 437.8999999985099,
+        "min": 414.69999999925494,
+        "max": 445.3999999985099
+      },
+      "initialReadyMs": {
+        "median": 376.7000000011176,
+        "p95": 392.69999999925494,
+        "min": 370.80000000074506,
+        "max": 394.80000000074506
+      },
+      "initialDrawMs": {
+        "median": 44.30000000074506,
+        "p95": 50.80000000074506,
+        "min": 42.400000002235174,
+        "max": 51.80000000074506
+      },
+      "activationMs": {
+        "median": 357.6000000014901,
+        "p95": 387.19999999925494,
+        "min": 345.5999999977648,
+        "max": 390.19999999925494
+      },
+      "activationReadyMs": {
+        "median": 317.44999999925494,
+        "p95": 322.79999999701977,
+        "min": 303,
+        "max": 323
+      },
+      "activationDrawMs": {
+        "median": 36.350000001490116,
+        "p95": 40,
+        "min": 26.800000000745058,
+        "max": 40.19999999925494
+      },
+      "maxGapMs": {
+        "median": 33.40000000000009,
+        "p95": 33.5,
+        "min": 33.39999999999998,
+        "max": 33.5
+      },
+      "fps": {
+        "median": 30.000000000000004,
+        "p95": 30.001875117194828,
+        "min": 29.99400119976004,
+        "max": 30.006001200240057
+      },
+      "initialBytes": {
+        "median": 336100,
+        "p95": 336100,
+        "min": 336100,
+        "max": 336100
+      },
+      "activationBytes": {
+        "median": 252184,
+        "p95": 252184,
+        "min": 252184,
+        "max": 252184
+      },
+      "geometryBytes": {
+        "median": 144976,
+        "p95": 144976,
+        "min": 144976,
+        "max": 144976
+      },
+      "textureBytes": {
+        "median": 33554432,
+        "p95": 33554432,
+        "min": 33554432,
+        "max": 33554432
+      },
+      "geometries": {
+        "median": 4,
+        "p95": 4,
+        "min": 4,
+        "max": 4
+      },
+      "textures": {
+        "median": 3,
+        "p95": 3,
+        "min": 3,
+        "max": 3
+      },
+      "drawCalls": {
+        "median": 5,
+        "p95": 5,
+        "min": 5,
+        "max": 5
+      },
+      "triangles": {
+        "median": 3624,
+        "p95": 3624,
+        "min": 3624,
+        "max": 3624
+      }
+    },
+    {
+      "model": "CesiumMilkTruck",
+      "network": "10 Mbps · 80 ms",
+      "cache": "warm",
+      "mode": "stock",
+      "samples": 20,
+      "overBudget": 20,
+      "longGaps": 20,
+      "initialMs": {
+        "median": 76.65000000037253,
+        "p95": 85.70000000298023,
+        "min": 66,
+        "max": 87.19999999925494
+      },
+      "initialReadyMs": {
+        "median": 21.84999999962747,
+        "p95": 23,
+        "min": 20.100000001490116,
+        "max": 23.300000000745058
+      },
+      "initialDrawMs": {
+        "median": 45.34999999962747,
+        "p95": 48.100000001490116,
+        "min": 43.80000000074506,
+        "max": 49.30000000074506
+      },
+      "activationMs": {
+        "median": 20,
+        "p95": 21.599999997764826,
+        "min": 13.399999998509884,
+        "max": 22.5
+      },
+      "activationReadyMs": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0.10000000149011612
+      },
+      "activationDrawMs": {
+        "median": 1.199999999254942,
+        "p95": 3.599999997764826,
+        "min": 1,
+        "max": 3.7999999970197678
+      },
+      "maxGapMs": {
+        "median": 33.400000000000006,
+        "p95": 33.400000000000034,
+        "min": 33.39999999999998,
+        "max": 33.400000000000034
+      },
+      "fps": {
+        "median": 30,
+        "p95": 30.015007503751875,
+        "min": 29.98500749625187,
+        "max": 30.015007503751875
+      },
+      "initialBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "activationBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "geometryBytes": {
+        "median": 144976,
+        "p95": 144976,
+        "min": 144976,
+        "max": 144976
+      },
+      "textureBytes": {
+        "median": 16777216,
+        "p95": 16777216,
+        "min": 16777216,
+        "max": 16777216
+      },
+      "geometries": {
+        "median": 4,
+        "p95": 4,
+        "min": 4,
+        "max": 4
+      },
+      "textures": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "drawCalls": {
+        "median": 5,
+        "p95": 5,
+        "min": 5,
+        "max": 5
+      },
+      "triangles": {
+        "median": 3624,
+        "p95": 3624,
+        "min": 3624,
+        "max": 3624
+      }
+    },
+    {
+      "model": "CesiumMilkTruck",
+      "network": "10 Mbps · 80 ms",
+      "cache": "warm",
+      "mode": "lazy",
+      "samples": 20,
+      "overBudget": 20,
+      "longGaps": 20,
+      "initialMs": {
+        "median": 77.34999999962747,
+        "p95": 83.19999999925494,
+        "min": 66.30000000074506,
+        "max": 85.5
+      },
+      "initialReadyMs": {
+        "median": 22.450000001117587,
+        "p95": 23.400000002235174,
+        "min": 21.199999999254942,
+        "max": 23.899999998509884
+      },
+      "initialDrawMs": {
+        "median": 45.69999999925494,
+        "p95": 47,
+        "min": 43.5,
+        "max": 47.5
+      },
+      "activationMs": {
+        "median": 19.799999998882413,
+        "p95": 21.099999997764826,
+        "min": 16.800000000745058,
+        "max": 21.100000001490116
+      },
+      "activationReadyMs": {
+        "median": 0.3999999985098839,
+        "p95": 0.5,
+        "min": 0.30000000074505806,
+        "max": 0.5999999977648258
+      },
+      "activationDrawMs": {
+        "median": 1.199999999254942,
+        "p95": 1.800000000745058,
+        "min": 1,
+        "max": 3.699999999254942
+      },
+      "maxGapMs": {
+        "median": 33.400000000000034,
+        "p95": 33.400000000000034,
+        "min": 33.39999999999998,
+        "max": 33.5
+      },
+      "fps": {
+        "median": 30,
+        "p95": 30.000000000000004,
+        "min": 29.98500749625187,
+        "max": 30.015007503751878
+      },
+      "initialBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "activationBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "geometryBytes": {
+        "median": 144976,
+        "p95": 144976,
+        "min": 144976,
+        "max": 144976
+      },
+      "textureBytes": {
+        "median": 16777216,
+        "p95": 16777216,
+        "min": 16777216,
+        "max": 16777216
+      },
+      "geometries": {
+        "median": 4,
+        "p95": 4,
+        "min": 4,
+        "max": 4
+      },
+      "textures": {
+        "median": 2,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "drawCalls": {
+        "median": 5,
+        "p95": 5,
+        "min": 5,
+        "max": 5
+      },
+      "triangles": {
+        "median": 3624,
+        "p95": 3624,
+        "min": 3624,
+        "max": 3624
+      }
+    },
+    {
+      "model": "CesiumMilkTruck",
+      "network": "10 Mbps · 80 ms",
+      "cache": "warm",
+      "mode": "split",
+      "samples": 20,
+      "overBudget": 20,
+      "longGaps": 20,
+      "initialMs": {
+        "median": 72.75,
+        "p95": 80.79999999701977,
+        "min": 64,
+        "max": 84.39999999850988
+      },
+      "initialReadyMs": {
+        "median": 21.90000000037253,
+        "p95": 22.800000000745058,
+        "min": 20.5,
+        "max": 22.800000000745058
+      },
+      "initialDrawMs": {
+        "median": 44.850000001490116,
+        "p95": 47,
+        "min": 42.900000002235174,
+        "max": 48.29999999701977
+      },
+      "activationMs": {
+        "median": 46.69999999925494,
+        "p95": 48.80000000074506,
+        "min": 45.399999998509884,
+        "max": 71.09999999776483
+      },
+      "activationReadyMs": {
+        "median": 15,
+        "p95": 17.5,
+        "min": 14,
+        "max": 17.899999998509884
+      },
+      "activationDrawMs": {
+        "median": 27.699999999254942,
+        "p95": 28.700000002980232,
+        "min": 26.399999998509884,
+        "max": 29.199999999254942
+      },
+      "maxGapMs": {
+        "median": 33.40000000000002,
+        "p95": 33.400000000000034,
+        "min": 33.39999999999998,
+        "max": 33.400000000000034
+      },
+      "fps": {
+        "median": 30,
+        "p95": 30.015007503751878,
+        "min": 29.98500749625187,
+        "max": 30.015007503751878
+      },
+      "initialBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "activationBytes": {
+        "median": 0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "geometryBytes": {
+        "median": 144976,
+        "p95": 144976,
+        "min": 144976,
+        "max": 144976
+      },
+      "textureBytes": {
+        "median": 33554432,
+        "p95": 33554432,
+        "min": 33554432,
+        "max": 33554432
+      },
+      "geometries": {
+        "median": 4,
+        "p95": 4,
+        "min": 4,
+        "max": 4
+      },
+      "textures": {
+        "median": 3,
+        "p95": 3,
+        "min": 3,
+        "max": 3
+      },
+      "drawCalls": {
+        "median": 5,
+        "p95": 5,
+        "min": 5,
+        "max": 5
+      },
+      "triangles": {
+        "median": 3624,
+        "p95": 3624,
+        "min": 3624,
+        "max": 3624
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "model": "vehicle",
+      "network": "10 Mbps · 80 ms",
+      "cache": "cold",
+      "other": "stock",
+      "initial": {
+        "median": -0.40000000037252903,
+        "firstHalf": 0.9999999981373549,
+        "secondHalf": -1.349999999627471,
+        "interval": [
+          -2.5,
+          3.349999997764826
+        ],
+        "faster": 11
+      },
+      "activation": {
+        "median": 65.74999999813735,
+        "firstHalf": 64.15000000037253,
+        "secondHalf": 66.14999999850988,
+        "interval": [
+          62.000000001862645,
+          68.95000000111759
+        ],
+        "faster": 0
+      },
+      "sum": {
+        "median": 65.6999999973923,
+        "firstHalf": 65.6999999973923,
+        "secondHalf": 65.8000000026077,
+        "interval": [
+          62.149999998509884,
+          72.15000000223517
+        ],
+        "faster": 0
+      }
+    },
+    {
+      "model": "vehicle",
+      "network": "10 Mbps · 80 ms",
+      "cache": "cold",
+      "other": "split",
+      "initial": {
+        "median": 93.10000000335276,
+        "firstHalf": 96.55000000074506,
+        "secondHalf": 88.29999999888241,
+        "interval": [
+          85.04999999888241,
+          96.90000000037253
+        ],
+        "faster": 0
+      },
+      "activation": {
+        "median": -3.699999997392297,
+        "firstHalf": -5.149999998509884,
+        "secondHalf": -3.299999998882413,
+        "interval": [
+          -7.550000002607703,
+          -1.050000000745058
+        ],
+        "faster": 15
+      },
+      "sum": {
+        "median": 89.65000000223517,
+        "firstHalf": 88.59999999776483,
+        "secondHalf": 90.40000000223517,
+        "interval": [
+          80.55000000074506,
+          95.5
+        ],
+        "faster": 0
+      }
+    },
+    {
+      "model": "vehicle",
+      "network": "10 Mbps · 80 ms",
+      "cache": "warm",
+      "other": "stock",
+      "initial": {
+        "median": 16.450000001117587,
+        "firstHalf": 7.350000003352761,
+        "secondHalf": 22.200000001117587,
+        "interval": [
+          -1.300000000745058,
+          22.450000002980232
+        ],
+        "faster": 8
+      },
+      "activation": {
+        "median": 0.4000000022351742,
+        "firstHalf": -0.2999999988824129,
+        "secondHalf": 0.75,
+        "interval": [
+          -0.44999999925494194,
+          1.049999998882413
+        ],
+        "faster": 8
+      },
+      "sum": {
+        "median": 15.050000000745058,
+        "firstHalf": 6.200000002980232,
+        "secondHalf": 23.150000002235174,
+        "interval": [
+          -1.8499999977648258,
+          23.850000001490116
+        ],
+        "faster": 8
+      }
+    },
+    {
+      "model": "vehicle",
+      "network": "10 Mbps · 80 ms",
+      "cache": "warm",
+      "other": "split",
+      "initial": {
+        "median": 15.250000001862645,
+        "firstHalf": 12.650000002235174,
+        "secondHalf": 21.299999998882413,
+        "interval": [
+          -0.09999999962747097,
+          21.550000000745058
+        ],
+        "faster": 6
+      },
+      "activation": {
+        "median": 0.75,
+        "firstHalf": 0,
+        "secondHalf": 1.0500000026077032,
+        "interval": [
+          -0.25,
+          1.3500000014901161
+        ],
+        "faster": 7
+      },
+      "sum": {
+        "median": 13.500000001862645,
+        "firstHalf": 12.350000003352761,
+        "secondHalf": 22.40000000037253,
+        "interval": [
+          0.599999999627471,
+          23
+        ],
+        "faster": 5
+      }
+    },
+    {
+      "model": "CesiumMilkTruck",
+      "network": "10 Mbps · 80 ms",
+      "cache": "cold",
+      "other": "stock",
+      "initial": {
+        "median": 3,
+        "firstHalf": 2.549999998882413,
+        "secondHalf": 3.100000001490116,
+        "interval": [
+          0.9499999973922968,
+          4.949999999254942
+        ],
+        "faster": 5
+      },
+      "activation": {
+        "median": 0.5500000026077032,
+        "firstHalf": -1.5,
+        "secondHalf": 2.200000001117587,
+        "interval": [
+          -7.349999999627471,
+          3.849999997764826
+        ],
+        "faster": 8
+      },
+      "sum": {
+        "median": 3.7999999970197678,
+        "firstHalf": 1.4999999962747097,
+        "secondHalf": 6.699999999254942,
+        "interval": [
+          -6.299999998882413,
+          7.399999998509884
+        ],
+        "faster": 8
+      }
+    },
+    {
+      "model": "CesiumMilkTruck",
+      "network": "10 Mbps · 80 ms",
+      "cache": "cold",
+      "other": "split",
+      "initial": {
+        "median": 116.55000000074506,
+        "firstHalf": 118.25,
+        "secondHalf": 114.69999999925494,
+        "interval": [
+          112.89999999850988,
+          118.84999999962747
+        ],
+        "faster": 0
+      },
+      "activation": {
+        "median": -351.3999999985099,
+        "firstHalf": -356.09999999962747,
+        "secondHalf": -346.25000000186265,
+        "interval": [
+          -369.05000000074506,
+          -343.7499999962747
+        ],
+        "faster": 20
+      },
+      "sum": {
+        "median": -241.94999999925494,
+        "firstHalf": -248.5,
+        "secondHalf": -237.40000000223517,
+        "interval": [
+          -253.7500000037253,
+          -225.7499999962747
+        ],
+        "faster": 20
+      }
+    },
+    {
+      "model": "CesiumMilkTruck",
+      "network": "10 Mbps · 80 ms",
+      "cache": "warm",
+      "other": "stock",
+      "initial": {
+        "median": 1.050000000745058,
+        "firstHalf": -1.900000000372529,
+        "secondHalf": 3.699999997392297,
+        "interval": [
+          -2.799999998882413,
+          5.100000001490116
+        ],
+        "faster": 8
+      },
+      "activation": {
+        "median": -0.2000000011175871,
+        "firstHalf": -0.25,
+        "secondHalf": -0.2000000011175871,
+        "interval": [
+          -0.6499999985098839,
+          1.1000000014901161
+        ],
+        "faster": 12
+      },
+      "sum": {
+        "median": 0.20000000298023224,
+        "firstHalf": -2.2999999970197678,
+        "secondHalf": 2.949999999254942,
+        "interval": [
+          -2.2999999970197678,
+          4.699999997392297
+        ],
+        "faster": 8
+      }
+    },
+    {
+      "model": "CesiumMilkTruck",
+      "network": "10 Mbps · 80 ms",
+      "cache": "warm",
+      "other": "split",
+      "initial": {
+        "median": 2.75,
+        "firstHalf": 2.149999998509884,
+        "secondHalf": 5.25,
+        "interval": [
+          1.0000000018626451,
+          7.250000001862645
+        ],
+        "faster": 5
+      },
+      "activation": {
+        "median": -27.200000001117587,
+        "firstHalf": -27.450000001117587,
+        "secondHalf": -27.15000000037253,
+        "interval": [
+          -27.75,
+          -26.549999998882413
+        ],
+        "faster": 20
+      },
+      "sum": {
+        "median": -24.549999998882413,
+        "firstHalf": -25.84999999962747,
+        "secondHalf": -22.75,
+        "interval": [
+          -27.549999998882413,
+          -21.800000000745058
+        ],
+        "faster": 20
+      }
+    }
+  ]
+}

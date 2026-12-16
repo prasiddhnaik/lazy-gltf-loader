@@ -1,0 +1,65 @@
+// Consumer program. Installed beside one Three.js revision and run by Node.js and Bun after a strict compile.
+// Usage: contract.js attempt <url>, or contract.js internals <parser,members> <loader,members> <fileLoader,members>
+import { FileLoader, LoadingManager, REVISION } from 'three'
+import { GLTFLoader, type GLTFParser } from 'three/addons/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+import { createOpen, SelectionError, type AnimationSession } from 'lazy-gltf-loader'
+
+declare const process: { argv: string[]; exit(code: number): never }
+
+// Three expects two browser globals that Bun or Node.js lacks.
+globalThis.ProgressEvent ??= Event as unknown as typeof ProgressEvent
+globalThis.self ??= globalThis as typeof self
+
+async function attempt(url: string) {
+  const events: string[] = []
+  const manager = new LoadingManager()
+  const { itemStart } = manager
+  manager.itemStart = item => { events.push(item); itemStart(item) }
+  let session: AnimationSession
+  try {
+    session = await createOpen(new GLTFLoader(manager))(url, { exclude: ['Interior'] })
+  } catch (error) {
+    const { name, message } = error instanceof Error ? error : { name: typeof error, message: String(error) }
+    const typed = error instanceof SelectionError
+    return { outcome: 'failed', error: { name, message, typed, code: typed ? error.code : undefined }, managerItems: events.length }
+  }
+  const opened = [session.scene.isGroup, !!session.getNodeById(1), !session.getNodeById(2)]
+  session.dispose()
+  return { outcome: 'opened', opened, managerItems: events.length }
+}
+
+/** Source text of each member the adapter touches, or the type of a plain value, or null if it is absent. */
+function inspect(target: object, names: string) {
+  const members = target as Record<string, unknown>
+  return Object.fromEntries(names.split(',').map(name =>
+    [name, name in target ? typeof members[name] === 'function' ? String(members[name]) : typeof members[name] : null]))
+}
+
+async function internals([parserNames, loaderNames, fileNames]: string[]) {
+  const loader = new GLTFLoader(), seen: GLTFParser[] = []
+  // Draco is reached through an extension object that exists only for documents that use it.
+  loader.setDRACOLoader({ preload() {} } as unknown as Parameters<GLTFLoader['setDRACOLoader']>[0])
+  let beforeRoot = 0
+  loader.register(parser => {
+    seen.push(parser)
+    return { name: 'CompatibilityProbe', beforeRoot() { beforeRoot++; return null } }
+  })
+  await loader.parseAsync(JSON.stringify({
+    asset: { version: '2.0' }, extensionsUsed: ['KHR_draco_mesh_compression'], scene: 0, scenes: [{ nodes: [0] }], nodes: [{}],
+  }), '')
+  const [parser] = seen
+  const { extensions } = parser as unknown as { extensions: Record<string, object> }
+  return {
+    parsers: seen.length, beforeRoot,
+    parser: inspect(parser, parserNames), loader: inspect(loader, loaderNames), fileLoader: inspect(new FileLoader(), fileNames),
+    decoders: {
+      ...inspect(MeshoptDecoder, 'supported,ready,decodeGltfBuffer,decodeGltfBufferAsync'),
+      ...inspect(extensions.KHR_draco_mesh_compression, 'decodePrimitive'),
+    },
+  }
+}
+
+const [, , mode, ...rest] = process.argv
+console.log(JSON.stringify({ revision: REVISION, ...mode === 'attempt' ? await attempt(rest[0]) : await internals(rest) }))
+process.exit(0)

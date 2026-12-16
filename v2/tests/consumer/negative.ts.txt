@@ -1,0 +1,41 @@
+// Must not compile. The check compares every diagnostic with the code at the end of its line.
+import { Group, Mesh, TextureLoader } from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { createOpen, SelectionError, type AnimationSession } from 'lazy-gltf-loader'
+import { LazyGLTFLoader } from 'lazy-gltf-loader' // TS2305
+import type { ClipContext } from 'lazy-gltf-loader' // TS2305
+import type { ClipStore } from 'lazy-gltf-loader' // TS2305
+import type { CreateClips } from 'lazy-gltf-loader' // TS2305
+import whole from 'lazy-gltf-loader' // TS1192
+import 'lazy-gltf-loader/dist/index.js' // TS2882
+import type { ClipAPI } from 'lazy-gltf-loader/dist/experimental/clip-api.js' // TS2307
+import { createOpen as source } from 'lazy-gltf-loader/src/index.ts' // TS2307
+
+declare const session: AnimationSession
+declare const error: SelectionError
+const open = createOpen(new GLTFLoader())
+
+createOpen() // TS2554
+createOpen(new TextureLoader()) // TS2345
+open('a.gltf') // TS2554
+open('a.gltf', {}) // TS2345
+open('a.gltf', { exclude: 'Interior' }) // TS2322
+open('a.gltf', { exclude: [], include: ['Body'] }) // TS2353
+open('a.gltf', { exclude: [], external: [new Group()] }) // TS2322
+
+session.scene = new Group() // TS2540
+session.clipNames.push('run') // TS2339
+session.loadNode(2) // TS2345
+session.loadNode('Interior', { autoMount: false }) // TS2353
+session.getNodeById('Interior') // TS2345
+session.getNodeById(2).name // TS2532
+session.loadClip({ name: 'run' }) // TS2345
+session.loadClips('run') // TS2345
+session.parser // TS2339
+session.animations // TS2339
+session.lazyNode('Interior') // TS2339
+const mesh: Mesh = await session.loadNode('Interior') // TS2739
+
+new SelectionError('NOT_FOUND') // TS2345
+error.code = 'MISSING' // TS2540
+error.code === 'NOT_FOUND' // TS2367

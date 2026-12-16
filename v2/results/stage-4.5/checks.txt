@@ -1,0 +1,2369 @@
+Stage 4.5 local runs, 16 December 2026. Absolute working paths shortened.
+Final package SHA-256 fe0b6545f936f3b6a2e2f5908e5ea2a4350e7fc08bcd480d6100b856f046dc75
+
+=== Integrated check in an export of dc04366 · bun run hardening ===
+$ (cd .. && bun run test) && bun run characters:prepare && bun run characters:check && bun run endurance:ui && bun benchmarks/hardening/run.ts software && bun run compatibility
+$ cd v2 && bun install --frozen-lockfile && bun run playwright install chromium --only-shell && bun run test
+bun install v1.3.14 (0d9b296a)
+
++ @gltf-transform/core@4.5.1
++ @gltf-transform/extensions@4.5.1
++ @gltf-transform/functions@4.5.1
++ @gpu-tex-enc/basis@1.16.4
++ @playwright/test@1.66.0
++ @types/bun@1.3.14
++ @types/three@0.187.0
++ draco3dgltf@1.5.9
++ gltf-validator@2.0.0-dev.3.10
++ meshoptimizer@1.1.1
++ three@0.187.0
++ three-legacy@0.129.0
++ typescript@6.0.3
+
+43 packages installed [4.12s]
+$ bun run typecheck && bun tests/validate.mjs && bun run unit && bun run browser && bun run animation && bun test ./benchmarks/dashboard/tests/ ./benchmarks/investigation/ ./benchmarks/lab/conditions.test.ts && bun run lab:ui && bun run clips && bun run motion:ui && bun run extensions && bun run package:check
+$ tsc --noEmit
+/examples/banzi2/banzi2.gltf: 0 errors, 2 warnings
+/fixtures/vehicle/vehicle.gltf: 0 errors, 0 warnings
+/fixtures/vehicle/vehicle.glb: 0 errors, 0 warnings
+/animation/fixtures/khronos/Animation_Node_00.gltf: 0 errors, 0 warnings
+/animation/fixtures/khronos/Animation_Node_01.gltf: 0 errors, 0 warnings
+/animation/fixtures/khronos/Animation_Node_02.gltf: 0 errors, 0 warnings
+/animation/fixtures/khronos/Animation_Node_03.gltf: 0 errors, 0 warnings
+/animation/fixtures/khronos/Animation_Node_04.gltf: 0 errors, 0 warnings
+/animation/fixtures/khronos/Animation_Node_05.gltf: 0 errors, 0 warnings
+/animation/fixtures/synthetic/names.gltf: 0 errors, 0 warnings
+/animation/fixtures/synthetic/rig-separate.gltf: 0 errors, 0 warnings
+/animation/fixtures/synthetic/rig-shared.gltf: 0 errors, 0 warnings
+/clips/fixtures/branches.gltf: 0 errors, 0 warnings
+/clips/fixtures/names-mounted.gltf: 0 errors, 0 warnings
+/clips/fixtures/turns-encoded.gltf: 0 errors, 0 warnings
+/clips/fixtures/turns.gltf: 0 errors, 0 warnings
+/extensions/fixtures/combined/vehicle.gltf: 0 errors, 2 warnings
+/extensions/fixtures/draco/vehicle.gltf: 0 errors, 0 warnings
+/extensions/fixtures/ktx2/vehicle.gltf: 0 errors, 2 warnings
+/extensions/fixtures/meshopt/vehicle.gltf: 0 errors, 0 warnings
+/motion/fixtures/rig-split.gltf: 0 errors, 0 warnings
+$ bun test ./tests/unit/
+bun test v1.3.14 (0d9b296a)
+
+tests/unit/compressed-animation.test.ts:
+(pass) on-demand Meshopt rig clips match the original tracks, recover and release one shared binary [27.15ms]
+(pass) a missing Meshopt decoder rejects before requesting animation data and allows configuration and retry [5.86ms]
+(pass) a raw accessor cannot read a Meshopt placeholder as a real buffer [2.20ms]
+(pass) a canceled Meshopt decode cannot replace a successful retry [4.48ms]
+(pass) optional Meshopt clips use the marked external fallback without a decoder [6.73ms]
+
+tests/unit/skins.test.ts:
+(pass) renewed parser uses the original live bones and shares a skin until its last owner releases it [2.55ms]
+(pass) cannot detach the only joint subtree of a live skinned mesh [0.73ms]
+(pass) a completed clip can supply the later mesh read without a second shared binary request [1.41ms]
+(pass) a batch never hands out a cached clip whose target left during a sibling build [2.36ms]
+(pass) releasing the last morph or skin owner drops the complete shared binary [2.56ms]
+
+tests/unit/entry.test.ts:
+(pass) shares geometry only within a session (fault = false) [5.39ms]
+(pass) shares geometry only within a session (fault = true) [3.72ms]
+
+tests/unit/compatibility.test.ts:
+(pass) only a typed, early and actionable refusal is accepted [0.13ms]
+(pass) the bypass changes one gate and refuses to guess [0.17ms]
+(pass) adapter needs are read from the built code [0.18ms]
+(pass) differences name the path and never hide a missing value [0.10ms]
+
+tests/unit/failed-branch.test.ts:
+(pass) failed morph subtrees neither accumulate geometry nor pin scene bytes [14.92ms]
+(pass) morph views requested after a sibling failure cannot repopulate the scene cache [8.15ms]
+
+tests/unit/session.test.ts:
+(pass) detach retains the branch, release forgets its descendants and preserves caller assets [3.38ms]
+(pass) caller plugin material and texture survive release and final disposal [0.98ms]
+(pass) release during I/O cannot mount a late result or invalidate its replacement [1.49ms]
+(pass) lifecycle actions reject invalid roots and a pre-canceled wait cannot mount [0.81ms]
+(pass) an abandoned load leaves the manager ready without reporting a failed transfer [11.67ms]
+
+tests/unit/distribution.test.ts:
+(pass) performance report uses midpoint median and nearest-rank p95 without dropping outliers [1.06ms]
+(pass) recorded series  preserves 20 observations per configuration [18.35ms]
+(pass) recorded series slow/ preserves 20 observations per configuration [14.52ms]
+
+tests/unit/rig-retry.test.ts:
+(pass) live self-contained skeleton after failure [13.41ms]
+(pass) live self-contained skeleton after abort [9.76ms]
+(pass) releasing a rig while an unrelated branch is loading never reuses dead bones [4.26ms]
+(pass) one binary serves a concurrent mesh and clip even if the clip caller leaves [15.73ms]
+(pass) mixed skinned and ordinary instances of one mesh retain their own type [3.02ms]
+(pass) private motion fetch honors use-credentials on the loader [1.89ms]
+
+tests/unit/clips/lifetime.test.ts:
+(pass) selectors, order, duplicates and identity [4.46ms]
+(pass) bad selectors fail before any transfer [1.29ms]
+(pass) targets outside the live tree fail the whole batch before any transfer [2.29ms]
+(pass) unsupported extensions fail before any transfer [7.91ms]
+(pass) concurrent clips share one transfer, and the last owner drops it [6.76ms]
+(pass) a buffer the scene already requested is reused, retained and never aborted [1.77ms]
+(pass) one aborted caller leaves the shared load running [2.98ms]
+(pass) the last aborted caller cancels the download and leaves a clean retry [4.00ms]
+(pass) an abort before the load starts makes no request [1.39ms]
+(pass) release and dispose reject pending callers and cancel their downloads [3.28ms]
+(pass) a failed transfer fails its clips once and can be retried, even from the manager [5.53ms]
+(pass) a failed shared read is asked for again on retry [3.83ms]
+(pass) invalidation retires only clips that use a departing node [4.36ms]
+(pass) invalidation rejects an affected pending clip and spares the others [3.05ms]
+(pass) releasing from onClipBuilt or from the manager rejects instead of handing out a retired clip [2.07ms]
+(pass) private transport uses the loader URL modifier, headers and credentials [3.01ms]
+(pass) the URL modifier decides which file is fetched [1.76ms]
+(pass) aborting the manager cancels the transfer without poisoning a retry [4.77ms]
+(pass) releasing as the manager starts the load makes no request and retains nothing [9.24ms]
+
+tests/unit/clips/tracks.test.ts:
+(pass) every clip of banzi2.gltf matches stock r187 [25.33ms]
+(pass) every clip of rig-separate.gltf matches stock r187 [7.92ms]
+(pass) every clip of rig-shared.gltf matches stock r187 [2.99ms]
+(pass) every clip of Animation_Node_00.gltf matches stock r187 [2.06ms]
+(pass) every clip of Animation_Node_01.gltf matches stock r187 [0.71ms]
+(pass) every clip of Animation_Node_02.gltf matches stock r187 [0.52ms]
+(pass) every clip of Animation_Node_03.gltf matches stock r187 [0.66ms]
+(pass) every clip of Animation_Node_04.gltf matches stock r187 [0.66ms]
+(pass) every clip of Animation_Node_05.gltf matches stock r187 [0.55ms]
+(pass) a mixer drives joints and every primitive of a morph mesh [1.93ms]
+(pass) weights skip nested source nodes and application children [0.93ms]
+(pass) colliding names bind by source ID, and a channel without a target is ignored [2.42ms]
+(pass) accessor storage > strided and normalized [2.22ms]
+(pass) accessor storage > sparse over a view [1.56ms]
+(pass) accessor storage > sparse over zeros [1.03ms]
+(pass) accessor storage > tracks never alias the retained buffer [1.30ms]
+(pass) a child mesh under a single-primitive morph node stays unbound [2.41ms]
+
+tests/unit/resources/resources.test.ts:
+(pass) loading > concurrent calls share one read and one mount, then hit the cache silently [0.84ms]
+(pass) loading > branches load independently [0.18ms]
+(pass) loading > manager onLoad sees the mounted branch before callers resume [0.11ms]
+(pass) loading > onError can retry synchronously and a failure reaches every caller [0.18ms]
+(pass) loading > a start callback that throws rejects and permits retry [0.14ms]
+(pass) loading > a failed mount is undone, freed and retried with a fresh read [0.28ms]
+(pass) abort > rejects only its caller and keeps the shared read [0.15ms]
+(pass) abort > the last abort cancels and invalidates synchronously, then frees the late result [0.18ms]
+(pass) abort > an already aborted signal neither reads nor remounts [0.12ms]
+(pass) abort > aborting before the request starts performs no read [0.05ms]
+(pass) abort > aborting after completion leaves the branch loaded [0.08ms]
+(pass) abort > a read that honors abort settles without an unhandled rejection [0.09ms]
+(pass) races > an abandoned read cannot disturb its replacement, old first [0.29ms]
+(pass) races > an abandoned read cannot disturb its replacement, new first [0.08ms]
+(pass) races > a late failure cannot cancel the replacement [0.11ms]
+(pass) races > a late result identical to the live root is ignored [0.08ms]
+(pass) races > a release waits for a pending branch that may adopt the same cached resource [0.12ms]
+(pass) races > waiting resources are freed when the pending branch fails [0.09ms]
+(pass) races > waiting resources are freed when the pending branch is released [0.06ms]
+(pass) races > an uncancellable abandoned read does not hold back other releases [0.12ms]
+(pass) races > release inside onLoad rejects callers still in flight [0.10ms]
+(pass) races > detach inside onLoad rejects callers still in flight [0.04ms]
+(pass) races > dispose inside onLoad rejects callers still in flight [0.05ms]
+(pass) races > release during mount leaves nothing mounted [0.14ms]
+(pass) races > dispose during mount leaves nothing mounted [0.06ms]
+(pass) races > callbacks that reload during release start a request that stays valid [0.16ms]
+(pass) races > an abort listener that reloads starts a request that stays valid [1.58ms]
+(pass) ownership > frees each distinct resource once, after its last owner [0.42ms]
+(pass) ownership > the initial scene keeps shared resources until disposal [0.14ms]
+(pass) ownership > records material arrays and every texture slot, including uniforms [0.32ms]
+(pass) ownership > frees the loaded originals, never application replacements [0.24ms]
+(pass) ownership > never closes images [0.10ms]
+(pass) ownership > a resource returned again after it was freed is owned and freed again [0.11ms]
+(pass) detach > keeps resources and remounts the same root without a read or manager event [0.14ms]
+(pass) detach > respects a root the application moved and remounts one it removed [0.09ms]
+(pass) detach > cancels a pending load [0.14ms]
+(pass) detach > a failed remount stays detached, cached and retryable [0.12ms]
+(pass) release and dispose > release is idempotent, works while detached and allows a fresh load [0.11ms]
+(pass) release and dispose > dispose rejects pending and new work, frees once and leaves the graph intact [0.24ms]
+(pass) release and dispose > 50 cycles keep one copy alive and free everything exactly once [2.45ms]
+
+tests/unit/static/static.test.ts:
+(pass) open > loads only resources used by the initial scene and preserves relative URLs [2.52ms]
+(pass) open > matches a normal load after nested and out-of-order mounts [1.53ms]
+(pass) open > inserts deferred scene roots in authored order [0.60ms]
+(pass) open > returns live nodes that share one mesh [0.61ms]
+(pass) open > keeps application objects and custom loader plugins [0.93ms]
+(pass) open > honors loader path and resourcePath [0.94ms]
+(pass) open > reports manager completion once per operation [0.68ms]
+(pass) selection > MISSING exclusion [ "Nope" ] reports [] before resources load [1.89ms]
+(pass) selection > MISSING exclusion [ "Orphan" ] reports [] before resources load [0.30ms]
+(pass) selection > MISSING exclusion [ "Body" ] reports [] before resources load [0.14ms]
+(pass) selection > MISSING exclusion [ "Interior001" ] reports [] before resources load [0.21ms]
+(pass) selection > AMBIGUOUS exclusion [ "Twin" ] reports [ 6, 7 ] before resources load [0.21ms]
+(pass) selection > UNSUPPORTED exclusion [ "Seat", "Vehicle" ] reports [ 0, 5 ] before resources load [0.14ms]
+(pass) selection > loadNode selects exact source names and leaves a failed selection side-effect free [1.31ms]
+(pass) selection > rejects several scenes [0.26ms]
+(pass) selection > rejects no scene [0.14ms]
+(pass) selection > rejects a skinned node [0.14ms]
+(pass) selection > rejects a cycle [0.14ms]
+(pass) selection > rejects a shared child [0.13ms]
+(pass) selection > rejects a dangling child [0.47ms]
+(pass) selection > rejects an embedded buffer [1.09ms]
+(pass) selection > rejects a pivot without its first child [0.22ms]
+(pass) requests > missing image rejects primitive mode 0 and permits retry [2.82ms]
+(pass) requests > missing image rejects primitive mode 1 and permits retry [2.59ms]
+(pass) requests > a live material edited by the application is not a failed download [1.21ms]
+(pass) requests > concurrent calls share one parse and one mount [2.22ms]
+(pass) requests > concurrent siblings keep authored order when the later one finishes first [0.79ms]
+(pass) requests > rejects every caller on a failed interior.bin, then retries [1.03ms]
+(pass) requests > rejects every caller on a failed interior.png, then retries [2.97ms]
+(pass) requests > reopens after a failed open [0.89ms]
+(pass) requests > disposal rejects late and new work without mounting [2.94ms]
+(pass) requests > disposal is per session [1.30ms]
+(pass) banzi2 source defers the blue paddle texture [1.92ms]
+
+ 141 pass
+ 0 fail
+ 2533 expect() calls
+Ran 141 tests across 12 files. [458.00ms]
+$ playwright test tests/browser
+
+Running 29 tests using 1 worker
+
+(node:33987) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/browser/bindings.spec.ts:12:3 › source IDs survive detach and rebind on release for Arm_1 (402ms)
+  ✓   2 tests/browser/bindings.spec.ts:12:3 › source IDs survive detach and rebind on release for FENDI_PAIZI.001 (383ms)
+  ✓   3 tests/browser/eager.spec.ts:13:1 › eager vehicle fixtures are valid glTF (16ms)
+  ✓   4 tests/browser/eager.spec.ts:22:3 › eager banzi eager renders, activates and keeps its resources (1.2s)
+  ✓   5 tests/browser/eager.spec.ts:22:3 › eager vehicle eager renders, activates and keeps its resources (1.1s)
+  ✓   6 tests/browser/eager.spec.ts:22:3 › eager vehicle glb renders, activates and keeps its resources (1.1s)
+  ✓   7 tests/browser/eager.spec.ts:45:1 › eager vehicle glb equals the external glTF (745ms)
+  ✓   8 tests/browser/faults.spec.ts:11:1 › lazy session recovers after interior.bin fails once (885ms)
+  ✓   9 tests/browser/faults.spec.ts:39:1 › retrying the blue variant reuses the live geometry and common maps (593ms)
+  ✓  10 tests/browser/faults.spec.ts:73:1 › v1 outcome after interior.bin fails once (93ms)
+  ✓  11 tests/browser/faults.spec.ts:95:3 › eager missing texture observation (460ms)
+  ✓  12 tests/browser/faults.spec.ts:95:3 › lazy missing texture observation (471ms)
+  ✓  13 tests/browser/lazy.spec.ts:10:3 › lazy banzi matches the stock control (2.3s)
+  ✓  14 tests/browser/lazy.spec.ts:10:3 › lazy vehicle matches the stock control (2.4s)
+  ✓  15 tests/browser/lifecycle.spec.ts:7:3 › vehicle releases and reloads 50 times without renderer growth (2.9s)
+  ✓  16 tests/browser/lifecycle.spec.ts:7:3 › banzi releases and reloads 50 times without renderer growth (4.5s)
+  ✓  17 tests/browser/lifecycle.spec.ts:69:1 › one canceled caller leaves the in-flight binary usable by another (335ms)
+  ✓  18 tests/browser/lifecycle.spec.ts:93:1 › closes only the released bitmap and keeps the shared image readable (493ms)
+  ✓  19 tests/browser/lifecycle.spec.ts:117:1 › a bitmap held by the application cache survives release and disposal (208ms)
+  ✓  20 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after release (261ms)
+  ✓  21 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after abort (276ms)
+  ✓  22 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after partial (280ms)
+  ✓  23 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after switch (262ms)
+  ✓  24 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after texture (229ms)
+  ✓  25 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for instanced (86ms)
+  ✓  26 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for plugin (85ms)
+  ✓  27 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for skin (76ms)
+  ✓  28 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for lines (88ms)
+  ✓  29 tests/browser/pending.spec.ts:6:1 › rapid selection changes abandon pending mounts and share one final download (999ms)
+
+  29 passed (24.4s)
+$ playwright test tests/animation
+
+Running 45 tests using 1 worker
+
+(node:34173) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/animation/controls.spec.ts:28:1 › linear rotation reaches 90 degrees halfway through a 180 degree turn (8ms)
+  ✓   2 tests/animation/controls.spec.ts:37:3 › control banzi2 an1 rejects drop (295ms)
+  ✓   3 tests/animation/controls.spec.ts:37:3 › control banzi2 an1 rejects duplicate (180ms)
+  ✓   4 tests/animation/controls.spec.ts:37:3 › control banzi2 an1 rejects loop (152ms)
+  ✓   5 tests/animation/controls.spec.ts:37:3 › control banzi2 an1 rejects late (191ms)
+  ✓   6 tests/animation/controls.spec.ts:37:3 › control banzi2 an1_FENDI_PAIZI.001 rejects retarget (134ms)
+  ✓   7 tests/animation/controls.spec.ts:37:3 › control Animation_Node_00 linear translation rejects late (112ms)
+  ✓   8 tests/animation/controls.spec.ts:37:3 › control Animation_Node_01 linear rotation rejects late (118ms)
+  ✓   9 tests/animation/controls.spec.ts:37:3 › control Animation_Node_02 linear scale rejects late (141ms)
+  ✓  10 tests/animation/controls.spec.ts:37:3 › control Animation_Node_03 step translation rejects linear (94ms)
+  ✓  11 tests/animation/controls.spec.ts:37:3 › control Animation_Node_04 cubic translation rejects linear (93ms)
+  ✓  12 tests/animation/controls.spec.ts:37:3 › control Animation_Node_05 cubic rotation rejects linear (135ms)
+  ✓  13 tests/animation/controls.spec.ts:37:3 › control names duplicates rejects authoredName (85ms)
+  ✓  14 tests/animation/controls.spec.ts:37:3 › control rig-shared bend rejects bones (92ms)
+  ✓  15 tests/animation/controls.spec.ts:37:3 › control rig-shared smile rejects drop (100ms)
+  ✓  16 tests/animation/controls.spec.ts:37:3 › control rig-shared wave rejects linear (97ms)
+  ✓  17 tests/animation/controls.spec.ts:37:3 › control rig-separate wave rejects loop (109ms)
+  ✓  18 tests/animation/controls.spec.ts:49:1 › keys and midpoints alone cannot see cubic rotation in Animation_Node_05 (229ms)
+  ✓  19 tests/animation/controls.spec.ts:67:1 › comparison accepts half of each tolerance and rejects double (8ms)
+  ✓  20 tests/animation/controls.spec.ts:83:1 › comparison rejects structural errors, NaN and empty references (10ms)
+  ✓  21 tests/animation/reference.spec.ts:7:3 › reference banzi2 an1 (290ms)
+  ✓  22 tests/animation/reference.spec.ts:7:3 › reference banzi2 an1_FENDI_PAIZI.000 (228ms)
+  ✓  23 tests/animation/reference.spec.ts:7:3 › reference banzi2 an1_FENDI_PAIZI.001 (242ms)
+  ✓  24 tests/animation/reference.spec.ts:7:3 › reference Animation_Node_00 linear translation (188ms)
+  ✓  25 tests/animation/reference.spec.ts:7:3 › reference Animation_Node_01 linear rotation (174ms)
+  ✓  26 tests/animation/reference.spec.ts:7:3 › reference Animation_Node_02 linear scale (217ms)
+  ✓  27 tests/animation/reference.spec.ts:7:3 › reference Animation_Node_03 step translation (407ms)
+  ✓  28 tests/animation/reference.spec.ts:7:3 › reference Animation_Node_04 cubic translation (182ms)
+  ✓  29 tests/animation/reference.spec.ts:7:3 › reference Animation_Node_05 cubic rotation (179ms)
+  ✓  30 tests/animation/reference.spec.ts:7:3 › reference names duplicates (161ms)
+  ✓  31 tests/animation/reference.spec.ts:7:3 › reference names targetless (160ms)
+  ✓  32 tests/animation/reference.spec.ts:7:3 › reference names outside (160ms)
+  ✓  33 tests/animation/reference.spec.ts:7:3 › reference rig-shared bend (184ms)
+  ✓  34 tests/animation/reference.spec.ts:7:3 › reference rig-shared smile (186ms)
+  ✓  35 tests/animation/reference.spec.ts:7:3 › reference rig-shared wave (179ms)
+  ✓  36 tests/animation/reference.spec.ts:7:3 › reference rig-separate bend (166ms)
+  ✓  37 tests/animation/reference.spec.ts:7:3 › reference rig-separate smile (175ms)
+  ✓  38 tests/animation/reference.spec.ts:7:3 › reference rig-separate wave (216ms)
+  ✓  39 tests/animation/reference.spec.ts:38:1 › banzi2 clips cover 0 to 2.25 seconds on the authored variants (161ms)
+  ✓  40 tests/animation/reference.spec.ts:53:1 › colliding names and missing targets keep to original IDs (105ms)
+  ✓  41 tests/animation/reference.spec.ts:78:1 › stock misplaces motion when a generated name collides, source IDs do not (164ms)
+  ✓  42 tests/animation/reference.spec.ts:90:1 › two meshes share one animated skeleton and storage does not change poses (193ms)
+  ✓  43 tests/animation/transfer.spec.ts:24:3 › transfer rig-separate (251ms)
+  ✓  44 tests/animation/transfer.spec.ts:24:3 › transfer rig-shared (440ms)
+  ✓  45 tests/animation/transfer.spec.ts:24:3 › transfer banzi2 (305ms)
+
+  45 passed (9.8s)
+bun test v1.3.14 (0d9b296a)
+
+benchmarks/dashboard/tests/unit.test.ts:
+(pass) summaries use the middle pair and nearest-rank p95 [2.06ms]
+(pass) formatting and change never invent a ratio [2.05ms]
+(pass) grouping keeps separators inside values apart [0.20ms]
+(pass) incomplete samples are refused [0.28ms]
+(pass) loaders are offered only for inputs they can run [0.13ms]
+(pass) CSV keeps raw fields, quotes text and defuses formulas [0.67ms]
+(pass) paths normalize without hiding a parent folder [0.38ms]
+(pass) a folder resolves sidecars and lists usable parts [3.57ms]
+(pass) missing, remote and ambiguous sidecars are explained [0.38ms]
+(pass) loose, encoded and parent-folder sidecars resolve [0.11ms]
+(pass) parts need a unique name and a mesh, and cycles end [0.07ms]
+(pass) broken files are refused by name [1.00ms]
+(pass) a GLB runs alone and can be half of a pair [0.37ms]
+(pass) every object URL is revoked once, and files are shared [0.69ms]
+(pass) input files use their folder path when there is one [0.05ms]
+(pass) unsupported uploads explain their limits before a trial starts [0.60ms]
+
+benchmarks/investigation/stats.test.ts:
+(pass) median and nearest-rank p95 [0.11ms]
+(pass) the bootstrap is repeatable and brackets the median [28.24ms]
+(pass) concurrent intervals count once and are clipped [0.57ms]
+(pass) twenty rounds pair the modes, alternate their order and move through the positions [1.39ms]
+(pass) critical phases add up and overlapping work stays separate [0.67ms]
+
+benchmarks/lab/conditions.test.ts:
+(pass) load monitor returns bounded system-wide busy core count [52.14ms]
+
+ 22 pass
+ 0 fail
+ 341 expect() calls
+Ran 22 tests across 3 files. [123.00ms]
+$ playwright test -c benchmarks/dashboard/tests/playwright.config.ts
+
+Running 14 tests using 1 worker
+
+(node:34605) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 benchmarks/dashboard/tests/ui.check.ts:30:1 › runs every loader serially, rotates the order and keeps the final poses (2.7s)
+  ✓   2 benchmarks/dashboard/tests/ui.check.ts:59:1 › reports a failed loader and still runs the others (1.0s)
+  ✓   3 benchmarks/dashboard/tests/ui.check.ts:69:1 › stops after the current run and locks the setup meanwhile (940ms)
+  ✓   4 benchmarks/dashboard/tests/ui.check.ts:79:1 › a single GLB offers stock only (238ms)
+  ✓   5 benchmarks/dashboard/tests/ui.check.ts:87:1 › runs uploaded files with sidecars, a chosen part and a manual pair (580ms)
+  ✓   6 benchmarks/dashboard/tests/ui.check.ts:125:1 › takes a dropped folder-style list and a manual pair alone (373ms)
+  ✓   7 benchmarks/dashboard/tests/ui.check.ts:142:1 › a folder offers a choice between its models (116ms)
+  ✓   8 benchmarks/dashboard/tests/ui.check.ts:150:1 › filters, summarizes and exports recorded runs (242ms)
+  ✓   9 benchmarks/dashboard/tests/ui.check.ts:168:1 › says so when the server has nothing to give (174ms)
+  ✓  10 benchmarks/dashboard/tests/ui.check.ts:180:1 › frame strips answer to the keyboard (480ms)
+  ✓  11 benchmarks/dashboard/tests/ui.check.ts:191:44 › fits 320px without sideways scrolling (481ms)
+  ✓  12 benchmarks/dashboard/tests/ui.check.ts:191:44 › fits 390px without sideways scrolling (433ms)
+  ✓  13 benchmarks/dashboard/tests/ui.check.ts:191:44 › fits 768px without sideways scrolling (430ms)
+  ✓  14 benchmarks/dashboard/tests/ui.check.ts:191:44 › fits 1280px without sideways scrolling (427ms)
+
+  14 passed (10.1s)
+$ playwright test tests/clips
+
+Running 65 tests using 1 worker
+
+(node:34682) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/clips/branches.spec.ts:16:3 › clips follow banzi2 second board through detach, remount, release and reload (504ms)
+  ✓   2 tests/clips/branches.spec.ts:16:3 › clips follow morph weights through detach, remount, release and reload (257ms)
+  ✓   3 tests/clips/branches.spec.ts:16:3 › clips follow repeated names through detach, remount, release and reload (284ms)
+  ✓   4 tests/clips/branches.spec.ts:16:3 › clips follow colliding name through detach, remount, release and reload (242ms)
+  ✓   5 tests/clips/branches.spec.ts:53:3 › a deferred skinned mesh joins the live skeleton with shared storage (232ms)
+  ✓   6 tests/clips/branches.spec.ts:53:3 › a deferred skinned mesh joins the live skeleton with separate storage (223ms)
+  ✓   7 tests/clips/branches.spec.ts:71:1 › an application mixer binds the reloaded node and a retired clip moves nothing live (79ms)
+  ✓   8 tests/clips/branches.spec.ts:114:3 › detach retires a pending clip for that branch only (283ms)
+  ✓   9 tests/clips/branches.spec.ts:114:3 › release retires a pending clip for that branch only (270ms)
+  ✓  10 tests/clips/branches.spec.ts:138:1 › dispose retires pending and finished clips for good (180ms)
+  ✓  11 tests/clips/controls.spec.ts:12:1 › 18 cases hold 444 sample times, 6 of them on the clip without a live target (10ms)
+  ✓  12 tests/clips/controls.spec.ts:21:1 › the mounted twin of names.gltf differs only by its scene roots (0ms)
+  ✓  13 tests/clips/controls.spec.ts:31:3 › stock plays turns as the source file dictates (78ms)
+  ✓  14 tests/clips/controls.spec.ts:31:3 › stock plays turns-encoded as the source file dictates (78ms)
+  ✓  15 tests/clips/controls.spec.ts:31:3 › stock plays names-mounted as the source file dictates (90ms)
+  ✓  16 tests/clips/controls.spec.ts:31:3 › stock plays branches as the source file dictates (119ms)
+  ✓  17 tests/clips/controls.spec.ts:40:1 › half turns follow the sphere and shared names expose wrong targets (232ms)
+  ✓  18 tests/clips/controls.spec.ts:56:1 › the document walk finds live nodes with and without a branch (80ms)
+  ✓  19 tests/clips/controls.spec.ts:68:1 › a correct clip passes on the candidate scene and a misdirected one fails (181ms)
+  ✓  20 tests/clips/controls.spec.ts:78:1 › a cached file still counts as a request (79ms)
+  ✓  21 tests/clips/controls.spec.ts:86:3 › one refused connection reaches the page, then the file loads (98ms)
+  ✓  22 tests/clips/controls.spec.ts:86:3 › one body cut short reaches the page, then the file loads (115ms)
+  ✓  23 tests/clips/controls.spec.ts:86:3 › one server error reaches the page, then the file loads (89ms)
+  ✓  24 tests/clips/playback.spec.ts:10:3 › candidate banzi2 an1 (213ms)
+  ✓  25 tests/clips/playback.spec.ts:10:3 › candidate banzi2 an1_FENDI_PAIZI.000 (218ms)
+  ✓  26 tests/clips/playback.spec.ts:10:3 › candidate banzi2 an1_FENDI_PAIZI.001 (201ms)
+  ✓  27 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_00 linear translation (171ms)
+  ✓  28 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_01 linear rotation (156ms)
+  ✓  29 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_02 linear scale (155ms)
+  ✓  30 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_03 step translation (158ms)
+  ✓  31 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_04 cubic translation (142ms)
+  ✓  32 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_05 cubic rotation (132ms)
+  ✓  33 tests/clips/playback.spec.ts:10:3 › candidate names duplicates (137ms)
+  ✓  34 tests/clips/playback.spec.ts:10:3 › candidate names targetless (134ms)
+  ✓  35 tests/clips/playback.spec.ts:10:3 › candidate names outside (163ms)
+  ✓  36 tests/clips/playback.spec.ts:10:3 › candidate rig-shared bend (152ms)
+  ✓  37 tests/clips/playback.spec.ts:10:3 › candidate rig-shared smile (144ms)
+  ✓  38 tests/clips/playback.spec.ts:10:3 › candidate rig-shared wave (134ms)
+  ✓  39 tests/clips/playback.spec.ts:10:3 › candidate rig-separate bend (170ms)
+  ✓  40 tests/clips/playback.spec.ts:10:3 › candidate rig-separate smile (195ms)
+  ✓  41 tests/clips/playback.spec.ts:10:3 › candidate rig-separate wave (216ms)
+  ✓  42 tests/clips/playback.spec.ts:30:3 › candidate plays every turns clip (181ms)
+  ✓  43 tests/clips/playback.spec.ts:30:3 › candidate plays every turns-encoded clip (326ms)
+  ✓  44 tests/clips/playback.spec.ts:30:3 › candidate plays every branches clip (528ms)
+  ✓  45 tests/clips/playback.spec.ts:46:1 › candidate keeps a colliding name on its own node where stock does not (242ms)
+  ✓  46 tests/clips/playback.spec.ts:56:1 › a channel without a target is skipped, one with a missing target is refused (232ms)
+  ✓  47 tests/clips/playback.spec.ts:69:1 › a target that is not in the document is never bound (126ms)
+  ✓  48 tests/clips/requests.spec.ts:9:1 › separate keyframes transfer once, on demand, until the last owner lets go (548ms)
+  ✓  49 tests/clips/requests.spec.ts:34:3 › rig-shared clips reuse the buffer the scene already has (353ms)
+  ✓  50 tests/clips/requests.spec.ts:34:3 › banzi2 clips reuse the buffer the scene already has (726ms)
+  ✓  51 tests/clips/requests.spec.ts:51:1 › each buffer lives as long as some clip needs it (176ms)
+  ✓  52 tests/clips/requests.spec.ts:67:1 › concurrent callers share one clip, one build and one transfer (298ms)
+  ✓  53 tests/clips/requests.spec.ts:86:1 › one aborted caller leaves the shared work to the others (303ms)
+  ✓  54 tests/clips/requests.spec.ts:109:1 › a fully aborted clip leaves nothing behind and loads later (625ms)
+  ✓  55 tests/clips/requests.spec.ts:125:1 › releasing a pending clip rejects its callers and spares its neighbour (387ms)
+  ✓  56 tests/clips/requests.spec.ts:142:3 › a clip recovers in the same session after one refused connection (323ms)
+  ✓  57 tests/clips/requests.spec.ts:142:3 › a clip recovers in the same session after one body cut short (318ms)
+  ✓  58 tests/clips/requests.spec.ts:142:3 › a clip recovers in the same session after one server error (346ms)
+  ✓  59 tests/clips/requests.spec.ts:173:3 › 100 load and release cycles with separate storage hold nothing (805ms)
+  ✓  60 tests/clips/requests.spec.ts:173:3 › 100 load and release cycles with shared storage hold nothing (474ms)
+  ✓  61 tests/clips/selection.spec.ts:5:1 › names keep their order and an unnamed clip uses its index (112ms)
+  ✓  62 tests/clips/selection.spec.ts:13:1 › loadClips defaults to every clip and keeps caller order and repeats (116ms)
+  ✓  63 tests/clips/selection.spec.ts:23:1 › unknown and repeated names are refused before any transfer (111ms)
+  ✓  64 tests/clips/selection.spec.ts:34:1 › a clip for an unloaded branch is refused before any transfer (95ms)
+  ✓  65 tests/clips/selection.spec.ts:48:1 › releaseClip accepts either selector and gives up one clip (91ms)
+
+  65 passed (15.8s)
+$ bun benchmarks/motion/ui.ts
+Playback, pose pixels, scrub, release, responsive layout, all models, exports and local files passed. ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)
+$ playwright test tests/extensions
+
+Running 36 tests using 1 worker
+
+(node:34932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/extensions/faults.spec.ts:18:3 › draco refuses to open without its required draco decoder (701ms)
+  ✓   2 tests/extensions/faults.spec.ts:18:3 › combined refuses to open without its required draco decoder (682ms)
+  ✓   3 tests/extensions/faults.spec.ts:18:3 › combined refuses to open without its required meshopt decoder (648ms)
+  ✓   4 tests/extensions/faults.spec.ts:34:3 › meshopt loads Interior in the same session once the missing meshopt decoder is set (525ms)
+  ✓   5 tests/extensions/faults.spec.ts:34:3 › ktx2 loads Interior in the same session once the missing ktx2 decoder is set (616ms)
+  ✓   6 tests/extensions/faults.spec.ts:34:3 › combined loads Interior in the same session once the missing ktx2 decoder is set (613ms)
+  ✓   7 tests/extensions/faults.spec.ts:58:5 › draco retries branches/interior/interior.drc in the same session after it is refused (548ms)
+  ✓   8 tests/extensions/faults.spec.ts:58:5 › draco retries branches/interior/interior.drc in the same session after it is cut in half (548ms)
+  ✓   9 tests/extensions/faults.spec.ts:58:5 › meshopt retries branches/interior/interior.bin in the same session after it is refused (604ms)
+  ✓  10 tests/extensions/faults.spec.ts:58:5 › meshopt retries branches/interior/interior.bin in the same session after it is cut in half (563ms)
+  ✓  11 tests/extensions/faults.spec.ts:58:5 › ktx2 retries branches/interior/textures/interior.ktx2 in the same session after it is refused (677ms)
+  ✓  12 tests/extensions/faults.spec.ts:58:5 › ktx2 retries branches/interior/textures/interior.ktx2 in the same session after it is cut in half (649ms)
+  ✓  13 tests/extensions/faults.spec.ts:58:5 › combined retries branches/interior/interior.drc in the same session after it is refused (681ms)
+  ✓  14 tests/extensions/faults.spec.ts:58:5 › combined retries branches/interior/interior.drc in the same session after it is cut in half (656ms)
+  ✓  15 tests/extensions/faults.spec.ts:58:5 › combined retries branches/interior/seat/seat.bin in the same session after it is refused (656ms)
+  ✓  16 tests/extensions/faults.spec.ts:58:5 › combined retries branches/interior/seat/seat.bin in the same session after it is cut in half (721ms)
+  ✓  17 tests/extensions/faults.spec.ts:58:5 › combined retries branches/interior/textures/interior.ktx2 in the same session after it is refused (695ms)
+  ✓  18 tests/extensions/faults.spec.ts:58:5 › combined retries branches/interior/textures/interior.ktx2 in the same session after it is cut in half (761ms)
+  ✓  19 tests/extensions/fixtures.spec.ts:23:30 › draco files hold genuine compressed data for the source vehicle (23ms)
+  ✓  20 tests/extensions/fixtures.spec.ts:23:30 › meshopt files hold genuine compressed data for the source vehicle (7ms)
+  ✓  21 tests/extensions/fixtures.spec.ts:23:30 › ktx2 files hold genuine compressed data for the source vehicle (8ms)
+  ✓  22 tests/extensions/fixtures.spec.ts:23:30 › combined files hold genuine compressed data for the source vehicle (6ms)
+  ✓  23 tests/extensions/ownership.spec.ts:7:1 › shared KTX2 tasks have separate lifetimes and preserve caller hooks (350ms)
+  ✓  24 tests/extensions/ownership.spec.ts:18:1 › two image indices for the same file cannot resurrect a closed bitmap on reload (147ms)
+  ✓  25 tests/extensions/ownership.spec.ts:54:1 › one KTX2 transcode supports different wrap modes in concurrent sessions (148ms)
+  ✓  26 tests/extensions/parity.spec.ts:8:3 › draco loads Interior on demand and matches stock r187 (814ms)
+  ✓  27 tests/extensions/parity.spec.ts:39:3 › draco remounts, releases, reloads and reopens with the caller's decoders (701ms)
+  ✓  28 tests/extensions/parity.spec.ts:8:3 › meshopt loads Interior on demand and matches stock r187 (798ms)
+  ✓  29 tests/extensions/parity.spec.ts:39:3 › meshopt remounts, releases, reloads and reopens with the caller's decoders (618ms)
+  ✓  30 tests/extensions/parity.spec.ts:8:3 › ktx2 loads Interior on demand and matches stock r187 (1.1s)
+  ✓  31 tests/extensions/parity.spec.ts:39:3 › ktx2 remounts, releases, reloads and reopens with the caller's decoders (775ms)
+  ✓  32 tests/extensions/parity.spec.ts:8:3 › combined loads Interior on demand and matches stock r187 (1.0s)
+  ✓  33 tests/extensions/parity.spec.ts:39:3 › combined remounts, releases, reloads and reopens with the caller's decoders (801ms)
+  ✓  34 tests/extensions/pending.spec.ts:8:3 › draco retries a corrupt buffer view while another branch is still downloading (301ms)
+  ✓  35 tests/extensions/pending.spec.ts:8:3 › ktx2 retries a corrupt buffer view while another branch is still downloading (383ms)
+  ✓  36 tests/extensions/pending.spec.ts:8:3 › meshopt retries a corrupt buffer view while another branch is still downloading (287ms)
+
+  36 passed (20.9s)
+$ bun run package:local && bun scripts/audit.ts && bun tests/consumer/check.ts output/lazy-gltf-loader-2.0.0-experimental.1.tgz && bun benchmarks/compression/check.ts
+$ bun pm pack --filename output/lazy-gltf-loader-2.0.0-experimental.1.tgz
+bun pack v1.3.14 (0d9b296a)
+$ bun run build
+$ tsc -p tsconfig.build.json && bun scripts/build.ts
+
+packed 4.80KB package.json
+packed 1.38KB README.md
+packed 1.17KB dist/experimental/clip-api.d.ts
+packed 2.24KB dist/experimental/contract.d.ts
+packed 151B dist/index.d.ts
+packed 44.59KB dist/index.js
+packed 17.28KB migration.html
+packed 9.20KB src/experimental/animation/index.ts
+packed 8.41KB src/experimental/animation/tracks.ts
+packed 2.30KB src/experimental/clip-api.ts
+packed 2.15KB src/experimental/contract.ts
+packed 65B src/experimental/index.ts
+packed 1.0KB src/experimental/lifecycle.ts
+packed 2.71KB src/experimental/meshopt.ts
+packed 18.76KB src/experimental/r187.ts
+packed 7.44KB src/experimental/resources/index.ts
+packed 12.0KB src/experimental/static/index.ts
+packed 283B src/index.ts
+
+output/lazy-gltf-loader-2.0.0-experimental.1.tgz
+
+Total files: 18
+Shasum: b1cd792934dd010f1e5420301ec517a09a1f4415
+Integrity: sha512-Wa5aW7jtnT4U2[...]xlw1dtTMM9z5Q==
+Unpacked size: 135.98KB
+Packed size: 39.1KB
+Verified tarball 2.0.0-experimental.1 fe0b6545f936f3b6a2e2f5908e5ea2a4350e7fc08bcd480d6100b856f046dc75 39091 bytes
+Consumer: <temporary directory>
+pass  the consumer is outside the repository
+pass  no parent folder offers modules or settings
+pass  the guide installs with Bun only
+pass  the package is the expected build
+pass  installed files equal the tar
+pass  one Three.js is installed
+pass  the guide has v2 examples
+pass  nodenext: the consumer and the guide compile
+pass  nodenext: types come from the installed declarations
+pass  nodenext: TypeScript reads no file outside the consumer
+pass  nodenext: exactly the 30 misuses are rejected
+pass  bundler: the consumer and the guide compile
+pass  bundler: types come from the installed declarations
+pass  bundler: TypeScript reads no file outside the consumer
+pass  bundler: exactly the 30 misuses are rejected
+pass  the bundle uses the installed package
+pass  the bundle uses no file outside the consumer
+pass  Node.js resolves one entry and no deep path
+pass  the package is ESM only
+pass  Bun, NodeNext output: the application and the package share Three.js r187
+pass  Bun, NodeNext output: the session scene is the application Group class
+pass  Bun, NodeNext output: opening skips the optional node and the motion file
+pass  Bun, NodeNext output: clip names are known before any clip loads
+pass  Bun, NodeNext output: a clip for an absent node names its target
+pass  Bun, NodeNext output: a clip is the application AnimationClip class
+pass  Bun, NodeNext output: the clip fetches its motion file once
+pass  Bun, NodeNext output: onClipBuilt reports the clip index
+pass  Bun, NodeNext output: playback moves the bone
+pass  Bun, NodeNext output: the pose equals the stock loader
+pass  Bun, NodeNext output: an optional node mounts in the scene
+pass  Bun, NodeNext output: loadClips keeps caller order and repeats
+pass  Bun, NodeNext output: a morph clip drives the optional node
+pass  Bun, NodeNext output: stats count the three clips and one motion buffer
+pass  Bun, NodeNext output: detach unmounts and retains resources
+pass  Bun, NodeNext output: detach retires the clips that target the node
+pass  Bun, NodeNext output: remounting keeps identity
+pass  Bun, NodeNext output: release frees the node geometry
+pass  Bun, NodeNext output: loading after release creates a new node
+pass  Bun, NodeNext output: a clip loads again for the new node
+pass  Bun, NodeNext output: a released clip is rebuilt on request
+pass  Bun, NodeNext output: dispose frees the initial scene once
+pass  Bun, NodeNext output: a disposed session holds no clips
+pass  Bun, NodeNext output: a disposed session rejects nodes and clips
+pass  Bun, NodeNext output: an aborted wait rejects with AbortError
+pass  Bun, NodeNext output: the other caller receives a nested node
+pass  Bun, NodeNext output: optional files are fetched once, on demand
+pass  Bun, NodeNext output: the model uses the application texture
+pass  Bun, NodeNext output: release rejects a pending load
+pass  Bun, NodeNext output: release frees what the session created
+pass  Bun, NodeNext output: application assets survive release and dispose
+pass  Bun, NodeNext output: a failed node load rejects and mounts nothing
+pass  Bun, NodeNext output: the same session retries the node
+pass  Bun, NodeNext output: a failed clip load rejects
+pass  Bun, NodeNext output: the same session retries the clip
+pass  Bun, NodeNext output: each retry repeats only the failed file
+pass  Bun, NodeNext output: an unknown node is MISSING
+pass  Bun, NodeNext output: a repeated name is AMBIGUOUS
+pass  Bun, NodeNext output: nested exclusions are UNSUPPORTED
+pass  Bun, NodeNext output: GLB is UNSUPPORTED
+pass  Bun, NodeNext output: an unknown clip is MISSING
+pass  Bun, NodeNext output: a permanent node cannot be detached
+pass  Bun, NodeNext output: every migration example runs in order
+pass  Bun, NodeNext output: exits cleanly
+pass  Bun, bundler output: the application and the package share Three.js r187
+pass  Bun, bundler output: the session scene is the application Group class
+pass  Bun, bundler output: opening skips the optional node and the motion file
+pass  Bun, bundler output: clip names are known before any clip loads
+pass  Bun, bundler output: a clip for an absent node names its target
+pass  Bun, bundler output: a clip is the application AnimationClip class
+pass  Bun, bundler output: the clip fetches its motion file once
+pass  Bun, bundler output: onClipBuilt reports the clip index
+pass  Bun, bundler output: playback moves the bone
+pass  Bun, bundler output: the pose equals the stock loader
+pass  Bun, bundler output: an optional node mounts in the scene
+pass  Bun, bundler output: loadClips keeps caller order and repeats
+pass  Bun, bundler output: a morph clip drives the optional node
+pass  Bun, bundler output: stats count the three clips and one motion buffer
+pass  Bun, bundler output: detach unmounts and retains resources
+pass  Bun, bundler output: detach retires the clips that target the node
+pass  Bun, bundler output: remounting keeps identity
+pass  Bun, bundler output: release frees the node geometry
+pass  Bun, bundler output: loading after release creates a new node
+pass  Bun, bundler output: a clip loads again for the new node
+pass  Bun, bundler output: a released clip is rebuilt on request
+pass  Bun, bundler output: dispose frees the initial scene once
+pass  Bun, bundler output: a disposed session holds no clips
+pass  Bun, bundler output: a disposed session rejects nodes and clips
+pass  Bun, bundler output: an aborted wait rejects with AbortError
+pass  Bun, bundler output: the other caller receives a nested node
+pass  Bun, bundler output: optional files are fetched once, on demand
+pass  Bun, bundler output: the model uses the application texture
+pass  Bun, bundler output: release rejects a pending load
+pass  Bun, bundler output: release frees what the session created
+pass  Bun, bundler output: application assets survive release and dispose
+pass  Bun, bundler output: a failed node load rejects and mounts nothing
+pass  Bun, bundler output: the same session retries the node
+pass  Bun, bundler output: a failed clip load rejects
+pass  Bun, bundler output: the same session retries the clip
+pass  Bun, bundler output: each retry repeats only the failed file
+pass  Bun, bundler output: an unknown node is MISSING
+pass  Bun, bundler output: a repeated name is AMBIGUOUS
+pass  Bun, bundler output: nested exclusions are UNSUPPORTED
+pass  Bun, bundler output: GLB is UNSUPPORTED
+pass  Bun, bundler output: an unknown clip is MISSING
+pass  Bun, bundler output: a permanent node cannot be detached
+pass  Bun, bundler output: every migration example runs in order
+pass  Bun, bundler output: exits cleanly
+pass  Node.js, native ESM: the application and the package share Three.js r187
+pass  Node.js, native ESM: the session scene is the application Group class
+pass  Node.js, native ESM: opening skips the optional node and the motion file
+pass  Node.js, native ESM: clip names are known before any clip loads
+pass  Node.js, native ESM: a clip for an absent node names its target
+pass  Node.js, native ESM: a clip is the application AnimationClip class
+pass  Node.js, native ESM: the clip fetches its motion file once
+pass  Node.js, native ESM: onClipBuilt reports the clip index
+pass  Node.js, native ESM: playback moves the bone
+pass  Node.js, native ESM: the pose equals the stock loader
+pass  Node.js, native ESM: an optional node mounts in the scene
+pass  Node.js, native ESM: loadClips keeps caller order and repeats
+pass  Node.js, native ESM: a morph clip drives the optional node
+pass  Node.js, native ESM: stats count the three clips and one motion buffer
+pass  Node.js, native ESM: detach unmounts and retains resources
+pass  Node.js, native ESM: detach retires the clips that target the node
+pass  Node.js, native ESM: remounting keeps identity
+pass  Node.js, native ESM: release frees the node geometry
+pass  Node.js, native ESM: loading after release creates a new node
+pass  Node.js, native ESM: a clip loads again for the new node
+pass  Node.js, native ESM: a released clip is rebuilt on request
+pass  Node.js, native ESM: dispose frees the initial scene once
+pass  Node.js, native ESM: a disposed session holds no clips
+pass  Node.js, native ESM: a disposed session rejects nodes and clips
+pass  Node.js, native ESM: an aborted wait rejects with AbortError
+pass  Node.js, native ESM: the other caller receives a nested node
+pass  Node.js, native ESM: optional files are fetched once, on demand
+pass  Node.js, native ESM: the model uses the application texture
+pass  Node.js, native ESM: release rejects a pending load
+pass  Node.js, native ESM: release frees what the session created
+pass  Node.js, native ESM: application assets survive release and dispose
+pass  Node.js, native ESM: a failed node load rejects and mounts nothing
+pass  Node.js, native ESM: the same session retries the node
+pass  Node.js, native ESM: a failed clip load rejects
+pass  Node.js, native ESM: the same session retries the clip
+pass  Node.js, native ESM: each retry repeats only the failed file
+pass  Node.js, native ESM: an unknown node is MISSING
+pass  Node.js, native ESM: a repeated name is AMBIGUOUS
+pass  Node.js, native ESM: nested exclusions are UNSUPPORTED
+pass  Node.js, native ESM: GLB is UNSUPPORTED
+pass  Node.js, native ESM: an unknown clip is MISSING
+pass  Node.js, native ESM: a permanent node cannot be detached
+pass  Node.js, native ESM: every migration example runs in order
+pass  Node.js, native ESM: exits cleanly
+pass  Node.js, Bun bundle: the application and the package share Three.js r187
+pass  Node.js, Bun bundle: the session scene is the application Group class
+pass  Node.js, Bun bundle: opening skips the optional node and the motion file
+pass  Node.js, Bun bundle: clip names are known before any clip loads
+pass  Node.js, Bun bundle: a clip for an absent node names its target
+pass  Node.js, Bun bundle: a clip is the application AnimationClip class
+pass  Node.js, Bun bundle: the clip fetches its motion file once
+pass  Node.js, Bun bundle: onClipBuilt reports the clip index
+pass  Node.js, Bun bundle: playback moves the bone
+pass  Node.js, Bun bundle: the pose equals the stock loader
+pass  Node.js, Bun bundle: an optional node mounts in the scene
+pass  Node.js, Bun bundle: loadClips keeps caller order and repeats
+pass  Node.js, Bun bundle: a morph clip drives the optional node
+pass  Node.js, Bun bundle: stats count the three clips and one motion buffer
+pass  Node.js, Bun bundle: detach unmounts and retains resources
+pass  Node.js, Bun bundle: detach retires the clips that target the node
+pass  Node.js, Bun bundle: remounting keeps identity
+pass  Node.js, Bun bundle: release frees the node geometry
+pass  Node.js, Bun bundle: loading after release creates a new node
+pass  Node.js, Bun bundle: a clip loads again for the new node
+pass  Node.js, Bun bundle: a released clip is rebuilt on request
+pass  Node.js, Bun bundle: dispose frees the initial scene once
+pass  Node.js, Bun bundle: a disposed session holds no clips
+pass  Node.js, Bun bundle: a disposed session rejects nodes and clips
+pass  Node.js, Bun bundle: an aborted wait rejects with AbortError
+pass  Node.js, Bun bundle: the other caller receives a nested node
+pass  Node.js, Bun bundle: optional files are fetched once, on demand
+pass  Node.js, Bun bundle: the model uses the application texture
+pass  Node.js, Bun bundle: release rejects a pending load
+pass  Node.js, Bun bundle: release frees what the session created
+pass  Node.js, Bun bundle: application assets survive release and dispose
+pass  Node.js, Bun bundle: a failed node load rejects and mounts nothing
+pass  Node.js, Bun bundle: the same session retries the node
+pass  Node.js, Bun bundle: a failed clip load rejects
+pass  Node.js, Bun bundle: the same session retries the clip
+pass  Node.js, Bun bundle: each retry repeats only the failed file
+pass  Node.js, Bun bundle: an unknown node is MISSING
+pass  Node.js, Bun bundle: a repeated name is AMBIGUOUS
+pass  Node.js, Bun bundle: nested exclusions are UNSUPPORTED
+pass  Node.js, Bun bundle: GLB is UNSUPPORTED
+pass  Node.js, Bun bundle: an unknown clip is MISSING
+pass  Node.js, Bun bundle: a permanent node cannot be detached
+pass  Node.js, Bun bundle: every migration example runs in order
+pass  Node.js, Bun bundle: exits cleanly
+
+195 of 195 checks passed
+Kept for inspection: <temporary directory>
+draco ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver) 2 cycles [
+  1, 1
+] → [ 2, 2 ] → [ 1, 1 ]
+meshopt ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver) 2 cycles [
+  1, 1
+] → [ 2, 2 ] → [ 1, 1 ]
+ktx2 ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver) 2 cycles [
+  1, 1
+] → [ 2, 2 ] → [ 1, 1 ]
+combined ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver) 2 cycles [
+  1, 1
+] → [ 3, 2 ] → [ 1, 1 ]
+output/stage4/software.json
+$ bun benchmarks/characters/prepare.mjs
+Fox/Fox 3 clips, 0 errors, 0 warnings
+Fox/split 3 clips, 0 errors, 0 warnings
+Fox/library 96 clips, 0 errors, 0 warnings
+BrainStem/BrainStem 1 clips, 0 errors, 1 warnings
+fox 2 validator warnings mesh.bin 41984/77568, survey.bin 17924/27888, walk.bin 5164/6048, run.bin 6976/8400, texture.ktx2 110182/4194304, fox.gltf 18760
+brainstem 1 validator warnings mesh.bin 867232/2010780, motion.bin 350452/1094324, brainstem.gltf 89255
+$ bun benchmarks/characters/check.ts
+fox source {
+  accessors: 71,
+  byteExact: 71,
+  indexedTriangles: 0,
+  rotatedTriangles: 0,
+}
+fox/fox 46 poses, 158976 vertex comparisons, max delta 0 · 3 reloads · 32 requests · texture error {
+  different: 3095,
+  max: 28,
+  mean: 0.23895759717314488,
+}
+brainstem source {
+  accessors: 372,
+  byteExact: 313,
+  indexedTriangles: 61666,
+  rotatedTriangles: 20789,
+}
+brainstem/Body 14 poses, 956452 vertex comparisons, max delta 0 · 3 reloads · 17 requests · texture error {
+  different: 0,
+  max: 0,
+  mean: 0,
+}
+brainstem/BrainStem 14 poses, 956452 vertex comparisons, max delta 0 · 3 reloads · 17 requests · texture error {
+  different: 0,
+  max: 0,
+  mean: 0,
+}
+Shared skeleton {
+  bodies: [ 30, 29 ],
+  joints: 18,
+  disposals: 1,
+  swaps: 10,
+  survivingVertices: 13611,
+  movedCoordinates: 40833,
+}
+output/characters/parity.json
+$ bun benchmarks/hardening/ui.ts
+fox preview, 10 cycles and export passed
+brainstem preview, 10 cycles and export passed
+whole preview, 10 cycles and export passed
+combined preview, 10 cycles and export passed
+Stage 2.5 instrumentation and Stage 3.5 retention bundles passed
+Stop and responsive checks passed
+output/hardening/software-1797452536851.json
+fox 5 undefined undefined {}
+fox 10 undefined undefined {}
+brainstem 5 undefined undefined {}
+brainstem 10 undefined undefined {}
+whole 5 undefined undefined {}
+whole 10 undefined undefined {}
+combined 5 undefined undefined {}
+combined 10 undefined undefined {}
+$ bun tests/compatibility/check.ts output/lazy-gltf-loader-2.0.0-experimental.1.tgz
+Run: v2/output/compatibility/runs/2026-12-16T20-22-22-583Z-jnHffo
+pass  r185  one Three.js is installed
+pass  r185  the types belong to the same release
+pass  r185  installed files equal the archive
+note  r185  [untouched archive] Bun peer dependency warning: a warning only, the install succeeds
+pass  r185  nodenext: TypeScript reads the installed declarations and nothing outside
+note  r185  [untouched archive] nodenext: strict consumer compile: compiles, so the types do not warn about this revision
+note  r185  [untouched archive] nodenext: the 30 known misuses: exactly these are rejected
+pass  r185  bundler: TypeScript reads the installed declarations and nothing outside
+note  r185  [untouched archive] bundler: strict consumer compile: compiles, so the types do not warn about this revision
+note  r185  [untouched archive] bundler: the 30 known misuses: exactly these are rejected
+pass  r185  the probe page compiles
+pass  r185  Node.js resolves one entry and no deep path
+pass  r185  the package is ESM only
+pass  r185  Node.js: open() is refused with a typed, actionable error before any request
+note  r185  [untouched archive] Node.js loading manager: was never started
+pass  r185  Node.js, bundler output: open() is refused with a typed, actionable error before any request
+note  r185  [untouched archive] Node.js, bundler output loading manager: was never started
+pass  r185  Bun: open() is refused with a typed, actionable error before any request
+note  r185  [untouched archive] Bun loading manager: was never started
+pass  r185  the stock parser accepts a plugin and calls beforeRoot
+note  r185  [untouched archive] Three.js members that the adapter needs: missing loader.cache, loader.priority, fileLoader.setCache, fileLoader.setPriority
+pass  r185  untouched archive: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r185  untouched archive: the page runs only r185
+pass  r185  Chromium: open() is refused with a typed, actionable error before any request
+pass  r185  stock loader opens vehicle
+pass  r185  stock loader opens banzi2
+pass  r185  stock loader opens draco
+pass  r185  stock loader opens meshopt
+pass  r185  stock loader opens ktx2
+pass  r185  stock loader opens combined
+pass  r185  stock loader opens uv-rotation
+pass  r185  stock loader opens instancing
+pass  r185  stock loader opens strip
+pass  r185  stock loader opens materials
+pass  r185  stock loader opens embedded-ktx2
+pass  r185  stock loader plays banzi2 clip 0 as the file specifies
+pass  r185  stock loader plays banzi2 clip 1 as the file specifies
+pass  r185  stock loader plays banzi2 clip 2 as the file specifies
+pass  r185  stock loader plays rig-separate clip 0 as the file specifies
+pass  r185  stock loader plays rig-separate clip 1 as the file specifies
+pass  r185  stock loader plays rig-separate clip 2 as the file specifies
+pass  r185  stock loader plays rig-shared clip 0 as the file specifies
+pass  r185  stock loader plays rig-shared clip 1 as the file specifies
+pass  r185  stock loader plays rig-shared clip 2 as the file specifies
+pass  r185  stock loader plays Animation_Node_00 clip 0 as the file specifies
+pass  r185  stock loader plays Animation_Node_01 clip 0 as the file specifies
+pass  r185  stock loader plays Animation_Node_02 clip 0 as the file specifies
+pass  r185  stock loader plays Animation_Node_03 clip 0 as the file specifies
+pass  r185  stock loader plays Animation_Node_04 clip 0 as the file specifies
+pass  r185  stock loader plays Animation_Node_05 clip 0 as the file specifies
+note  r185  [stock loader] two loads at once with Cache.enabled: load 2 has a texture without an image
+pass  r185  the diagnostic copy differs in one file only
+pass  r185  the diagnostic copy has one Three.js
+pass  r185  gate bypassed: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r185  gate bypassed: the page runs only r185
+note  r185  [gate bypassed] static vehicle: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static banzi2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static draco: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static meshopt: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static ktx2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static combined: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static uv-rotation: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static instancing: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static strip: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static materials: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static embedded-ktx2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] retry after failed download: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] retry after corrupt draco: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] retry after corrupt meshopt: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] retry after corrupt ktx2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] two sessions at once with Cache.enabled: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation banzi2 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation banzi2 clip 1: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation banzi2 clip 2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation rig-separate clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation rig-separate clip 1: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation rig-separate clip 2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation rig-shared clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation rig-shared clip 1: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation rig-shared clip 2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation Animation_Node_00 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation Animation_Node_01 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation Animation_Node_02 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation Animation_Node_03 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation Animation_Node_04 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation Animation_Node_05 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] draco without its decoder: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] meshopt without its decoder: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] ktx2 without its decoder: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+pass  r185  gate bypassed, no-op setters added to Three.js: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r185  gate bypassed, no-op setters added to Three.js: the page runs only r185
+note  r185  [gate bypassed, no-op setters added to Three.js] static vehicle: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static banzi2, part names invented by Three.js: 8 differ from stock
+note  r185  [gate bypassed, no-op setters added to Three.js] static banzi2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static draco: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static meshopt: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static ktx2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static combined: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static uv-rotation: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static instancing: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static strip: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static materials: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static embedded-ktx2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] retry after failed download: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] retry after corrupt draco: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] retry after corrupt meshopt: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] retry after corrupt ktx2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] two sessions at once with Cache.enabled: problem: load 2 has a texture without an image
+note  r185  [gate bypassed, no-op setters added to Three.js] animation banzi2 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation banzi2 clip 1: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation banzi2 clip 2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation rig-separate clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation rig-separate clip 1: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation rig-separate clip 2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation rig-shared clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation rig-shared clip 1: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation rig-shared clip 2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_00 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_01 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_02 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_03 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_04 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_05 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] draco without its decoder: Error: THREE.GLTFLoader: No DRACOLoader instance provided.
+note  r185  [gate bypassed, no-op setters added to Three.js] meshopt without its decoder: SelectionError UNSUPPORTED: UNSUPPORTED setMeshoptDecoder must be called before loading compressed files
+note  r185  [gate bypassed, no-op setters added to Three.js] ktx2 without its decoder: Error: THREE.GLTFLoader: setKTX2Loader must be called before loading KTX2 textures
+pass  r186  one Three.js is installed
+pass  r186  the types belong to the same release
+pass  r186  installed files equal the archive
+note  r186  [untouched archive] Bun peer dependency warning: a warning only, the install succeeds
+pass  r186  nodenext: TypeScript reads the installed declarations and nothing outside
+note  r186  [untouched archive] nodenext: strict consumer compile: compiles, so the types do not warn about this revision
+note  r186  [untouched archive] nodenext: the 30 known misuses: exactly these are rejected
+pass  r186  bundler: TypeScript reads the installed declarations and nothing outside
+note  r186  [untouched archive] bundler: strict consumer compile: compiles, so the types do not warn about this revision
+note  r186  [untouched archive] bundler: the 30 known misuses: exactly these are rejected
+pass  r186  the probe page compiles
+pass  r186  Node.js resolves one entry and no deep path
+pass  r186  the package is ESM only
+pass  r186  Node.js: open() is refused with a typed, actionable error before any request
+note  r186  [untouched archive] Node.js loading manager: was never started
+pass  r186  Node.js, bundler output: open() is refused with a typed, actionable error before any request
+note  r186  [untouched archive] Node.js, bundler output loading manager: was never started
+pass  r186  Bun: open() is refused with a typed, actionable error before any request
+note  r186  [untouched archive] Bun loading manager: was never started
+pass  r186  the stock parser accepts a plugin and calls beforeRoot
+note  r186  [untouched archive] Three.js members that the adapter needs: missing loader.cache, loader.priority, fileLoader.setCache, fileLoader.setPriority
+pass  r186  untouched archive: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r186  untouched archive: the page runs only r186
+pass  r186  Chromium: open() is refused with a typed, actionable error before any request
+pass  r186  stock loader opens vehicle
+pass  r186  stock loader opens banzi2
+pass  r186  stock loader opens draco
+pass  r186  stock loader opens meshopt
+pass  r186  stock loader opens ktx2
+pass  r186  stock loader opens combined
+pass  r186  stock loader opens uv-rotation
+pass  r186  stock loader opens instancing
+pass  r186  stock loader opens strip
+pass  r186  stock loader opens materials
+pass  r186  stock loader opens embedded-ktx2
+pass  r186  stock loader plays banzi2 clip 0 as the file specifies
+pass  r186  stock loader plays banzi2 clip 1 as the file specifies
+pass  r186  stock loader plays banzi2 clip 2 as the file specifies
+pass  r186  stock loader plays rig-separate clip 0 as the file specifies
+pass  r186  stock loader plays rig-separate clip 1 as the file specifies
+pass  r186  stock loader plays rig-separate clip 2 as the file specifies
+pass  r186  stock loader plays rig-shared clip 0 as the file specifies
+pass  r186  stock loader plays rig-shared clip 1 as the file specifies
+pass  r186  stock loader plays rig-shared clip 2 as the file specifies
+pass  r186  stock loader plays Animation_Node_00 clip 0 as the file specifies
+pass  r186  stock loader plays Animation_Node_01 clip 0 as the file specifies
+pass  r186  stock loader plays Animation_Node_02 clip 0 as the file specifies
+pass  r186  stock loader plays Animation_Node_03 clip 0 as the file specifies
+pass  r186  stock loader plays Animation_Node_04 clip 0 as the file specifies
+pass  r186  stock loader plays Animation_Node_05 clip 0 as the file specifies
+note  r186  [stock loader] two loads at once with Cache.enabled: both receive their image
+pass  r186  the diagnostic copy differs in one file only
+pass  r186  the diagnostic copy has one Three.js
+pass  r186  gate bypassed: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r186  gate bypassed: the page runs only r186
+note  r186  [gate bypassed] static vehicle: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static banzi2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static draco: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static meshopt: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static ktx2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static combined: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static uv-rotation: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static instancing: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static strip: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static materials: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static embedded-ktx2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] retry after failed download: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] retry after corrupt draco: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] retry after corrupt meshopt: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] retry after corrupt ktx2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] two sessions at once with Cache.enabled: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation banzi2 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation banzi2 clip 1: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation banzi2 clip 2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation rig-separate clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation rig-separate clip 1: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation rig-separate clip 2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation rig-shared clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation rig-shared clip 1: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation rig-shared clip 2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation Animation_Node_00 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation Animation_Node_01 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation Animation_Node_02 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation Animation_Node_03 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation Animation_Node_04 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation Animation_Node_05 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] draco without its decoder: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] meshopt without its decoder: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] ktx2 without its decoder: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+pass  r186  gate bypassed, no-op setters added to Three.js: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r186  gate bypassed, no-op setters added to Three.js: the page runs only r186
+note  r186  [gate bypassed, no-op setters added to Three.js] static vehicle: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static banzi2, part names invented by Three.js: 8 differ from stock
+note  r186  [gate bypassed, no-op setters added to Three.js] static banzi2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static draco: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static meshopt: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static ktx2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static combined: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static uv-rotation: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static instancing: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static strip: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static materials: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static embedded-ktx2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] retry after failed download: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] retry after corrupt draco: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] retry after corrupt meshopt: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] retry after corrupt ktx2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] two sessions at once with Cache.enabled: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation banzi2 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation banzi2 clip 1: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation banzi2 clip 2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation rig-separate clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation rig-separate clip 1: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation rig-separate clip 2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation rig-shared clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation rig-shared clip 1: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation rig-shared clip 2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_00 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_01 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_02 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_03 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_04 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_05 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] draco without its decoder: Error: THREE.GLTFLoader: No DRACOLoader instance provided.
+note  r186  [gate bypassed, no-op setters added to Three.js] meshopt without its decoder: SelectionError UNSUPPORTED: UNSUPPORTED setMeshoptDecoder must be called before loading compressed files
+note  r186  [gate bypassed, no-op setters added to Three.js] ktx2 without its decoder: Error: THREE.GLTFLoader: setKTX2Loader must be called before loading KTX2 textures
+pass  r187  one Three.js is installed
+pass  r187  the types belong to the same release
+pass  r187  installed files equal the archive
+pass  r187  Bun peer dependency warning
+pass  r187  nodenext: TypeScript reads the installed declarations and nothing outside
+pass  r187  nodenext: strict consumer compile
+pass  r187  nodenext: the 30 known misuses
+pass  r187  bundler: TypeScript reads the installed declarations and nothing outside
+pass  r187  bundler: strict consumer compile
+pass  r187  bundler: the 30 known misuses
+pass  r187  the probe page compiles
+pass  r187  Node.js resolves one entry and no deep path
+pass  r187  the package is ESM only
+pass  r187  Node.js: open() works
+pass  r187  Node.js: open() mounts Body and leaves Interior out
+pass  r187  Node.js, bundler output: open() works
+pass  r187  Node.js, bundler output: open() mounts Body and leaves Interior out
+pass  r187  Bun: open() works
+pass  r187  Bun: open() mounts Body and leaves Interior out
+pass  r187  the stock parser accepts a plugin and calls beforeRoot
+pass  r187  Three.js members that the adapter needs
+pass  r187  untouched archive: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r187  untouched archive: the page runs only r187
+pass  r187  Chromium: open() works
+pass  r187  stock loader opens vehicle
+pass  r187  stock loader opens banzi2
+pass  r187  stock loader opens draco
+pass  r187  stock loader opens meshopt
+pass  r187  stock loader opens ktx2
+pass  r187  stock loader opens combined
+pass  r187  stock loader opens uv-rotation
+pass  r187  stock loader opens instancing
+pass  r187  stock loader opens strip
+pass  r187  stock loader opens materials
+pass  r187  stock loader opens embedded-ktx2
+pass  r187  stock loader plays banzi2 clip 0 as the file specifies
+pass  r187  stock loader plays banzi2 clip 1 as the file specifies
+pass  r187  stock loader plays banzi2 clip 2 as the file specifies
+pass  r187  stock loader plays rig-separate clip 0 as the file specifies
+pass  r187  stock loader plays rig-separate clip 1 as the file specifies
+pass  r187  stock loader plays rig-separate clip 2 as the file specifies
+pass  r187  stock loader plays rig-shared clip 0 as the file specifies
+pass  r187  stock loader plays rig-shared clip 1 as the file specifies
+pass  r187  stock loader plays rig-shared clip 2 as the file specifies
+pass  r187  stock loader plays Animation_Node_00 clip 0 as the file specifies
+pass  r187  stock loader plays Animation_Node_01 clip 0 as the file specifies
+pass  r187  stock loader plays Animation_Node_02 clip 0 as the file specifies
+pass  r187  stock loader plays Animation_Node_03 clip 0 as the file specifies
+pass  r187  stock loader plays Animation_Node_04 clip 0 as the file specifies
+pass  r187  stock loader plays Animation_Node_05 clip 0 as the file specifies
+note  r187  [stock loader] two loads at once with Cache.enabled: both receive their image
+pass  r187  lazy static vehicle
+note  r187  [untouched archive] static banzi2, part names invented by Three.js: 8 differ from stock
+pass  r187  lazy static banzi2
+pass  r187  lazy static draco
+pass  r187  lazy static meshopt
+pass  r187  lazy static ktx2
+pass  r187  lazy static combined
+pass  r187  lazy static uv-rotation
+pass  r187  lazy static instancing
+pass  r187  lazy static strip
+pass  r187  lazy static materials
+pass  r187  lazy static embedded-ktx2
+pass  r187  lazy retry after failed download
+pass  r187  lazy retry after corrupt draco
+pass  r187  lazy retry after corrupt meshopt
+pass  r187  lazy retry after corrupt ktx2
+pass  r187  lazy two sessions at once with Cache.enabled
+pass  r187  lazy animation banzi2 clip 0
+pass  r187  lazy animation banzi2 clip 1
+pass  r187  lazy animation banzi2 clip 2
+pass  r187  lazy animation rig-separate clip 0
+pass  r187  lazy animation rig-separate clip 1
+pass  r187  lazy animation rig-separate clip 2
+pass  r187  lazy animation rig-shared clip 0
+pass  r187  lazy animation rig-shared clip 1
+pass  r187  lazy animation rig-shared clip 2
+pass  r187  lazy animation Animation_Node_00 clip 0
+pass  r187  lazy animation Animation_Node_01 clip 0
+pass  r187  lazy animation Animation_Node_02 clip 0
+pass  r187  lazy animation Animation_Node_03 clip 0
+pass  r187  lazy animation Animation_Node_04 clip 0
+pass  r187  lazy animation Animation_Node_05 clip 0
+pass  r185  Node rejects a foreign loader before notifying the manager or fetching
+pass  r186  Node rejects a foreign loader before notifying the manager or fetching
+pass  r187  Node rejects a foreign loader before notifying the manager or fetching
+note  r185  [stock r187 compared with stock r185] statics vehicle: same
+note  r185  [stock r187 compared with stock r185] statics banzi2: same
+note  r185  [stock r187 compared with stock r185] statics draco: same
+note  r185  [stock r187 compared with stock r185] statics meshopt: same
+note  r185  [stock r187 compared with stock r185] statics ktx2: same
+note  r185  [stock r187 compared with stock r185] statics combined: same
+note  r185  [stock r187 compared with stock r185] statics uv-rotation: 4 values differ
+note  r185  [stock r187 compared with stock r185] statics instancing: 2 values differ
+note  r185  [stock r187 compared with stock r185] statics strip: same
+note  r185  [stock r187 compared with stock r185] statics materials: 12 values differ
+note  r185  [stock r187 compared with stock r185] statics embedded-ktx2: same
+note  r185  [stock r187 compared with stock r185] bare draco: same
+note  r185  [stock r187 compared with stock r185] bare meshopt: same
+note  r185  [stock r187 compared with stock r185] bare ktx2: same
+note  r185  [stock r187 compared with stock r185] clips banzi2 clip 0: same
+note  r185  [stock r187 compared with stock r185] clips banzi2 clip 1: same
+note  r185  [stock r187 compared with stock r185] clips banzi2 clip 2: same
+note  r185  [stock r187 compared with stock r185] clips rig-separate clip 0: same
+note  r185  [stock r187 compared with stock r185] clips rig-separate clip 1: same
+note  r185  [stock r187 compared with stock r185] clips rig-separate clip 2: same
+note  r185  [stock r187 compared with stock r185] clips rig-shared clip 0: same
+note  r185  [stock r187 compared with stock r185] clips rig-shared clip 1: same
+note  r185  [stock r187 compared with stock r185] clips rig-shared clip 2: same
+note  r185  [stock r187 compared with stock r185] clips Animation_Node_00 clip 0: same
+note  r185  [stock r187 compared with stock r185] clips Animation_Node_01 clip 0: same
+note  r185  [stock r187 compared with stock r185] clips Animation_Node_02 clip 0: same
+note  r185  [stock r187 compared with stock r185] clips Animation_Node_03 clip 0: same
+note  r185  [stock r187 compared with stock r185] clips Animation_Node_04 clip 0: same
+note  r185  [stock r187 compared with stock r185] clips Animation_Node_05 clip 0: same
+note  r186  [stock r187 compared with stock r186] statics vehicle: same
+note  r186  [stock r187 compared with stock r186] statics banzi2: same
+note  r186  [stock r187 compared with stock r186] statics draco: same
+note  r186  [stock r187 compared with stock r186] statics meshopt: same
+note  r186  [stock r187 compared with stock r186] statics ktx2: same
+note  r186  [stock r187 compared with stock r186] statics combined: same
+note  r186  [stock r187 compared with stock r186] statics uv-rotation: same
+note  r186  [stock r187 compared with stock r186] statics instancing: same
+note  r186  [stock r187 compared with stock r186] statics strip: same
+note  r186  [stock r187 compared with stock r186] statics materials: 10 values differ
+note  r186  [stock r187 compared with stock r186] statics embedded-ktx2: same
+note  r186  [stock r187 compared with stock r186] bare draco: same
+note  r186  [stock r187 compared with stock r186] bare meshopt: same
+note  r186  [stock r187 compared with stock r186] bare ktx2: same
+note  r186  [stock r187 compared with stock r186] clips banzi2 clip 0: same
+note  r186  [stock r187 compared with stock r186] clips banzi2 clip 1: same
+note  r186  [stock r187 compared with stock r186] clips banzi2 clip 2: same
+note  r186  [stock r187 compared with stock r186] clips rig-separate clip 0: same
+note  r186  [stock r187 compared with stock r186] clips rig-separate clip 1: same
+note  r186  [stock r187 compared with stock r186] clips rig-separate clip 2: same
+note  r186  [stock r187 compared with stock r186] clips rig-shared clip 0: same
+note  r186  [stock r187 compared with stock r186] clips rig-shared clip 1: same
+note  r186  [stock r187 compared with stock r186] clips rig-shared clip 2: same
+note  r186  [stock r187 compared with stock r186] clips Animation_Node_00 clip 0: same
+note  r186  [stock r187 compared with stock r186] clips Animation_Node_01 clip 0: same
+note  r186  [stock r187 compared with stock r186] clips Animation_Node_02 clip 0: same
+note  r186  [stock r187 compared with stock r186] clips Animation_Node_03 clip 0: same
+note  r186  [stock r187 compared with stock r186] clips Animation_Node_04 clip 0: same
+note  r186  [stock r187 compared with stock r186] clips Animation_Node_05 clip 0: same
+pass  r185  the untouched installation is still untouched
+pass  r186  the untouched installation is still untouched
+pass  r187  the untouched installation is still untouched
+
+lazy-gltf-loader@2.0.0-experimental.1, peer three 0.187.0
+  three 0.185.0: refused (NOT supported)
+  three 0.186.0: refused (NOT supported)
+  three 0.187.0: opened (inside the peer range)
+181 of 181 checks passed, 218 observations recorded
+Report: v2/output/compatibility/report.json
+Kept for inspection: v2/output/compatibility/runs/2026-12-16T20-22-22-583Z-jnHffo
+
+=== Packed hardware runs · bun run endurance:hardware ===
+$ bun benchmarks/characters/check.ts chrome && bun benchmarks/hardening/run.ts chrome && bun benchmarks/characters/check.ts brave && bun benchmarks/hardening/run.ts brave
+fox source {
+  accessors: 71,
+  byteExact: 71,
+  indexedTriangles: 0,
+  rotatedTriangles: 0,
+}
+fox/fox 46 poses, 158976 vertex comparisons, max delta 0 · 3 reloads · 32 requests · texture error {
+  different: 3202,
+  max: 27,
+  mean: 0.24283629100407159,
+}
+brainstem source {
+  accessors: 372,
+  byteExact: 313,
+  indexedTriangles: 61666,
+  rotatedTriangles: 20789,
+}
+brainstem/Body 14 poses, 956452 vertex comparisons, max delta 0 · 3 reloads · 17 requests · texture error {
+  different: 0,
+  max: 0,
+  mean: 0,
+}
+brainstem/BrainStem 14 poses, 956452 vertex comparisons, max delta 0 · 3 reloads · 17 requests · texture error {
+  different: 0,
+  max: 0,
+  mean: 0,
+}
+Shared skeleton {
+  bodies: [ 30, 29 ],
+  joints: 18,
+  disposals: 1,
+  swaps: 10,
+  survivingVertices: 13611,
+  movedCoordinates: 40833,
+}
+output/characters/parity-chrome.json
+output/hardening/chrome-1797452351511.json
+fox 25 4251580 20736 {}
+fox 100 4586832 20736 {}
+fox 200 4762176 20736 {}
+fox 300 4836360 20736 {}
+fox 400 4932716 20736 {}
+fox 500 4942512 20736 {}
+brainstem 25 4485056 409908 {}
+brainstem 100 4944112 409908 {}
+brainstem 200 5076216 409908 {}
+brainstem 300 5165500 409908 {}
+brainstem 400 5230016 409908 {}
+brainstem 500 5248680 409908 {}
+whole 25 4445112 409908 {}
+whole 100 4995600 409908 {}
+whole 200 5124880 409908 {}
+whole 300 5214792 409908 {}
+whole 400 5279100 409908 {}
+whole 500 5298380 409908 {}
+combined 25 3953612 0 {}
+combined 100 4427864 0 {}
+combined 200 4658368 0 {}
+combined 300 4714860 0 {}
+combined 400 4794760 0 {}
+combined 500 4823784 0 {}
+fox source {
+  accessors: 71,
+  byteExact: 71,
+  indexedTriangles: 0,
+  rotatedTriangles: 0,
+}
+fox/fox 46 poses, 158976 vertex comparisons, max delta 0 · 3 reloads · 32 requests · texture error {
+  different: 3202,
+  max: 27,
+  mean: 0.24283629100407159,
+}
+brainstem source {
+  accessors: 372,
+  byteExact: 313,
+  indexedTriangles: 61666,
+  rotatedTriangles: 20789,
+}
+brainstem/Body 14 poses, 956452 vertex comparisons, max delta 0 · 3 reloads · 17 requests · texture error {
+  different: 0,
+  max: 0,
+  mean: 0,
+}
+brainstem/BrainStem 14 poses, 956452 vertex comparisons, max delta 0 · 3 reloads · 17 requests · texture error {
+  different: 0,
+  max: 0,
+  mean: 0,
+}
+Shared skeleton {
+  bodies: [ 30, 29 ],
+  joints: 18,
+  disposals: 1,
+  swaps: 10,
+  survivingVertices: 13611,
+  movedCoordinates: 40833,
+}
+output/characters/parity-brave.json
+output/hardening/brave-1797452394875.json
+fox 25 4473504 20736 {}
+fox 100 4614276 20736 {}
+fox 200 4757456 20736 {}
+fox 300 4878856 20736 {}
+fox 400 4940952 20736 {}
+fox 500 4977596 20736 {}
+brainstem 25 4754020 409908 {}
+brainstem 100 4880668 409908 {}
+brainstem 200 4990128 409908 {}
+brainstem 300 5116640 409908 {}
+brainstem 400 5170232 409908 {}
+brainstem 500 5185880 409908 {}
+whole 25 4708432 409908 {}
+whole 100 4975572 409908 {}
+whole 200 5083340 409908 {}
+whole 300 5211752 409908 {}
+whole 400 5267896 409908 {}
+whole 500 5286088 409908 {}
+combined 25 4170864 0 {}
+combined 100 4452832 0 {}
+combined 200 4638788 0 {}
+combined 300 4743396 0 {}
+combined 400 4822112 0 {}
+combined 500 4861956 0 {}
+
+=== Chrome and the fetch-only control · bun run endurance:memory ===
+$ bun benchmarks/hardening/run.ts chrome --heap && bun benchmarks/hardening/network.ts
+output/hardening/chrome-heap-1797452449431.json
+fox 25 4456268 20736 {}
+fox 100 4593848 20736 {}
+fox 500 4930648 20736 {}
+fox 1000 5055440 20736 {}
+fox 1500 5062984 20736 {}
+fox 2000 5074672 20736 {}
+whole 25 4442240 409908 {}
+whole 100 4990168 409908 {}
+whole 500 5295340 409908 {}
+whole 1000 5402372 409908 {}
+whole 1500 5418240 409908 {}
+whole 2000 5426512 409908 {}
+25 27 701656 322448
+100 102 701656 362208
+500 502 702096 554888
+1000 1002 907780 725344
+2000 2002 908628 1138992
+
+=== Playwright WebKit · bun run endurance:webkit ===
+$ bun benchmarks/characters/check.ts webkit && bun benchmarks/hardening/run.ts webkit
+fox source {
+  accessors: 71,
+  byteExact: 71,
+  indexedTriangles: 0,
+  rotatedTriangles: 0,
+}
+fox/fox 46 poses, 158976 vertex comparisons, max delta 0 · 3 reloads · 32 requests · texture error {
+  different: 3202,
+  max: 27,
+  mean: 0.24283629100407159,
+}
+brainstem source {
+  accessors: 372,
+  byteExact: 313,
+  indexedTriangles: 61666,
+  rotatedTriangles: 20789,
+}
+brainstem/Body 14 poses, 956452 vertex comparisons, max delta 0 · 3 reloads · 17 requests · texture error {
+  different: 0,
+  max: 0,
+  mean: 0,
+}
+brainstem/BrainStem 14 poses, 956452 vertex comparisons, max delta 0 · 3 reloads · 17 requests · texture error {
+  different: 0,
+  max: 0,
+  mean: 0,
+}
+Shared skeleton {
+  bodies: [ 30, 29 ],
+  joints: 18,
+  disposals: 1,
+  swaps: 10,
+  survivingVertices: 13611,
+  movedCoordinates: 40833,
+}
+output/characters/parity-webkit.json
+output/hardening/webkit-1797452600494.json
+fox 5 undefined undefined {}
+fox 10 undefined undefined {}
+brainstem 5 undefined undefined {}
+brainstem 10 undefined undefined {}
+whole 5 undefined undefined {}
+whole 10 undefined undefined {}
+combined 5 undefined undefined {}
+combined 10 undefined undefined {}
+
+=== Native Safari · skipped, exit 2 ===
+$ bun benchmarks/hardening/safari.ts
+output/hardening/safari-1797452605394.json
+Error: 500 Could not create a session: You must enable 'Allow remote automation' in the Developer section of Safari Settings to control Safari via WebDriver.
+
+=== Verified five-run collection ===
+{
+  cycles: 8000,
+  failures: 2000,
+  cancellations: 2000,
+  checkpoints: 60,
+  weakSamples: 74422,
+  liveAfterReset: 0,
+} output/hardening/verified-1797452613827/
+
+=== Live interactive dashboard · Brave ===
+fox ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version) 10 / 10
+brainstem ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version) 10 / 10
+whole ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version) 10 / 10
+combined ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version) 10 / 10
+
+=== v2 typecheck, build, archive audit and compatibility unit controls after timeout cleanup ===
+$ tsc --noEmit
+$ tsc -p tsconfig.build.json && bun scripts/build.ts
+Verified tarball 2.0.0-experimental.1 fe0b6545f936f3b6a2e2f5908e5ea2a4350e7fc08bcd480d6100b856f046dc75 39091 bytes
+bun test v1.3.14 (0d9b296a)
+
+tests/unit/compatibility.test.ts:
+(pass) only a typed, early and actionable refusal is accepted [1.22ms]
+(pass) the bypass changes one gate and refuses to guess [0.36ms]
+(pass) adapter needs are read from the built code [0.29ms]
+(pass) differences name the path and never hide a missing value [0.10ms]
+
+ 4 pass
+ 0 fail
+ 17 expect() calls
+Ran 4 tests across 1 file. [10.00ms]
+
+=== Compatibility rerun · bun run compatibility ===
+$ bun tests/compatibility/check.ts output/lazy-gltf-loader-2.0.0-experimental.1.tgz
+Run: v2/output/compatibility/runs/2026-12-16T20-24-36-840Z-iGlOQn
+pass  r185  one Three.js is installed
+pass  r185  the types belong to the same release
+pass  r185  installed files equal the archive
+note  r185  [untouched archive] Bun peer dependency warning: a warning only, the install succeeds
+pass  r185  nodenext: TypeScript reads the installed declarations and nothing outside
+note  r185  [untouched archive] nodenext: strict consumer compile: compiles, so the types do not warn about this revision
+note  r185  [untouched archive] nodenext: the 30 known misuses: exactly these are rejected
+pass  r185  bundler: TypeScript reads the installed declarations and nothing outside
+note  r185  [untouched archive] bundler: strict consumer compile: compiles, so the types do not warn about this revision
+note  r185  [untouched archive] bundler: the 30 known misuses: exactly these are rejected
+pass  r185  the probe page compiles
+pass  r185  Node.js resolves one entry and no deep path
+pass  r185  the package is ESM only
+pass  r185  Node.js: open() is refused with a typed, actionable error before any request
+note  r185  [untouched archive] Node.js loading manager: was never started
+pass  r185  Node.js, bundler output: open() is refused with a typed, actionable error before any request
+note  r185  [untouched archive] Node.js, bundler output loading manager: was never started
+pass  r185  Bun: open() is refused with a typed, actionable error before any request
+note  r185  [untouched archive] Bun loading manager: was never started
+pass  r185  the stock parser accepts a plugin and calls beforeRoot
+note  r185  [untouched archive] Three.js members that the adapter needs: missing loader.cache, loader.priority, fileLoader.setCache, fileLoader.setPriority
+pass  r185  untouched archive: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r185  untouched archive: the page runs only r185
+pass  r185  Chromium: open() is refused with a typed, actionable error before any request
+pass  r185  stock loader opens vehicle
+pass  r185  stock loader opens banzi2
+pass  r185  stock loader opens draco
+pass  r185  stock loader opens meshopt
+pass  r185  stock loader opens ktx2
+pass  r185  stock loader opens combined
+pass  r185  stock loader opens uv-rotation
+pass  r185  stock loader opens instancing
+pass  r185  stock loader opens strip
+pass  r185  stock loader opens materials
+pass  r185  stock loader opens embedded-ktx2
+pass  r185  stock loader plays banzi2 clip 0 as the file specifies
+pass  r185  stock loader plays banzi2 clip 1 as the file specifies
+pass  r185  stock loader plays banzi2 clip 2 as the file specifies
+pass  r185  stock loader plays rig-separate clip 0 as the file specifies
+pass  r185  stock loader plays rig-separate clip 1 as the file specifies
+pass  r185  stock loader plays rig-separate clip 2 as the file specifies
+pass  r185  stock loader plays rig-shared clip 0 as the file specifies
+pass  r185  stock loader plays rig-shared clip 1 as the file specifies
+pass  r185  stock loader plays rig-shared clip 2 as the file specifies
+pass  r185  stock loader plays Animation_Node_00 clip 0 as the file specifies
+pass  r185  stock loader plays Animation_Node_01 clip 0 as the file specifies
+pass  r185  stock loader plays Animation_Node_02 clip 0 as the file specifies
+pass  r185  stock loader plays Animation_Node_03 clip 0 as the file specifies
+pass  r185  stock loader plays Animation_Node_04 clip 0 as the file specifies
+pass  r185  stock loader plays Animation_Node_05 clip 0 as the file specifies
+note  r185  [stock loader] two loads at once with Cache.enabled: load 2 has a texture without an image
+pass  r185  the diagnostic copy differs in one file only
+pass  r185  the diagnostic copy has one Three.js
+pass  r185  gate bypassed: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r185  gate bypassed: the page runs only r185
+note  r185  [gate bypassed] static vehicle: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static banzi2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static draco: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static meshopt: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static ktx2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static combined: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static uv-rotation: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static instancing: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static strip: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static materials: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] static embedded-ktx2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] retry after failed download: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] retry after corrupt draco: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] retry after corrupt meshopt: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] retry after corrupt ktx2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] two sessions at once with Cache.enabled: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation banzi2 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation banzi2 clip 1: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation banzi2 clip 2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation rig-separate clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation rig-separate clip 1: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation rig-separate clip 2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation rig-shared clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation rig-shared clip 1: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation rig-shared clip 2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation Animation_Node_00 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation Animation_Node_01 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation Animation_Node_02 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation Animation_Node_03 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation Animation_Node_04 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] animation Animation_Node_05 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] draco without its decoder: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] meshopt without its decoder: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r185  [gate bypassed] ktx2 without its decoder: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+pass  r185  gate bypassed, no-op setters added to Three.js: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r185  gate bypassed, no-op setters added to Three.js: the page runs only r185
+note  r185  [gate bypassed, no-op setters added to Three.js] static vehicle: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static banzi2, part names invented by Three.js: 8 differ from stock
+note  r185  [gate bypassed, no-op setters added to Three.js] static banzi2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static draco: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static meshopt: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static ktx2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static combined: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static uv-rotation: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static instancing: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static strip: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static materials: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] static embedded-ktx2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] retry after failed download: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] retry after corrupt draco: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] retry after corrupt meshopt: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] retry after corrupt ktx2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] two sessions at once with Cache.enabled: problem: load 2 has a texture without an image
+note  r185  [gate bypassed, no-op setters added to Three.js] animation banzi2 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation banzi2 clip 1: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation banzi2 clip 2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation rig-separate clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation rig-separate clip 1: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation rig-separate clip 2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation rig-shared clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation rig-shared clip 1: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation rig-shared clip 2: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_00 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_01 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_02 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_03 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_04 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_05 clip 0: no difference from stock found
+note  r185  [gate bypassed, no-op setters added to Three.js] draco without its decoder: Error: THREE.GLTFLoader: No DRACOLoader instance provided.
+note  r185  [gate bypassed, no-op setters added to Three.js] meshopt without its decoder: SelectionError UNSUPPORTED: UNSUPPORTED setMeshoptDecoder must be called before loading compressed files
+note  r185  [gate bypassed, no-op setters added to Three.js] ktx2 without its decoder: Error: THREE.GLTFLoader: setKTX2Loader must be called before loading KTX2 textures
+pass  r186  one Three.js is installed
+pass  r186  the types belong to the same release
+pass  r186  installed files equal the archive
+note  r186  [untouched archive] Bun peer dependency warning: a warning only, the install succeeds
+pass  r186  nodenext: TypeScript reads the installed declarations and nothing outside
+note  r186  [untouched archive] nodenext: strict consumer compile: compiles, so the types do not warn about this revision
+note  r186  [untouched archive] nodenext: the 30 known misuses: exactly these are rejected
+pass  r186  bundler: TypeScript reads the installed declarations and nothing outside
+note  r186  [untouched archive] bundler: strict consumer compile: compiles, so the types do not warn about this revision
+note  r186  [untouched archive] bundler: the 30 known misuses: exactly these are rejected
+pass  r186  the probe page compiles
+pass  r186  Node.js resolves one entry and no deep path
+pass  r186  the package is ESM only
+pass  r186  Node.js: open() is refused with a typed, actionable error before any request
+note  r186  [untouched archive] Node.js loading manager: was never started
+pass  r186  Node.js, bundler output: open() is refused with a typed, actionable error before any request
+note  r186  [untouched archive] Node.js, bundler output loading manager: was never started
+pass  r186  Bun: open() is refused with a typed, actionable error before any request
+note  r186  [untouched archive] Bun loading manager: was never started
+pass  r186  the stock parser accepts a plugin and calls beforeRoot
+note  r186  [untouched archive] Three.js members that the adapter needs: missing loader.cache, loader.priority, fileLoader.setCache, fileLoader.setPriority
+pass  r186  untouched archive: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r186  untouched archive: the page runs only r186
+pass  r186  Chromium: open() is refused with a typed, actionable error before any request
+pass  r186  stock loader opens vehicle
+pass  r186  stock loader opens banzi2
+pass  r186  stock loader opens draco
+pass  r186  stock loader opens meshopt
+pass  r186  stock loader opens ktx2
+pass  r186  stock loader opens combined
+pass  r186  stock loader opens uv-rotation
+pass  r186  stock loader opens instancing
+pass  r186  stock loader opens strip
+pass  r186  stock loader opens materials
+pass  r186  stock loader opens embedded-ktx2
+pass  r186  stock loader plays banzi2 clip 0 as the file specifies
+pass  r186  stock loader plays banzi2 clip 1 as the file specifies
+pass  r186  stock loader plays banzi2 clip 2 as the file specifies
+pass  r186  stock loader plays rig-separate clip 0 as the file specifies
+pass  r186  stock loader plays rig-separate clip 1 as the file specifies
+pass  r186  stock loader plays rig-separate clip 2 as the file specifies
+pass  r186  stock loader plays rig-shared clip 0 as the file specifies
+pass  r186  stock loader plays rig-shared clip 1 as the file specifies
+pass  r186  stock loader plays rig-shared clip 2 as the file specifies
+pass  r186  stock loader plays Animation_Node_00 clip 0 as the file specifies
+pass  r186  stock loader plays Animation_Node_01 clip 0 as the file specifies
+pass  r186  stock loader plays Animation_Node_02 clip 0 as the file specifies
+pass  r186  stock loader plays Animation_Node_03 clip 0 as the file specifies
+pass  r186  stock loader plays Animation_Node_04 clip 0 as the file specifies
+pass  r186  stock loader plays Animation_Node_05 clip 0 as the file specifies
+note  r186  [stock loader] two loads at once with Cache.enabled: both receive their image
+pass  r186  the diagnostic copy differs in one file only
+pass  r186  the diagnostic copy has one Three.js
+pass  r186  gate bypassed: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r186  gate bypassed: the page runs only r186
+note  r186  [gate bypassed] static vehicle: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static banzi2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static draco: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static meshopt: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static ktx2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static combined: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static uv-rotation: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static instancing: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static strip: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static materials: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] static embedded-ktx2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] retry after failed download: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] retry after corrupt draco: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] retry after corrupt meshopt: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] retry after corrupt ktx2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] two sessions at once with Cache.enabled: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation banzi2 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation banzi2 clip 1: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation banzi2 clip 2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation rig-separate clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation rig-separate clip 1: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation rig-separate clip 2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation rig-shared clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation rig-shared clip 1: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation rig-shared clip 2: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation Animation_Node_00 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation Animation_Node_01 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation Animation_Node_02 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation Animation_Node_03 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation Animation_Node_04 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] animation Animation_Node_05 clip 0: problem: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] draco without its decoder: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] meshopt without its decoder: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+note  r186  [gate bypassed] ktx2 without its decoder: TypeError: (intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function
+pass  r186  gate bypassed, no-op setters added to Three.js: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r186  gate bypassed, no-op setters added to Three.js: the page runs only r186
+note  r186  [gate bypassed, no-op setters added to Three.js] static vehicle: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static banzi2, part names invented by Three.js: 8 differ from stock
+note  r186  [gate bypassed, no-op setters added to Three.js] static banzi2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static draco: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static meshopt: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static ktx2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static combined: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static uv-rotation: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static instancing: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static strip: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static materials: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] static embedded-ktx2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] retry after failed download: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] retry after corrupt draco: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] retry after corrupt meshopt: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] retry after corrupt ktx2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] two sessions at once with Cache.enabled: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation banzi2 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation banzi2 clip 1: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation banzi2 clip 2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation rig-separate clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation rig-separate clip 1: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation rig-separate clip 2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation rig-shared clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation rig-shared clip 1: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation rig-shared clip 2: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_00 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_01 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_02 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_03 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_04 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] animation Animation_Node_05 clip 0: no difference from stock found
+note  r186  [gate bypassed, no-op setters added to Three.js] draco without its decoder: Error: THREE.GLTFLoader: No DRACOLoader instance provided.
+note  r186  [gate bypassed, no-op setters added to Three.js] meshopt without its decoder: SelectionError UNSUPPORTED: UNSUPPORTED setMeshoptDecoder must be called before loading compressed files
+note  r186  [gate bypassed, no-op setters added to Three.js] ktx2 without its decoder: Error: THREE.GLTFLoader: setKTX2Loader must be called before loading KTX2 textures
+pass  r187  one Three.js is installed
+pass  r187  the types belong to the same release
+pass  r187  installed files equal the archive
+pass  r187  Bun peer dependency warning
+pass  r187  nodenext: TypeScript reads the installed declarations and nothing outside
+pass  r187  nodenext: strict consumer compile
+pass  r187  nodenext: the 30 known misuses
+pass  r187  bundler: TypeScript reads the installed declarations and nothing outside
+pass  r187  bundler: strict consumer compile
+pass  r187  bundler: the 30 known misuses
+pass  r187  the probe page compiles
+pass  r187  Node.js resolves one entry and no deep path
+pass  r187  the package is ESM only
+pass  r187  Node.js: open() works
+pass  r187  Node.js: open() mounts Body and leaves Interior out
+pass  r187  Node.js, bundler output: open() works
+pass  r187  Node.js, bundler output: open() mounts Body and leaves Interior out
+pass  r187  Bun: open() works
+pass  r187  Bun: open() mounts Body and leaves Interior out
+pass  r187  the stock parser accepts a plugin and calls beforeRoot
+pass  r187  Three.js members that the adapter needs
+pass  r187  untouched archive: the page bundles one Three.js and the installed package, with nothing from outside
+pass  r187  untouched archive: the page runs only r187
+pass  r187  Chromium: open() works
+pass  r187  stock loader opens vehicle
+pass  r187  stock loader opens banzi2
+pass  r187  stock loader opens draco
+pass  r187  stock loader opens meshopt
+pass  r187  stock loader opens ktx2
+pass  r187  stock loader opens combined
+pass  r187  stock loader opens uv-rotation
+pass  r187  stock loader opens instancing
+pass  r187  stock loader opens strip
+pass  r187  stock loader opens materials
+pass  r187  stock loader opens embedded-ktx2
+pass  r187  stock loader plays banzi2 clip 0 as the file specifies
+pass  r187  stock loader plays banzi2 clip 1 as the file specifies
+pass  r187  stock loader plays banzi2 clip 2 as the file specifies
+pass  r187  stock loader plays rig-separate clip 0 as the file specifies
+pass  r187  stock loader plays rig-separate clip 1 as the file specifies
+pass  r187  stock loader plays rig-separate clip 2 as the file specifies
+pass  r187  stock loader plays rig-shared clip 0 as the file specifies
+pass  r187  stock loader plays rig-shared clip 1 as the file specifies
+pass  r187  stock loader plays rig-shared clip 2 as the file specifies
+pass  r187  stock loader plays Animation_Node_00 clip 0 as the file specifies
+pass  r187  stock loader plays Animation_Node_01 clip 0 as the file specifies
+pass  r187  stock loader plays Animation_Node_02 clip 0 as the file specifies
+pass  r187  stock loader plays Animation_Node_03 clip 0 as the file specifies
+pass  r187  stock loader plays Animation_Node_04 clip 0 as the file specifies
+pass  r187  stock loader plays Animation_Node_05 clip 0 as the file specifies
+note  r187  [stock loader] two loads at once with Cache.enabled: both receive their image
+pass  r187  lazy static vehicle
+note  r187  [untouched archive] static banzi2, part names invented by Three.js: 8 differ from stock
+pass  r187  lazy static banzi2
+pass  r187  lazy static draco
+pass  r187  lazy static meshopt
+pass  r187  lazy static ktx2
+pass  r187  lazy static combined
+pass  r187  lazy static uv-rotation
+pass  r187  lazy static instancing
+pass  r187  lazy static strip
+pass  r187  lazy static materials
+pass  r187  lazy static embedded-ktx2
+pass  r187  lazy retry after failed download
+pass  r187  lazy retry after corrupt draco
+pass  r187  lazy retry after corrupt meshopt
+pass  r187  lazy retry after corrupt ktx2
+pass  r187  lazy two sessions at once with Cache.enabled
+pass  r187  lazy animation banzi2 clip 0
+pass  r187  lazy animation banzi2 clip 1
+pass  r187  lazy animation banzi2 clip 2
+pass  r187  lazy animation rig-separate clip 0
+pass  r187  lazy animation rig-separate clip 1
+pass  r187  lazy animation rig-separate clip 2
+pass  r187  lazy animation rig-shared clip 0
+pass  r187  lazy animation rig-shared clip 1
+pass  r187  lazy animation rig-shared clip 2
+pass  r187  lazy animation Animation_Node_00 clip 0
+pass  r187  lazy animation Animation_Node_01 clip 0
+pass  r187  lazy animation Animation_Node_02 clip 0
+pass  r187  lazy animation Animation_Node_03 clip 0
+pass  r187  lazy animation Animation_Node_04 clip 0
+pass  r187  lazy animation Animation_Node_05 clip 0
+pass  r185  Node rejects a foreign loader before notifying the manager or fetching
+pass  r186  Node rejects a foreign loader before notifying the manager or fetching
+pass  r187  Node rejects a foreign loader before notifying the manager or fetching
+note  r185  [stock r187 compared with stock r185] statics vehicle: same
+note  r185  [stock r187 compared with stock r185] statics banzi2: same
+note  r185  [stock r187 compared with stock r185] statics draco: same
+note  r185  [stock r187 compared with stock r185] statics meshopt: same
+note  r185  [stock r187 compared with stock r185] statics ktx2: same
+note  r185  [stock r187 compared with stock r185] statics combined: same
+note  r185  [stock r187 compared with stock r185] statics uv-rotation: 4 values differ
+note  r185  [stock r187 compared with stock r185] statics instancing: 2 values differ
+note  r185  [stock r187 compared with stock r185] statics strip: same
+note  r185  [stock r187 compared with stock r185] statics materials: 12 values differ
+note  r185  [stock r187 compared with stock r185] statics embedded-ktx2: same
+note  r185  [stock r187 compared with stock r185] bare draco: same
+note  r185  [stock r187 compared with stock r185] bare meshopt: same
+note  r185  [stock r187 compared with stock r185] bare ktx2: same
+note  r185  [stock r187 compared with stock r185] clips banzi2 clip 0: same
+note  r185  [stock r187 compared with stock r185] clips banzi2 clip 1: same
+note  r185  [stock r187 compared with stock r185] clips banzi2 clip 2: same
+note  r185  [stock r187 compared with stock r185] clips rig-separate clip 0: same
+note  r185  [stock r187 compared with stock r185] clips rig-separate clip 1: same
+note  r185  [stock r187 compared with stock r185] clips rig-separate clip 2: same
+note  r185  [stock r187 compared with stock r185] clips rig-shared clip 0: same
+note  r185  [stock r187 compared with stock r185] clips rig-shared clip 1: same
+note  r185  [stock r187 compared with stock r185] clips rig-shared clip 2: same
+note  r185  [stock r187 compared with stock r185] clips Animation_Node_00 clip 0: same
+note  r185  [stock r187 compared with stock r185] clips Animation_Node_01 clip 0: same
+note  r185  [stock r187 compared with stock r185] clips Animation_Node_02 clip 0: same
+note  r185  [stock r187 compared with stock r185] clips Animation_Node_03 clip 0: same
+note  r185  [stock r187 compared with stock r185] clips Animation_Node_04 clip 0: same
+note  r185  [stock r187 compared with stock r185] clips Animation_Node_05 clip 0: same
+note  r186  [stock r187 compared with stock r186] statics vehicle: same
+note  r186  [stock r187 compared with stock r186] statics banzi2: same
+note  r186  [stock r187 compared with stock r186] statics draco: same
+note  r186  [stock r187 compared with stock r186] statics meshopt: same
+note  r186  [stock r187 compared with stock r186] statics ktx2: same
+note  r186  [stock r187 compared with stock r186] statics combined: same
+note  r186  [stock r187 compared with stock r186] statics uv-rotation: same
+note  r186  [stock r187 compared with stock r186] statics instancing: same
+note  r186  [stock r187 compared with stock r186] statics strip: same
+note  r186  [stock r187 compared with stock r186] statics materials: 10 values differ
+note  r186  [stock r187 compared with stock r186] statics embedded-ktx2: same
+note  r186  [stock r187 compared with stock r186] bare draco: same
+note  r186  [stock r187 compared with stock r186] bare meshopt: same
+note  r186  [stock r187 compared with stock r186] bare ktx2: same
+note  r186  [stock r187 compared with stock r186] clips banzi2 clip 0: same
+note  r186  [stock r187 compared with stock r186] clips banzi2 clip 1: same
+note  r186  [stock r187 compared with stock r186] clips banzi2 clip 2: same
+note  r186  [stock r187 compared with stock r186] clips rig-separate clip 0: same
+note  r186  [stock r187 compared with stock r186] clips rig-separate clip 1: same
+note  r186  [stock r187 compared with stock r186] clips rig-separate clip 2: same
+note  r186  [stock r187 compared with stock r186] clips rig-shared clip 0: same
+note  r186  [stock r187 compared with stock r186] clips rig-shared clip 1: same
+note  r186  [stock r187 compared with stock r186] clips rig-shared clip 2: same
+note  r186  [stock r187 compared with stock r186] clips Animation_Node_00 clip 0: same
+note  r186  [stock r187 compared with stock r186] clips Animation_Node_01 clip 0: same
+note  r186  [stock r187 compared with stock r186] clips Animation_Node_02 clip 0: same
+note  r186  [stock r187 compared with stock r186] clips Animation_Node_03 clip 0: same
+note  r186  [stock r187 compared with stock r186] clips Animation_Node_04 clip 0: same
+note  r186  [stock r187 compared with stock r186] clips Animation_Node_05 clip 0: same
+pass  r185  the untouched installation is still untouched
+pass  r186  the untouched installation is still untouched
+pass  r187  the untouched installation is still untouched
+
+lazy-gltf-loader@2.0.0-experimental.1, peer three 0.187.0
+  three 0.185.0: refused (NOT supported)
+  three 0.186.0: refused (NOT supported)
+  three 0.187.0: opened (inside the peer range)
+181 of 181 checks passed, 218 observations recorded
+Report: v2/output/compatibility/report.json
+Kept for inspection: v2/output/compatibility/runs/2026-12-16T20-24-36-840Z-iGlOQn
+
+=== Earlier diagnostic failures and fixes follow. Excluded from final counts. Pre-reset pilot ===
+output/hardening/chrome-pilot-1797451107209.json
+fox 5 3765296 {"loaded.positions":{"sampled":5,"live":1}}
+fox 10 4149924 {"loaded.positions":{"sampled":5,"live":1}}
+brainstem 5 4107120 {"loaded.positions":{"sampled":295,"live":59}}
+brainstem 10 4378624 {"loaded.positions":{"sampled":295,"live":59}}
+whole 5 4065244 {"loaded.positions":{"sampled":295,"live":59}}
+whole 10 4336444 {"loaded.positions":{"sampled":295,"live":59}}
+combined 5 3548004 {}
+combined 10 3845968 {}
+59 |     }
+60 |     await page.evaluate(()=>window.hardening.close())
+61 |     await page.close()
+62 |   }
+63 |   await save()
+64 |   assert.deepEqual(errors,[])
+              ^
+AssertionError: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'fox 5: retained loaded.positions 1',
++   'fox 10: retained loaded.positions 1',
++   'brainstem 5: retained loaded.positions 59',
++   'brainstem 10: retained loaded.positions 59',
++   'whole 5: retained loaded.positions 59',
++   'whole 10: retained loaded.positions 59'
++ ]
+- []
+
+ generatedMessage: true,
+     actual: [ "fox 5: retained loaded.positions 1", "fox 10: retained loaded.positions 1", "brainstem 5: retained loaded.positions 59",
+  "brainstem 10: retained loaded.positions 59", "whole 5: retained loaded.positions 59",
+  "whole 10: retained loaded.positions 59", "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'fox 5: retained loaded.positions 1',\n+   'fox 10: retained loaded.positions 1',\n+   'brainstem 5: retained loaded.positions 59',\n+   'brainstem 10: retained loaded.positions 59',\n+   'whole 5: retained loaded.positions 59',\n+   'whole 10: retained loaded.positions 59'\n+ ]\n- []\n"
+],
+   expected: [],
+   operator: "deepStrictEqual",
+       code: "ERR_ASSERTION"
+
+      at v2/benchmarks/hardening/run.ts:64:10
+
+Bun v1.3.14 (macOS arm64)
+
+=== Pre-reset heap path to the position buffer ===
+0 [ 112 ]
+1 [ 112 ]
+2 [ 112 ]
+3 [ 112 ]
+4 [ 112 ]
+[ 113, {
+    sampled: 5,
+    live: 1,
+  } ]
+tagged 0 string 8327 fields [ "type", "name_or_index", "to_node" ]
+[
+  [ 20736, [ "stage45Tagged" ] ]
+]
+id 49481
+label native:ArrayBuffer
+backing_store native:system / JSArrayBufferData
+map object shape:system / Map
+<dummy> native:system / PropertyArray
+(Builtins) native:ArrayBuffer
+13 [ 2, 3, 3, 3, 3, 3 ]
+picked [ 148440 ]
+element:1 → synthetic:(GC roots)
+element:10 → synthetic:(Global handles)
+internal:296 / V8PerContextData::context_ → native:system / NativeContext / http://127.0.0.1:54576
+internal:global_object → object:Window [JSGlobalObject] / http://127.0.0.1:54576
+property:hardening → object:Object
+property:open → closure:open
+internal:context → object:system / Context / scope @43871
+context:active → object:Object
+property:run → closure:run
+internal:context → object:system / Context / scope @49589
+context:renderer → object:WebGLRenderer
+property:getContext → closure:
+internal:context → object:system / Context / scope @49767
+context:bindingStates → object:Object
+property:setup → closure:setup
+internal:context → object:system / Context / scope @64843
+context:currentState → object:Object
+property:attributes → object:Object
+property:position → object:Object
+property:attribute → object:BufferAttribute
+property:array → native:Float32Array
+internal:buffer → native:ArrayBuffer
+
+=== Earlier r186 control. The requests field here counts manager starts. See compatibility.json for HTTP requests. ===
+{
+  revision: '186',
+  typed: false,
+  code: undefined,
+  message: '(intermediate value).setPath(...).setResponseType(...).setRequestHeader(...).setWithCredentials(...).setPriority is not a function',
+  requests: 1
+}
+
+=== Earlier r186 control after moving the check ===
+{
+  revision: '186',
+  typed: true,
+  code: 'UNSUPPORTED',
+  message: 'UNSUPPORTED requires Three.js 0.187.0 (r187), found r186',
+  requests: 0
+}
+
+=== Stage 3.5 standalone harness before fixing the dropped import ===
+$ bun run validation:prepare && bun benchmarks/motion/memory.ts --long
+$ bun benchmarks/validation/prepare.mjs
+Fox/Fox 3 clips, 0 errors, 0 warnings
+Fox/split 3 clips, 0 errors, 0 warnings
+Fox/library 96 clips, 0 errors, 0 warnings
+BrainStem/BrainStem 1 clips, 0 errors, 1 warnings
+error: evaluate: TypeError: Cannot read properties of undefined (reading 'start')
+    at eval (eval at evaluate (:377:30), <anonymous>:1:24)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+  log: [],
+
+      at eval (eval at evaluate (:377:30), <anonymous>:1:24)
+      at UtilityScript.evaluate (<anonymous>:379:16)
+      at UtilityScript.<anonymous> (<anonymous>:1:47)
+
+Bun v1.3.14 (macOS arm64)
+error: script "validation:memory" exited with code 1
+
+=== Stage 3.5 standalone harness after fixing the dropped import ===
+$ bun run validation:prepare && bun benchmarks/motion/memory.ts --long
+$ bun benchmarks/validation/prepare.mjs
+Fox/Fox 3 clips, 0 errors, 0 warnings
+Fox/split 3 clips, 0 errors, 0 warnings
+Fox/library 96 clips, 0 errors, 0 warnings
+BrainStem/BrainStem 1 clips, 0 errors, 1 warnings
+100 4344168 {
+  clip: {
+    sampled: 100,
+    live: 0,
+  },
+  track: {
+    sampled: 300,
+    live: 0,
+  },
+  keyframes: {
+    sampled: 300,
+    live: 0,
+  },
+  root: {
+    sampled: 100,
+    live: 0,
+  },
+  mesh: {
+    sampled: 200,
+    live: 0,
+  },
+  material: {
+    sampled: 200,
+    live: 0,
+  },
+  geometry: {
+    sampled: 200,
+    live: 0,
+  },
+}
+300 4794184 {
+  clip: {
+    sampled: 100,
+    live: 0,
+  },
+  track: {
+    sampled: 300,
+    live: 0,
+  },
+  keyframes: {
+    sampled: 300,
+    live: 0,
+  },
+  root: {
+    sampled: 100,
+    live: 0,
+  },
+  mesh: {
+    sampled: 200,
+    live: 0,
+  },
+  material: {
+    sampled: 200,
+    live: 0,
+  },
+  geometry: {
+    sampled: 200,
+    live: 0,
+  },
+}
+500 4848560 {
+  clip: {
+    sampled: 100,
+    live: 0,
+  },
+  track: {
+    sampled: 300,
+    live: 0,
+  },
+  keyframes: {
+    sampled: 300,
+    live: 0,
+  },
+  root: {
+    sampled: 100,
+    live: 0,
+  },
+  mesh: {
+    sampled: 200,
+    live: 0,
+  },
+  material: {
+    sampled: 200,
+    live: 0,
+  },
+  geometry: {
+    sampled: 200,
+    live: 0,
+  },
+}
+1000 5206320 {
+  clip: {
+    sampled: 100,
+    live: 0,
+  },
+  track: {
+    sampled: 300,
+    live: 0,
+  },
+  keyframes: {
+    sampled: 300,
+    live: 0,
+  },
+  root: {
+    sampled: 100,
+    live: 0,
+  },
+  mesh: {
+    sampled: 200,
+    live: 0,
+  },
+  material: {
+    sampled: 200,
+    live: 0,
+  },
+  geometry: {
+    sampled: 200,
+    live: 0,
+  },
+}
+1500 5212620 {
+  clip: {
+    sampled: 100,
+    live: 0,
+  },
+  track: {
+    sampled: 300,
+    live: 0,
+  },
+  keyframes: {
+    sampled: 300,
+    live: 0,
+  },
+  root: {
+    sampled: 100,
+    live: 0,
+  },
+  mesh: {
+    sampled: 200,
+    live: 0,
+  },
+  material: {
+    sampled: 200,
+    live: 0,
+  },
+  geometry: {
+    sampled: 200,
+    live: 0,
+  },
+}
+2000 5231684 {
+  clip: {
+    sampled: 100,
+    live: 0,
+  },
+  track: {
+    sampled: 300,
+    live: 0,
+  },
+  keyframes: {
+    sampled: 300,
+    live: 0,
+  },
+  root: {
+    sampled: 100,
+    live: 0,
+  },
+  mesh: {
+    sampled: 200,
+    live: 0,
+  },
+  material: {
+    sampled: 200,
+    live: 0,
+  },
+  geometry: {
+    sampled: 200,
+    live: 0,
+  },
+}
+output/retention-1797451589279.json
+Failed and abandoned {
+  count: 20,
+  closed: 20,
+  refsByKind: {
+    "fail.mesh": {
+      sampled: 10,
+      live: 0,
+    },
+    "fail.skeleton": {
+      sampled: 10,
+      live: 0,
+    },
+    "fail.geometry": {
+      sampled: 10,
+      live: 0,
+    },
+    "fail.material": {
+      sampled: 10,
+      live: 0,
+    },
+    "fail.texture": {
+      sampled: 10,
+      live: 0,
+    },
+    "fail.bitmap": {
+      sampled: 10,
+      live: 0,
+    },
+    "retry.mesh": {
+      sampled: 20,
+      live: 0,
+    },
+    "retry.skeleton": {
+      sampled: 20,
+      live: 0,
+    },
+    "retry.geometry": {
+      sampled: 20,
+      live: 0,
+    },
+    "retry.material": {
+      sampled: 20,
+      live: 0,
+    },
+    "retry.texture": {
+      sampled: 20,
+      live: 0,
+    },
+    "retry.bitmap": {
+      sampled: 20,
+      live: 0,
+    },
+    "abort.mesh": {
+      sampled: 10,
+      live: 0,
+    },
+    "abort.skeleton": {
+      sampled: 10,
+      live: 0,
+    },
+    "abort.geometry": {
+      sampled: 10,
+      live: 0,
+    },
+    "abort.material": {
+      sampled: 10,
+      live: 0,
+    },
+    "abort.texture": {
+      sampled: 10,
+      live: 0,
+    },
+    "abort.bitmap": {
+      sampled: 10,
+      live: 0,
+    },
+  },
+}
+Failed and abandoned {
+  count: 100,
+  closed: 100,
+  refsByKind: {
+    "fail.mesh": {
+      sampled: 50,
+      live: 0,
+    },
+    "fail.skeleton": {
+      sampled: 50,
+      live: 0,
+    },
+    "fail.geometry": {
+      sampled: 50,
+      live: 0,
+    },
+    "fail.material": {
+      sampled: 50,
+      live: 0,
+    },
+    "fail.texture": {
+      sampled: 50,
+      live: 0,
+    },
+    "fail.bitmap": {
+      sampled: 50,
+      live: 0,
+    },
+    "retry.mesh": {
+      sampled: 100,
+      live: 0,
+    },
+    "retry.skeleton": {
+      sampled: 100,
+      live: 0,
+    },
+    "retry.geometry": {
+      sampled: 100,
+      live: 0,
+    },
+    "retry.material": {
+      sampled: 100,
+      live: 0,
+    },
+    "retry.texture": {
+      sampled: 100,
+      live: 0,
+    },
+    "retry.bitmap": {
+      sampled: 100,
+      live: 0,
+    },
+    "abort.mesh": {
+      sampled: 50,
+      live: 0,
+    },
+    "abort.skeleton": {
+      sampled: 50,
+      live: 0,
+    },
+    "abort.geometry": {
+      sampled: 50,
+      live: 0,
+    },
+    "abort.material": {
+      sampled: 50,
+      live: 0,
+    },
+    "abort.texture": {
+      sampled: 50,
+      live: 0,
+    },
+    "abort.bitmap": {
+      sampled: 50,
+      live: 0,
+    },
+  },
+}
+
+=== First integration attempt before the compatibility module landed (tail) ===
+$ bun tests/compatibility/check.ts output/lazy-gltf-loader-2.0.0-experimental.1.tgz
+error: Module not found "tests/compatibility/check.ts"
+error: script "compatibility" exited with code 1
+error: script "hardening" exited with code 1
+
+=== Legacy build with pnpm 11 dependency refresh enabled (first lines) ===
+[WARN] Ignoring broken lockfile at v2/output/hardening/legacy-build-xSalIe: Lockfile v2/output/hardening/legacy-build-xSalIe/pnpm-lock.yaml not compatible with current pnpm
+[ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY] Aborted removal of modules directory due to no TTY
+
+=== Legacy isolated rebuild with installed dependencies. Comparisons against historical files. ===
+$ rollup -c
+
+src/LazyGLTFLoader.js → dist/lazy-gltf-loader.umd.js, dist/lazy-gltf-loader.cjs.js, dist/lazy-gltf-loader.esm.js...
+created dist/lazy-gltf-loader.umd.js, dist/lazy-gltf-loader.cjs.js, dist/lazy-gltf-loader.esm.js in 229ms
+
+examples/main.js → examples/main.min.js...
+created examples/main.min.js in 4.9s
+same dist/lazy-gltf-loader.cjs.js
+different dist/lazy-gltf-loader.esm.js
+different dist/lazy-gltf-loader.umd.js
+different examples/main.min.js
+
+=== Baseline comparison using identical installed dependencies ===
+$ rollup -c
+
+src/LazyGLTFLoader.js → dist/lazy-gltf-loader.umd.js, dist/lazy-gltf-loader.cjs.js, dist/lazy-gltf-loader.esm.js...
+created dist/lazy-gltf-loader.umd.js, dist/lazy-gltf-loader.cjs.js, dist/lazy-gltf-loader.esm.js in 164ms
+
+examples/main.js → examples/main.min.js...
+created examples/main.min.js in 3s
+5a2ad28 rebuild matches dc04366 rebuild: dist/lazy-gltf-loader.cjs.js
+5a2ad28 rebuild matches dc04366 rebuild: dist/lazy-gltf-loader.esm.js
+5a2ad28 rebuild matches dc04366 rebuild: dist/lazy-gltf-loader.umd.js
+5a2ad28 rebuild matches dc04366 rebuild: examples/main.min.js
+
+=== CLI verification of desktop and mobile report layout, dashboard and evidence links ===
+Report 390 light 6 targets, no overflow or console errors
+Report 1280 dark 6 targets, no overflow or console errors
+fox ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version) 10 / 10
+brainstem ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version) 10 / 10
+whole ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version) 10 / 10
+combined ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version) 10 / 10
+/endurance/report/summary.json 200
+/endurance/report/cycles.json.gz 200
+/endurance/report/parity.json 200
+/endurance/report/manifest.json 200
+/endurance/report/compatibility.json 200
+/endurance/report/safari.json 200
+/endurance/report/checks.txt 200
+
+=== Evidence collector negative controls ===
+Rejected changed archive in temporary copy
+Rejected cropped scene in temporary copy
+Rejected missing checkpoint in temporary copy
+Rejected surviving samples in temporary copy
+Rejected wrong frame in temporary copy

@@ -1,0 +1,1414 @@
+{
+  "base": "5f35eaa",
+  "firstFix": "828cd29",
+  "secondFix": "eedd9a2",
+  "bitmap": {
+    "before": {
+      "texture": {
+        "error": "RELEASED",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 64,
+        "fresh": true,
+        "covered": 3799,
+        "colors": 595,
+        "changed": 0,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      "abort": {
+        "error": "AbortError",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 0,
+        "fresh": false,
+        "covered": 3799,
+        "colors": 595,
+        "changed": 3799,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 2
+        }
+      },
+      "release": {
+        "error": "RELEASED",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 0,
+        "fresh": false,
+        "covered": 3799,
+        "colors": 595,
+        "changed": 3799,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 2
+        }
+      },
+      "partial": {
+        "error": "THREE.GLTFLoader: Failed to load buffer \"failed.bin\".",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 0,
+        "fresh": false,
+        "covered": 3799,
+        "colors": 595,
+        "changed": 3799,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 2
+        }
+      },
+      "switch": {
+        "error": "RELEASED",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 0,
+        "fresh": false,
+        "covered": 3799,
+        "colors": 595,
+        "changed": 3799,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 2
+        }
+      }
+    },
+    "after": {
+      "abort": {
+        "error": "AbortError",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 64,
+        "fresh": true,
+        "covered": 3799,
+        "colors": 595,
+        "changed": 0,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      "partial": {
+        "error": "THREE.GLTFLoader: Failed to load buffer \"failed.bin\".",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 64,
+        "fresh": true,
+        "covered": 3799,
+        "colors": 595,
+        "changed": 0,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      "release": {
+        "error": "RELEASED",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 64,
+        "fresh": true,
+        "covered": 3799,
+        "colors": 595,
+        "changed": 0,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      "switch": {
+        "error": "RELEASED",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 64,
+        "fresh": true,
+        "covered": 3799,
+        "colors": 595,
+        "changed": 0,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      "texture": {
+        "error": "RELEASED",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 64,
+        "fresh": true,
+        "covered": 3799,
+        "colors": 595,
+        "changed": 0,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 1
+        }
+      }
+    },
+    "metal": {
+      "abort": {
+        "error": "AbortError",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 64,
+        "fresh": true,
+        "covered": 3798,
+        "colors": 588,
+        "changed": 0,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      "partial": {
+        "error": "THREE.GLTFLoader: Failed to load buffer \"failed.bin\".",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 64,
+        "fresh": true,
+        "covered": 3798,
+        "colors": 588,
+        "changed": 0,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      "release": {
+        "error": "RELEASED",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 64,
+        "fresh": true,
+        "covered": 3798,
+        "colors": 588,
+        "changed": 0,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      "switch": {
+        "error": "RELEASED",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 64,
+        "fresh": true,
+        "covered": 3798,
+        "colors": 588,
+        "changed": 0,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      "texture": {
+        "error": "RELEASED",
+        "width": 64,
+        "oldWidth": 0,
+        "newWidth": 64,
+        "fresh": true,
+        "covered": 3798,
+        "colors": 588,
+        "changed": 0,
+        "late": false,
+        "sharedTextureWidth": 64,
+        "baseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "remaining": {
+          "geometries": 0,
+          "textures": 1
+        }
+      }
+    }
+  },
+  "materials": {
+    "before": {
+      "skin": {
+        "instanced": false,
+        "live": 64,
+        "closed": 0,
+        "fresh": false,
+        "reloaded": 0
+      },
+      "instanced": {
+        "instanced": true,
+        "live": 0,
+        "closed": 0,
+        "fresh": true,
+        "reloaded": 64
+      },
+      "lines": {
+        "instanced": false,
+        "live": 64,
+        "closed": 0,
+        "fresh": false,
+        "reloaded": 0
+      },
+      "plugin": {
+        "instanced": false,
+        "live": 0,
+        "closed": 0,
+        "fresh": true,
+        "reloaded": 64
+      }
+    },
+    "after": {
+      "instanced": {
+        "instanced": true,
+        "live": 64,
+        "closed": 0,
+        "fresh": true,
+        "reloaded": 64
+      },
+      "lines": {
+        "instanced": false,
+        "live": 64,
+        "closed": 0,
+        "fresh": true,
+        "reloaded": 64
+      },
+      "plugin": {
+        "instanced": false,
+        "live": 64,
+        "closed": 0,
+        "fresh": true,
+        "reloaded": 64
+      },
+      "skin": {
+        "instanced": false,
+        "live": 64,
+        "closed": 0,
+        "fresh": true,
+        "reloaded": 64
+      }
+    },
+    "metal": {
+      "instanced": {
+        "instanced": true,
+        "live": 64,
+        "closed": 0,
+        "fresh": true,
+        "reloaded": 64
+      },
+      "lines": {
+        "instanced": false,
+        "live": 64,
+        "closed": 0,
+        "fresh": true,
+        "reloaded": 64
+      },
+      "plugin": {
+        "instanced": false,
+        "live": 64,
+        "closed": 0,
+        "fresh": true,
+        "reloaded": 64
+      },
+      "skin": {
+        "instanced": false,
+        "live": 64,
+        "closed": 0,
+        "fresh": true,
+        "reloaded": 64
+      }
+    }
+  },
+  "references": {
+    "Animation_Node_00 linear translation": {
+      "item": {
+        "name": "Animation_Node_00 linear translation",
+        "url": "/animation/fixtures/khronos/Animation_Node_00.gltf",
+        "clip": 0
+      },
+      "played": "/animation/fixtures/khronos/Animation_Node_00.gltf",
+      "original": true,
+      "times": 6,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 25,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 25,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "Animation_Node_01 linear rotation": {
+      "item": {
+        "name": "Animation_Node_01 linear rotation",
+        "url": "/animation/fixtures/khronos/Animation_Node_01.gltf",
+        "clip": 0
+      },
+      "played": "/animation/fixtures/khronos/Animation_Node_01.gltf",
+      "original": true,
+      "times": 10,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 41,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 1.1102230246251565e-16,
+          "length": 1.711427100037355e-08,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 41,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "Animation_Node_02 linear scale": {
+      "item": {
+        "name": "Animation_Node_02 linear scale",
+        "url": "/animation/fixtures/khronos/Animation_Node_02.gltf",
+        "clip": 0
+      },
+      "played": "/animation/fixtures/khronos/Animation_Node_02.gltf",
+      "original": true,
+      "times": 6,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 25,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 25,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "Animation_Node_03 step translation": {
+      "item": {
+        "name": "Animation_Node_03 step translation",
+        "url": "/animation/fixtures/khronos/Animation_Node_03.gltf",
+        "clip": 0
+      },
+      "played": "/animation/fixtures/khronos/Animation_Node_03.gltf",
+      "original": true,
+      "times": 10,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 41,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 41,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "Animation_Node_04 cubic translation": {
+      "item": {
+        "name": "Animation_Node_04 cubic translation",
+        "url": "/animation/fixtures/khronos/Animation_Node_04.gltf",
+        "clip": 0
+      },
+      "played": "/animation/fixtures/khronos/Animation_Node_04.gltf",
+      "original": true,
+      "times": 8,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 33,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 33,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "Animation_Node_05 cubic rotation": {
+      "item": {
+        "name": "Animation_Node_05 cubic rotation",
+        "url": "/animation/fixtures/khronos/Animation_Node_05.gltf",
+        "clip": 0
+      },
+      "played": "/animation/fixtures/khronos/Animation_Node_05.gltf",
+      "original": true,
+      "times": 14,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 57,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 2.220446049250313e-16,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 57,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "banzi2 an1": {
+      "item": {
+        "name": "banzi2 an1",
+        "url": "/examples/banzi2/banzi2.gltf",
+        "clip": 0
+      },
+      "played": "/examples/banzi2/banzi2.gltf",
+      "original": true,
+      "times": 110,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 881,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 2.2377260456559053e-16,
+          "length": 4.440892098500626e-16,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 881,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "banzi2 an1_FENDI_PAIZI.000": {
+      "item": {
+        "name": "banzi2 an1_FENDI_PAIZI.000",
+        "url": "/examples/banzi2/banzi2.gltf",
+        "clip": 1
+      },
+      "played": "/examples/banzi2/banzi2.gltf",
+      "original": true,
+      "times": 110,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 881,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 2.2377260456559053e-16,
+          "length": 4.440892098500626e-16,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 881,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "banzi2 an1_FENDI_PAIZI.001": {
+      "item": {
+        "name": "banzi2 an1_FENDI_PAIZI.001",
+        "url": "/examples/banzi2/banzi2.gltf",
+        "clip": 2
+      },
+      "played": "/examples/banzi2/banzi2.gltf",
+      "original": true,
+      "times": 110,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 881,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 2.2377260456559053e-16,
+          "length": 4.440892098500626e-16,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 881,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "names duplicates": {
+      "item": {
+        "name": "names duplicates",
+        "url": "/animation/fixtures/synthetic/names.gltf",
+        "clip": 0
+      },
+      "played": "/animation/fixtures/synthetic/names.gltf",
+      "original": true,
+      "times": 6,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 121,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 121,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "names outside": {
+      "item": {
+        "name": "names outside",
+        "url": "/animation/fixtures/synthetic/names.gltf",
+        "clip": 2
+      },
+      "played": "/clips/fixtures/names-mounted.gltf",
+      "original": false,
+      "times": 6,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 145,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 145,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "names targetless": {
+      "item": {
+        "name": "names targetless",
+        "url": "/animation/fixtures/synthetic/names.gltf",
+        "clip": 1
+      },
+      "played": "/animation/fixtures/synthetic/names.gltf",
+      "original": true,
+      "times": 6,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 121,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 121,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "rig-separate bend": {
+      "item": {
+        "name": "rig-separate bend",
+        "url": "/animation/fixtures/synthetic/rig-separate.gltf",
+        "clip": 0
+      },
+      "played": "/animation/fixtures/synthetic/rig-separate.gltf",
+      "original": true,
+      "times": 7,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 211,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 2.288783399261119e-16,
+          "length": 2.853428426874416e-08,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 211,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "rig-separate smile": {
+      "item": {
+        "name": "rig-separate smile",
+        "url": "/animation/fixtures/synthetic/rig-separate.gltf",
+        "clip": 1
+      },
+      "played": "/animation/fixtures/synthetic/rig-separate.gltf",
+      "original": true,
+      "times": 6,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 181,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 181,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "rig-separate wave": {
+      "item": {
+        "name": "rig-separate wave",
+        "url": "/animation/fixtures/synthetic/rig-separate.gltf",
+        "clip": 2
+      },
+      "played": "/animation/fixtures/synthetic/rig-separate.gltf",
+      "original": true,
+      "times": 8,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 241,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 1.1102230246251565e-16,
+          "length": 1.1102230246251565e-16,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 241,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "rig-shared bend": {
+      "item": {
+        "name": "rig-shared bend",
+        "url": "/animation/fixtures/synthetic/rig-shared.gltf",
+        "clip": 0
+      },
+      "played": "/animation/fixtures/synthetic/rig-shared.gltf",
+      "original": true,
+      "times": 7,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 211,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 2.288783399261119e-16,
+          "length": 2.853428426874416e-08,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 211,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "rig-shared smile": {
+      "item": {
+        "name": "rig-shared smile",
+        "url": "/animation/fixtures/synthetic/rig-shared.gltf",
+        "clip": 1
+      },
+      "played": "/animation/fixtures/synthetic/rig-shared.gltf",
+      "original": true,
+      "times": 6,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 181,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 181,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    },
+    "rig-shared wave": {
+      "item": {
+        "name": "rig-shared wave",
+        "url": "/animation/fixtures/synthetic/rig-shared.gltf",
+        "clip": 2
+      },
+      "played": "/animation/fixtures/synthetic/rig-shared.gltf",
+      "original": true,
+      "times": 8,
+      "tolerances": {
+        "duration": 1e-06,
+        "translation": 1e-06,
+        "rotation": 1e-05,
+        "length": 1e-05,
+        "scale": 1e-06,
+        "weights": 1e-06,
+        "vertices": 1e-05
+      },
+      "result": {
+        "equal": true,
+        "compared": 241,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 1.1102230246251565e-16,
+          "length": 1.1102230246251565e-16,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      },
+      "direct": {
+        "equal": true,
+        "compared": 241,
+        "largest": {
+          "duration": 0,
+          "translation": 0,
+          "rotation": 0,
+          "length": 0,
+          "scale": 0,
+          "weights": 0,
+          "vertices": 0
+        },
+        "mismatches": []
+      }
+    }
+  },
+  "abortControllerControl": [
+    {
+      "count": 20,
+      "closed": 20,
+      "refsByKind": {
+        "fail.mesh": {
+          "sampled": 10,
+          "live": 0
+        },
+        "fail.skeleton": {
+          "sampled": 10,
+          "live": 0
+        },
+        "fail.geometry": {
+          "sampled": 10,
+          "live": 0
+        },
+        "fail.material": {
+          "sampled": 10,
+          "live": 0
+        },
+        "fail.texture": {
+          "sampled": 10,
+          "live": 0
+        },
+        "fail.bitmap": {
+          "sampled": 10,
+          "live": 0
+        },
+        "retry.mesh": {
+          "sampled": 20,
+          "live": 0
+        },
+        "retry.skeleton": {
+          "sampled": 20,
+          "live": 0
+        },
+        "retry.geometry": {
+          "sampled": 20,
+          "live": 0
+        },
+        "retry.material": {
+          "sampled": 20,
+          "live": 0
+        },
+        "retry.texture": {
+          "sampled": 20,
+          "live": 0
+        },
+        "retry.bitmap": {
+          "sampled": 20,
+          "live": 0
+        },
+        "abort.mesh": {
+          "sampled": 10,
+          "live": 1
+        },
+        "abort.skeleton": {
+          "sampled": 10,
+          "live": 1
+        },
+        "abort.geometry": {
+          "sampled": 10,
+          "live": 1
+        },
+        "abort.material": {
+          "sampled": 10,
+          "live": 1
+        },
+        "abort.texture": {
+          "sampled": 10,
+          "live": 1
+        },
+        "abort.bitmap": {
+          "sampled": 10,
+          "live": 1
+        }
+      }
+    },
+    {
+      "count": 100,
+      "closed": 100,
+      "refsByKind": {
+        "fail.mesh": {
+          "sampled": 50,
+          "live": 0
+        },
+        "fail.skeleton": {
+          "sampled": 50,
+          "live": 0
+        },
+        "fail.geometry": {
+          "sampled": 50,
+          "live": 0
+        },
+        "fail.material": {
+          "sampled": 50,
+          "live": 0
+        },
+        "fail.texture": {
+          "sampled": 50,
+          "live": 0
+        },
+        "fail.bitmap": {
+          "sampled": 50,
+          "live": 0
+        },
+        "retry.mesh": {
+          "sampled": 100,
+          "live": 0
+        },
+        "retry.skeleton": {
+          "sampled": 100,
+          "live": 0
+        },
+        "retry.geometry": {
+          "sampled": 100,
+          "live": 0
+        },
+        "retry.material": {
+          "sampled": 100,
+          "live": 0
+        },
+        "retry.texture": {
+          "sampled": 100,
+          "live": 0
+        },
+        "retry.bitmap": {
+          "sampled": 100,
+          "live": 0
+        },
+        "abort.mesh": {
+          "sampled": 50,
+          "live": 1
+        },
+        "abort.skeleton": {
+          "sampled": 50,
+          "live": 1
+        },
+        "abort.geometry": {
+          "sampled": 50,
+          "live": 1
+        },
+        "abort.material": {
+          "sampled": 50,
+          "live": 1
+        },
+        "abort.texture": {
+          "sampled": 50,
+          "live": 1
+        },
+        "abort.bitmap": {
+          "sampled": 50,
+          "live": 1
+        }
+      }
+    }
+  ],
+  "abortControllerPath": "@38961 (test) → Object (run) → run (context) → system / Context / scope @42891 (cancel) → AbortController ((Bootstrapper)) → AbortSignal ((Bootstrapper)) → DOMException (<symbol>) → system / ErrorStackData (<dummy>) →  (1) → GLTFParser (associations) → Map (table) →  (100) →",
+  "morphFailure": "bun test v1.3.14 (0d9b296a)\n\ntests/unit/failed-branch.test.ts:\n55 |     await session.loadClip('bend')\n56 |     const afterRelease = reads - before\n57 |     const released = dispose.mock.calls.length\n58 |     session.dispose()\n59 |     expect({ failures, afterFailures, afterRelease, extraGeometries: dispose.mock.calls.length - released })\n60 |       .toEqual({ failures: 20, afterFailures: 1, afterRelease: 1, extraGeometries: 0 })\n            ^\nerror: expect(received).toEqual(expected)\n\n  {\n-   \"afterFailures\": 1,\n-   \"afterRelease\": 1,\n-   \"extraGeometries\": 0,\n+   \"afterFailures\": 0,\n+   \"afterRelease\": 0,\n+   \"extraGeometries\": 20,\n    \"failures\": 20,\n  }\n\n- Expected  - 3\n+ Received  + 3\n\n      at <anonymous> (v2/tests/unit/failed-branch.test.ts:60:8)\n(fail) failed morph subtrees neither accumulate geometry nor pin scene bytes [124.25ms]\n\n 0 pass\n 1 fail\n 41 expect() calls\nRan 1 test across 1 file. [333.00ms]",
+  "lateViewFailure": "bun test v1.3.14 (0d9b296a)\n\ntests/unit/failed-branch.test.ts:\n(pass) failed morph subtrees neither accumulate geometry nor pin scene bytes [27.42ms]\n102 |     resume.resolve()\n103 |     await finished.promise\n104 |     expect(reads).toBe(1)\n105 |     await session.loadClip('bend')\n106 |     session.dispose()\n107 |     expect(reads).toBe(2)\n                        ^\nerror: expect(received).toBe(expected)\n\nExpected: 2\nReceived: 1\n\n      at <anonymous> (v2/tests/unit/failed-branch.test.ts:107:19)\n(fail) morph views requested after a sibling failure cannot repopulate the scene cache [4.40ms]\n\n 1 pass\n 1 fail\n 45 expect() calls\nRan 2 tests across 1 file. [70.00ms]"
+}

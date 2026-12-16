@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4.5 · Compressed animation and resource lifetime</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#162423;--muted:#526464;--line:#cfdad8;--accent:#036957;--soft:#edf6f3}
+@media(prefers-color-scheme:dark){:root{--paper:#121a19;--ink:#e6efed;--muted:#acc2bd;--line:#364845;--accent:#83dcc4;--soft:#1e302c}}
+*{box-sizing:border-box}
+body{max-width:59rem;padding:0 1.25rem;margin:3rem auto 6rem;font:16px/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(1.95rem,5vw,2.85rem);letter-spacing:-.042em;margin:.5rem 0 1.2rem}
+h2{font-size:1.43rem;letter-spacing:-.022em;margin:2.4rem 0 .9rem}
+a{color:var(--accent);text-underline-offset:.19em}
+p,li{max-width:79ch;margin:.6rem 0;text-wrap:pretty}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;margin:1.35rem 0}
+small,.meta,caption{font-size:.88rem;color:var(--muted)}
+.meta{font-weight:560;letter-spacing:.025em}
+.decision{padding:.55rem 1.1rem;border-left:4px solid var(--accent);background:var(--soft);margin-top:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{padding:.68rem .6rem .68rem 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th[scope=row]{font-weight:550}
+.numbers th:not(:first-child),.numbers td{text-align:right}
+caption{caption-side:bottom;text-align:left;padding:.65rem 0}
+code,pre{font:.9em/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+pre{padding:1rem;background:var(--soft);white-space:pre-wrap}
+.scroll{overflow-x:auto}
+li{padding-left:.15rem}
+ol,ul{padding-left:1.35rem}
+summary{cursor:pointer;font-weight:580;color:var(--accent)}
+details{margin-top:1.25rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:36rem){body{margin-top:1.5rem;padding:0 1rem}td,th{font-size:.86rem}table{min-width:30rem}}
+</style></head>
+<body>
+<header>
+<div class="meta">LAZY GLTF LOADER &nbsp; / &nbsp; STAGE 4.5 &nbsp; · &nbsp; <span style="white-space:nowrap">16 DEC 2026</span></div>
+<h1>Compressed characters and resource lifetime</h1>
+<div class="decision">
+<p><strong>Go for a private application trial on Three.js 0.187.0.</strong> The compressed scenes reproduced every sampled pose. Both M3 browsers recovered after injected failures and cancellations. Releasing one animated branch left the other moving correctly.</p>
+<p><strong>Hold public beta.</strong> Native Safari and hosted CI remain unverified. Retain the exact Three.js peer dependency. The package is private, and the upstream name, rights and license text still need confirmation before distribution.</p>
+</div>
+<nav><a href="#characters">Character fidelity</a><a href="#lifetime">Release cycles</a><a href="#heap">Heap investigation</a><a href="#versions">Compatibility</a><a href="#repeat">Reproduce</a><a href="#data">Evidence</a></nav>
+<p class="meta">Stage 4 baseline <code>5a2ad28</code> · Candidate <code>2.0.0-experimental.1</code> · Mac15,12 · Apple M3 · macOS 26.6.2</p>
+</header>
+<main>
+<h2 id="characters">What becomes cheaper to download?</h2>
+<p>The two models had opposite outcomes. BrainStem’s complete compressed package shrank by 60.8%. Fox grew by 4.8% because the UASTC texture was 110,182 bytes, compared with 26,764 bytes for its original PNG. Measure the final asset on the target device before choosing a texture format.</p>
+<div class="scroll" tabindex="0"><table class="numbers"><thead><tr><th>Rig</th><th>Original</th><th>Open</th><th>Mesh + texture</th><th>All clips</th><th>Full package</th></tr></thead>
+<tbody><tr><th scope="row">Fox</th><td>191,732</td><td>18,760</td><td>152,166</td><td>30,064</td><td>200,990</td></tr>
+<tr><th scope="row">BrainStem</th><td>3,337,581</td><td>89,255</td><td>867,232</td><td>350,452</td><td>1,306,939</td></tr></tbody>
+<caption>Payload bytes on disk. Open fetched only the glTF document. Neither rig has visible geometry until its mesh loads. These totals exclude the application, decoder files and HTTP overhead.</caption></table></div>
+<p>Each generated document preserves glTF IDs and animation channels. The two added names in BrainStem make it possible to select the mesh or the whole rig. Meshopt preserved 384 of 443 accessors byte for byte. The remaining 59 were index arrays. Of 61,666 triangles, 20,789 start at another corner while retaining winding and triangle order. The generator also preserves signed zero in the source transforms.</p>
+<div class="scroll" tabindex="0"><table class="numbers"><thead><tr><th>Selection</th><th>Poses</th><th>Vertex comparisons</th><th>Max vertex error</th><th>Max node error</th></tr></thead>
+<tbody><tr><th scope="row">Fox · mesh</th><td>46</td><td>158,976</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">BrainStem · mesh</th><td>14</td><td>956,452</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">BrainStem · full rig</th><td>14</td><td>956,452</td><td>0</td><td>0</td></tr></tbody>
+<caption>Per browser, compared to both the stock compressed load and original uncompressed source. Every vertex was checked. BrainStem contributes the same motion under two mounting strategies.</caption></table></div>
+<p>The lazy and eager compressed renders matched pixel for pixel in the controlled draw order. Fox’s texture differs from the original PNG by at most 28 channel levels in these captures. The highest mean absolute error over covered pixels was below 1 on a 0–255 scale. The untextured shape comparisons were exact.</p>
+<p>Each configuration exercised HTTP 503 recovery for the mesh and clip. With joints mounted, a clip can play without triggering a mesh download. With the full rig deferred, an unbindable clip failed before making a request. After the whole rig reloaded, the old clip resolved zero tracks and the replacement resolved all 57.</p>
+<p>A second control split the 59 BrainStem primitives into two groups of 30 and 29 that use the same 18-joint skeleton. Ten swaps of the first group preserved the motion of all 13,611 vertices checked on the second. The final release disposed the skeleton once.</p>
+<h2 id="lifetime">Repeated loading and recovery</h2>
+<p>Each packed cycle requests the same branch from two callers, renders it, stops and uncaches the action, releases the clip, detaches the branch, remounts it without another request and releases it. The next cycle must produce a fresh object. For the first two cycles in each four, the harness injects a failure or cancellation after decode and requires a successful retry. The repeated frame at 37% of the clip must keep its pixel hash. The static vehicle control has no clip.</p>
+<p>Chrome and Brave each ran four cases. Each ran 500 cycles with in-session retries. A separate Chrome heap run added 2,000 Fox cycles and 2,000 full BrainStem cycles. The resulting 8,000 successful cycles included 2,000 extra failed attempts and 2,000 extra cancellations. All releases returned to the warmed renderer baseline with an empty clip store. No rejected attempt mounted a branch.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Target</th><th>Rendering evidence</th><th>Character poses</th><th>Packed cycles</th></tr></thead>
+<tbody><tr><th scope="row">Chrome for Testing 160.0.8195.19</th><td>Apple M3 Metal, verified</td><td>74</td><td>2,000 + 4,000</td></tr>
+<tr><th scope="row">Brave · Chromium 158.0.8127.108</th><td>Apple M3 Metal, verified</td><td>74</td><td>2,000</td></tr>
+<tr><th scope="row">Playwright WebKit 27.2</th><td>Apple GPU reported, unverified</td><td>74</td><td>40</td></tr>
+<tr><th scope="row">Chromium shell 160.0.8195.19</th><td>SwiftShader software</td><td>74</td><td>40</td></tr>
+<tr><th scope="row">Native Safari 26.6.2</th><td>Automation blocked</td><td>Skipped</td><td>Skipped</td></tr>
+</tbody><caption>Headless automation. Both hardware targets required enabled WebGL, GPU compositing and an Apple Metal renderer, with software fallback disabled. The two 40-cycle smoke runs have no forced-GC verdict.</caption></table></div>
+<h2 id="heap">What remained after release?</h2>
+<p><strong>One current WebGL binding survived a blank frame.</strong> The first pilot found one live position reference for Fox and 59 for BrainStem. A Chrome heap trace led from the renderer to its current binding state, then to the position attribute. BrainStem’s views all point to the same 409,908-byte buffer. Fox’s is 20,736 bytes. There was no increase in the number of these live position buffers across checkpoints.</p>
+<p>The app then called <code>renderer.resetState()</code> between frames, leaving the loader session open. After two further forced collections, none of the sampled references to released meshes, position buffers, materials, textures, skeletons, tracks or clips remained. An active application owns the renderer and should decide when it can safely reset bindings. The loader never resets shared rendering state.</p>
+<p>There were 74,422 weak-reference samples across 60 checkpoints. Repeated references can point to the same object. The test samples the first four and final cycles in each block. Unsampled allocations remain outside this measurement.</p>
+<div class="scroll" tabindex="0"><table class="numbers"><thead><tr><th>Chrome profile</th><th>Cycle 25</th><th>Cycle 1,000</th><th>Cycle 2,000</th><th>Last 1,000 change</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fox · JS heap</th><td>4,456,268</td><td>5,055,440</td><td>5,074,672</td><td>+19,232</td></tr>
+<tr><th scope="row">BrainStem · JS heap</th><td>4,442,240</td><td>5,402,372</td><td>5,426,512</td><td>+24,140</td></tr>
+<tr><th scope="row">Fox · buffer storage</th><td>2,450,743</td><td>2,450,743</td><td>2,450,743</td><td>0</td></tr>
+<tr><th scope="row">BrainStem · buffer storage</th><td>1,912,356</td><td>1,923,355</td><td>1,923,355</td><td>0</td></tr>
+</tbody><caption>Chrome DevTools Runtime.getHeapUsage after collection, bytes. The backingStorageSize counters include page data other than the test geometry. The two metrics are reported separately.</caption></table></div>
+<p><strong>The total heap grew.</strong> Snapshot code objects grew by 506,316 bytes for Fox and 398,452 bytes for BrainStem from cycle 25 to 2,000. The growth in JS heap per cycle slowed substantially after warm-up. These measurements leave a small residual increase and do not prove that all memory use is bounded.</p>
+<p>Chrome also retained 8,006 network records for Fox and 5,004 for BrainStem by the final snapshot. In a separate page that loaded no Three.js code, 2,000 ordinary fetches produced 2,002 records. The control shows that browser instrumentation can retain a record per request even without a loader. It cannot explain every byte of browser memory. Physical GPU memory was not measured.</p>
+<p>The complete packed runs used loopback, no-store asset responses and application-owned decoders. The machine was on battery with other work running. These are correctness and lifetime tests. No new timing, power or startup equivalence claim is made.</p>
+<h2 id="versions">Compatibility and upgrade safety</h2>
+<p>The Stage 4 archive failed 8 of 178 compatibility checks. An older Three.js FileLoader lacks <code>setPriority</code> and <code>setCache</code>. Invoking these methods before checking the revision produced a raw TypeError. A manager notification could fire even though no HTTP request left the client. The candidate checks the revision first and includes the required and detected versions in its error.</p>
+<p>The review found a second route past the original check. When the package resolved r187 and the app passed in an r186 loader, the revision looked correct to the package. I reproduced the manager notification and a call to <code>fetch</code> with a transport that refused the request. The package now checks the supplied loader’s base class as well. A second installation of r187 also fails this check. Use one shared Three.js instance.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Installed Three.js</th><th>What the candidate did</th><th>Test environment</th></tr></thead><tbody>
+<tr><th scope="row">0.187.0, shared</th><td>Opened the test model and passed the supported checks</td><td>Node, Bun and Chromium</td></tr>
+<tr><th scope="row">0.185.0 or 0.186.0</th><td>Rejected with a typed <code>UNSUPPORTED</code> before any HTTP request</td><td>Node, Bun and Chromium</td></tr>
+<tr><th scope="row">Package on r187, loader from a separate r185, r186 or r187</th><td>Rejected before the manager or transport started</td><td>Node, three checks</td></tr>
+</tbody></table></div>
+<p>The final archive passed 181 of 181 compatibility checks, including the three new mixed-install cases. Strict TypeScript compilation alone did not reveal the older loaders’ missing methods. Bun issued a peer warning and allowed the incompatible installation.</p>
+<details><summary>Why keep the exact peer version?</summary>
+<p>Two deliberately altered setups isolated compatibility risks. With only the revision test removed, r185 and r186 stopped at <code>setPriority</code>. Adding two no-op setters to the host page let the tests run, but disabled the behavior those settings are meant to provide. With caching enabled, two concurrent r185 loads could lose an image. The stock r185 control had the same problem. No altered setup counted toward support. Parser hooks and stock material behavior also vary by revision.</p></details>
+<h2>What changed after review?</h2>
+<p>Two independent Claude Opus 5.5 workers prepared the character and compatibility suites. A third reviewed the integrated code at <code>891a035</code>. The lead reproduced the mixed-install defect and made the following changes in <code>dc04366</code>.</p>
+<ul>
+<li>Check the revision and shared base class before opening a model. The new two-install tests run against the actual package.</li>
+<li>Fit the camera to the deformed pose. The earlier view clipped BrainStem. The replacement checks the outermost pixels for cropping and requires all 59 geometries. The cycle records here come from the replacement run.</li>
+<li>Use the packed ESM entry for both character comparisons and shared-skeleton swaps. Reject missing or mismatched archive hashes when collecting results. Verify the replacement mesh still has 30 primitives after each swap.</li>
+<li>Check the archive before starting SafariDriver and include the driver process in cleanup even when setup fails.</li>
+</ul>
+<p>The integrated run passed 352 unit and browser tests and 195 checks in an external application. Motion and compression UI checks, the new endurance controls, downloads and responsive widths ran separately within the same command. A clean export and the integration tree produced byte-identical 39,091-byte archives.</p>
+<p>Two previous viewers had lost their initialization code during bundling because the package declares itself side-effect free. Explicit imports restored the Stage 2.5 diagnostic and Stage 3.5 memory harnesses. An early integration attempt also reached the compatibility step before its module was available. The evidence includes these failures separately from the final run.</p>
+<p>The validator reported warnings for the existing banzi2 asset, BrainStem’s non-root skinned mesh and KTX2 images it could not recognize on Fox and the compressed vehicles. The browser tests decode the images with the actual transcoder. The independent comparison checks actual deformed positions against both controls. The animated fixtures use lossless Meshopt, with UASTC on Fox. The combined vehicle exercises Draco, Meshopt and KTX2 together on a static scene. Other GPU families, a deployed application and animated Draco assets remain untested.</p>
+<p>The rebuilt v1 bundles and example matched a rebuild of <code>5a2ad28</code> byte for byte. Plain <code>pnpm run build</code> tried to refresh the old lockfile with pnpm 11 and stopped. Both isolated builds used <code>pnpm --config.verify-deps-before-run=false run build</code> with copies of the already installed dependencies. Both generated ESM, UMD and demo files that differ from the historical checked-in versions. The original v1 files remain unchanged.</p>
+<p>After the integrated run, the compatibility harness began clearing its pending 30-second timers when probes finish. The timeout still applies to stalled probes. Type checking, the v2 build, archive verification, four verdict tests and all 181 compatibility checks passed again. The collector also verifies each sample’s pose hash, resource counts, recovery counts and archive identity. Neither follow-up changed the packed code.</p>
+<h2 id="repeat">Reproduce the checks</h2>
+<p>From <code>v2</code>, run this command with Bun, Node.js and tar available. The first run requires access to the locked dependencies, Chromium shell and the hash-verified Khronos sample files. Generated assets and local results go under <code>output/</code>.</p>
+<pre><code>bun run hardening</code></pre>
+<p>For the interactive page, run <code>bun run dashboard</code> and open <code>http://127.0.0.1:4173/endurance</code>. This runs the development build. Choose a scene and cycle count, run the test and export the per-cycle JSON. The browser uses the same scene checks without collecting heap snapshots.</p>
+<details><summary>Additional device and memory commands</summary>
+<p>The following runs use the archive created by the integrated check. The hardware commands here use Playwright’s full Chrome, the local Brave installation and Apple M3 Metal. Run each in sequence. WebKit is a separate test engine. Native Safari returned HTTP 500 because remote automation was disabled. The driver reports this skip with exit code 2 and leaves the setting unchanged.</p>
+<pre><code>bun run playwright install chromium webkit
+bun run endurance:hardware
+bun run endurance:memory
+bun run endurance:webkit
+bun run endurance:safari</code></pre>
+<p>To verify and aggregate the five records, supply the paths printed by those runs and the software run in <code>bun run hardening</code>. The collector writes a fresh directory and leaves earlier evidence intact.</p>
+<pre><code>bun benchmarks/hardening/collect.ts &lt;chrome.json&gt; &lt;brave.json&gt; &lt;webkit.json&gt; &lt;software.json&gt; &lt;chrome-heap.json&gt;</code></pre>
+</details>
+<h2 id="data">Measured evidence</h2>
+<p>Archive SHA-256 <code>fe0b6545f936f3b6a2e2f5908e5ea2a4350e7fc08bcd480d6100b856f046dc75</code></p>
+<nav aria-label="Results and raw records">
+<a href="summary.json">Archive and memory totals</a>
+<a href="cycles.json.gz" download>All cycles and heap summaries · gzip</a>
+<a href="parity.json">Character comparisons</a>
+<a href="manifest.json">Source and generated file hashes</a>
+<a href="compatibility.json">Baseline and candidate checks</a>
+<a href="safari.json">Safari status</a>
+<a href="checks.txt">Command logs</a>
+</nav>
+<p>The application trial should test its own renderer and decoder lifetimes, graphics policy, deployment paths and actual user devices. Keep the existing v1 entry point available. A wider release still needs native Safari coverage, hosted CI results and confirmation of distribution rights.</p>
+</main></body></html>

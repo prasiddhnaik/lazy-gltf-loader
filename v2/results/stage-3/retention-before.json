@@ -1,0 +1,723 @@
+{
+  "info": {
+    "devices": [
+      {
+        "vendorId": 4203,
+        "deviceId": 0,
+        "vendorString": "Google Inc. (Apple)",
+        "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Version 26.6.2 (Build 25G83))",
+        "driverVendor": "Apple",
+        "driverVersion": "26.6.2"
+      }
+    ],
+    "features": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "skia_graphite": "enabled_on",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    },
+    "version": "158.0.8127.108",
+    "executablePath": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+    "args": [
+      "--mute-audio",
+      "--enable-gpu",
+      "--disable-software-rasterizer",
+      "--use-angle=metal"
+    ]
+  },
+  "initial": {
+    "readyMs": 38.80000000074506,
+    "initialMs": 80.20000000298023,
+    "transfer": {
+      "entries": [
+        {
+          "file": "rig-split.gltf",
+          "bytes": 8807,
+          "body": 8507,
+          "start": 206.80000000074506,
+          "end": 219.10000000149012
+        },
+        {
+          "file": "rig-mesh.bin",
+          "bytes": 1064,
+          "body": 764,
+          "start": 227.69999999925494,
+          "end": 235.39999999850988
+        }
+      ],
+      "bytes": 9871,
+      "spanMs": 28.599999997764826
+    },
+    "fileBytes": 0,
+    "built": 0,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)"
+  },
+  "checkpoints": [
+    {
+      "count": 100,
+      "refsByKind": {
+        "clip": {
+          "sampled": 100,
+          "live": 0
+        },
+        "track": {
+          "sampled": 300,
+          "live": 0
+        },
+        "keyframes": {
+          "sampled": 300,
+          "live": 0
+        },
+        "root": {
+          "sampled": 100,
+          "live": 1
+        },
+        "mesh": {
+          "sampled": 200,
+          "live": 2
+        },
+        "material": {
+          "sampled": 200,
+          "live": 2
+        },
+        "geometry": {
+          "sampled": 200,
+          "live": 2
+        }
+      },
+      "scene": {
+        "geometries": 2,
+        "textures": 2,
+        "programs": 1
+      },
+      "clips": {
+        "clips": 0,
+        "pending": 0,
+        "buffers": 0,
+        "bytes": 0
+      },
+      "heap": {
+        "usedSize": 4351184,
+        "totalSize": 5128192,
+        "embedderHeapUsedSize": 424320,
+        "backingStorageSize": 1178890
+      },
+      "byType": {
+        "synthetic": {
+          "count": 32,
+          "bytes": 0
+        },
+        "native": {
+          "count": 19541,
+          "bytes": 2153470
+        },
+        "string": {
+          "count": 20604,
+          "bytes": 361384
+        },
+        "object shape": {
+          "count": 8055,
+          "bytes": 478120
+        },
+        "code": {
+          "count": 26132,
+          "bytes": 2283708
+        },
+        "array": {
+          "count": 843,
+          "bytes": 343324
+        },
+        "number": {
+          "count": 8993,
+          "bytes": 14832
+        },
+        "symbol": {
+          "count": 58,
+          "bytes": 64
+        },
+        "object": {
+          "count": 5589,
+          "bytes": 133716
+        },
+        "closure": {
+          "count": 6656,
+          "bytes": 191560
+        },
+        "sliced string": {
+          "count": 2,
+          "bytes": 40
+        },
+        "concatenated string": {
+          "count": 256,
+          "bytes": 5120
+        },
+        "regexp": {
+          "count": 5,
+          "bytes": 120
+        }
+      },
+      "byName": {
+        "system / Hole": 13,
+        "system / Map": 174,
+        "system / PropertyArray": 800,
+        "system / InterceptorInfo": 15,
+        "system / ArrayList": 106,
+        "system / WeakFixedArray": 17,
+        "system / AccessorInfo": 2301,
+        "system / PropertyCell": 3780,
+        "system / ProtectedFixedArray": 159,
+        "system / WeakArrayList": 546,
+        "system / FunctionTemplateInfo": 3777,
+        "system / ObjectTemplateInfo": 247,
+        "Object": 1604,
+        "Array": 789,
+        "WeakRef": 1408,
+        "system / FunctionTemplateRareData": 181,
+        "BufferGeometry": 7,
+        "MeshStandardMaterial": 7,
+        "TextureSource": 8,
+        "Map": 32,
+        "Vector2": 59,
+        "Matrix3": 170,
+        "Texture": 7,
+        "system / AccessorPair": 2844,
+        "Sphere": 11,
+        "Vector3": 226,
+        "WebGLProgram": 103,
+        "internal": 16,
+        "Object (prototype) / http://127.0.0.1:55511": 5,
+        "Color": 79,
+        "Promise": 49,
+        "WebGLTexture": 7,
+        "TypedArray": 48,
+        "ArrayBuffer": 24,
+        "system / JSArrayBufferData": 14,
+        "Float32Array": 13,
+        "Euler": 30,
+        "Quaternion": 27,
+        "Matrix4": 108,
+        "Layers": 22,
+        "Object3D": 12,
+        "system / UninitializedHeapNumber": 9,
+        "WebGLBuffer": 6,
+        "system / ClassPositions": 144,
+        "system / ClassBoilerplate": 143,
+        "Mesh": 6,
+        "EventDispatcher": 8,
+        "system / RegExpDataWrapper": 31,
+        "system / IrRegExpData": 5,
+        "system / ExternalStringData": 56,
+        "Vector4": 21,
+        "Error": 50,
+        "Loader": 5,
+        "Material": 7,
+        "WebGLUniformLocation": 20,
+        "Set": 22,
+        "BufferAttribute": 14,
+        "Box3": 8,
+        "Generator": 6,
+        "FinalizationRegistry": 6,
+        "WeakSet": 7,
+        "WeakMap": 23,
+        "Object (internal cache) / http://127.0.0.1:55511": 5,
+        "system / CppHeapExternal": 14,
+        "system / Foreign (CFunctionTag)": 140,
+        "system / Context / scope @68023": 21,
+        "Plane": 19,
+        "system / WeakHomomorphicFixedArray": 20,
+        "KeyframeTrack": 6,
+        "Interpolant": 6,
+        "SingleUniform": 19,
+        "system / SharedFunctionInfoWrapper": 158,
+        "blink::ComputedStyle": 17,
+        "blink::TransformPaintPropertyNode": 6,
+        "blink::CSSValuePair": 29,
+        "blink::CSSSelectorList": 97,
+        "blink::StyleRuleNestedDeclarations": 66,
+        "blink::StyleRule": 404,
+        "blink::BasicHeapVector<blink::internal::HeapCollectionType::kGCed, cppgc::internal::BasicMember<blink::StyleRuleBase, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>": 36,
+        "blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::StyleRuleBase, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>": 125,
+        "blink::ImmutableCSSPropertyValueSet": 426,
+        "blink::StyleRulePageMargin": 16,
+        "blink::CSSSelector::RareData": 162,
+        "blink::CSSVariableData": 276,
+        "blink::RegisteredEventListener": 13,
+        "EventListener": 13,
+        "ExtensionTracker": 40,
+        "blink::CSSIdentifierValue": 173,
+        "blink::CSSCustomIdentValue": 13,
+        "blink::CSSNumericLiteralValue": 121,
+        "blink::cssvalue::CSSColor": 44,
+        "blink::CSSValueList": 52,
+        "blink::StyleRuleSupports": 87,
+        "blink::CSSUnparsedDeclarationValue": 260,
+        "blink::CSSMathExpressionNumericLiteral": 13,
+        "blink::cssvalue::CSSColorMixValue": 8,
+        "blink::CSSLightDarkValuePair": 26,
+        "blink::CSSMathFunctionValue": 9,
+        "blink::BasicHeapVector<blink::internal::HeapCollectionType::kGCed, cppgc::internal::BasicMember<blink::RegisteredEventListener, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>, 1>": 13,
+        "blink::cssvalue::CSSPendingSubstitutionValue": 72,
+        "blink::CSSUrlData": 6,
+        "blink::CSSMathExpressionOperation": 8,
+        "blink::HeapVectorBacking<cppgc::internal::BasicMember<const blink::CSSMathExpressionNode, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>": 8,
+        "blink::ComputedStyleBase::StyleInheritedData": 8,
+        "blink::ComputedStyleBase::StyleBoxData": 5,
+        "blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::WebGLBuffer, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>": 5,
+        "blink::NetworkResourcesData::ResourceData": 105,
+        "blink::Font": 5,
+        "blink::CachedMatchedProperties": 6,
+        "blink::GeometryMapperTransformCache": 6,
+        "blink::RuleSet": 6,
+        "blink::HeapVectorBacking<blink::RuleData>": 11,
+        "blink::CSSImageValue": 6
+      }
+    },
+    {
+      "count": 200,
+      "refsByKind": {
+        "clip": {
+          "sampled": 100,
+          "live": 0
+        },
+        "track": {
+          "sampled": 300,
+          "live": 0
+        },
+        "keyframes": {
+          "sampled": 300,
+          "live": 0
+        },
+        "root": {
+          "sampled": 100,
+          "live": 1
+        },
+        "mesh": {
+          "sampled": 200,
+          "live": 2
+        },
+        "material": {
+          "sampled": 200,
+          "live": 2
+        },
+        "geometry": {
+          "sampled": 200,
+          "live": 2
+        }
+      },
+      "scene": {
+        "geometries": 2,
+        "textures": 2,
+        "programs": 1
+      },
+      "clips": {
+        "clips": 0,
+        "pending": 0,
+        "buffers": 0,
+        "bytes": 0
+      },
+      "heap": {
+        "usedSize": 4583836,
+        "totalSize": 5128192,
+        "embedderHeapUsedSize": 462960,
+        "backingStorageSize": 1178890
+      },
+      "byType": {
+        "synthetic": {
+          "count": 32,
+          "bytes": 0
+        },
+        "native": {
+          "count": 20084,
+          "bytes": 2209874
+        },
+        "string": {
+          "count": 20605,
+          "bytes": 361384
+        },
+        "object shape": {
+          "count": 8061,
+          "bytes": 478356
+        },
+        "code": {
+          "count": 26822,
+          "bytes": 2488840
+        },
+        "array": {
+          "count": 846,
+          "bytes": 345268
+        },
+        "number": {
+          "count": 8994,
+          "bytes": 14832
+        },
+        "symbol": {
+          "count": 58,
+          "bytes": 64
+        },
+        "object": {
+          "count": 5591,
+          "bytes": 133752
+        },
+        "closure": {
+          "count": 6656,
+          "bytes": 191560
+        },
+        "sliced string": {
+          "count": 2,
+          "bytes": 40
+        },
+        "concatenated string": {
+          "count": 256,
+          "bytes": 5120
+        },
+        "regexp": {
+          "count": 5,
+          "bytes": 120
+        }
+      },
+      "byName": {
+        "system / Hole": 13,
+        "system / Map": 174,
+        "system / PropertyArray": 800,
+        "system / InterceptorInfo": 15,
+        "system / ArrayList": 106,
+        "system / WeakFixedArray": 17,
+        "system / AccessorInfo": 2301,
+        "system / PropertyCell": 3780,
+        "system / ProtectedFixedArray": 249,
+        "system / WeakArrayList": 781,
+        "system / FunctionTemplateInfo": 3777,
+        "system / ObjectTemplateInfo": 247,
+        "Object": 1605,
+        "Array": 790,
+        "WeakRef": 1408,
+        "system / FunctionTemplateRareData": 181,
+        "BufferGeometry": 7,
+        "MeshStandardMaterial": 7,
+        "Map": 32,
+        "TextureSource": 8,
+        "Vector2": 59,
+        "Matrix3": 170,
+        "Texture": 7,
+        "system / AccessorPair": 2844,
+        "Sphere": 11,
+        "Vector3": 226,
+        "WebGLProgram": 131,
+        "internal": 16,
+        "Object (prototype) / http://127.0.0.1:55511": 5,
+        "Color": 79,
+        "Promise": 49,
+        "WebGLTexture": 7,
+        "TypedArray": 48,
+        "ArrayBuffer": 24,
+        "system / JSArrayBufferData": 14,
+        "Float32Array": 13,
+        "Euler": 30,
+        "Quaternion": 27,
+        "Matrix4": 108,
+        "Layers": 22,
+        "Object3D": 12,
+        "system / RegExpDataWrapper": 31,
+        "Loader": 5,
+        "EventDispatcher": 8,
+        "Material": 7,
+        "Mesh": 6,
+        "system / WeakHomomorphicFixedArray": 20,
+        "Error": 50,
+        "Object (internal cache) / http://127.0.0.1:55511": 5,
+        "system / CppHeapExternal": 14,
+        "Set": 22,
+        "WeakSet": 7,
+        "system / Foreign (CFunctionTag)": 140,
+        "Generator": 6,
+        "system / ClassPositions": 144,
+        "Vector4": 21,
+        "Box3": 8,
+        "BufferAttribute": 14,
+        "Interpolant": 6,
+        "KeyframeTrack": 6,
+        "WeakMap": 23,
+        "system / IrRegExpData": 5,
+        "system / Context / scope @68023": 21,
+        "FinalizationRegistry": 6,
+        "SingleUniform": 19,
+        "WebGLBuffer": 6,
+        "WebGLUniformLocation": 20,
+        "system / UninitializedHeapNumber": 9,
+        "system / ClassBoilerplate": 143,
+        "system / ExternalStringData": 56,
+        "Plane": 19,
+        "system / SharedFunctionInfoWrapper": 248,
+        "blink::ComputedStyle": 17,
+        "blink::TransformPaintPropertyNode": 6,
+        "blink::CSSValuePair": 29,
+        "blink::CSSSelectorList": 97,
+        "blink::StyleRuleNestedDeclarations": 66,
+        "blink::StyleRule": 404,
+        "blink::BasicHeapVector<blink::internal::HeapCollectionType::kGCed, cppgc::internal::BasicMember<blink::StyleRuleBase, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>": 36,
+        "blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::StyleRuleBase, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>": 125,
+        "blink::ImmutableCSSPropertyValueSet": 426,
+        "blink::StyleRulePageMargin": 16,
+        "blink::CSSSelector::RareData": 162,
+        "blink::CSSVariableData": 276,
+        "blink::RegisteredEventListener": 13,
+        "EventListener": 13,
+        "ExtensionTracker": 40,
+        "blink::CSSIdentifierValue": 173,
+        "blink::CSSCustomIdentValue": 13,
+        "blink::CSSNumericLiteralValue": 121,
+        "blink::cssvalue::CSSColor": 44,
+        "blink::CSSValueList": 52,
+        "blink::StyleRuleSupports": 87,
+        "blink::CSSUnparsedDeclarationValue": 260,
+        "blink::CSSMathExpressionNumericLiteral": 13,
+        "blink::cssvalue::CSSColorMixValue": 8,
+        "blink::CSSLightDarkValuePair": 26,
+        "blink::CSSMathFunctionValue": 9,
+        "blink::BasicHeapVector<blink::internal::HeapCollectionType::kGCed, cppgc::internal::BasicMember<blink::RegisteredEventListener, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>, 1>": 13,
+        "blink::cssvalue::CSSPendingSubstitutionValue": 72,
+        "blink::CSSUrlData": 6,
+        "blink::CSSMathExpressionOperation": 8,
+        "blink::HeapVectorBacking<cppgc::internal::BasicMember<const blink::CSSMathExpressionNode, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>": 8,
+        "blink::ComputedStyleBase::StyleInheritedData": 8,
+        "blink::ComputedStyleBase::StyleBoxData": 5,
+        "blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::WebGLBuffer, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>": 5,
+        "blink::NetworkResourcesData::ResourceData": 205,
+        "blink::GeometryMapperTransformCache": 6,
+        "blink::Font": 5,
+        "blink::CachedMatchedProperties": 6,
+        "blink::RuleSet": 6,
+        "blink::HeapVectorBacking<blink::RuleData>": 11,
+        "blink::CSSImageValue": 6
+      }
+    },
+    {
+      "count": 300,
+      "refsByKind": {
+        "clip": {
+          "sampled": 100,
+          "live": 0
+        },
+        "track": {
+          "sampled": 300,
+          "live": 0
+        },
+        "keyframes": {
+          "sampled": 300,
+          "live": 0
+        },
+        "root": {
+          "sampled": 100,
+          "live": 1
+        },
+        "mesh": {
+          "sampled": 200,
+          "live": 2
+        },
+        "material": {
+          "sampled": 200,
+          "live": 2
+        },
+        "geometry": {
+          "sampled": 200,
+          "live": 2
+        }
+      },
+      "scene": {
+        "geometries": 2,
+        "textures": 2,
+        "programs": 1
+      },
+      "clips": {
+        "clips": 0,
+        "pending": 0,
+        "buffers": 0,
+        "bytes": 0
+      },
+      "heap": {
+        "usedSize": 4853652,
+        "totalSize": 5652480,
+        "embedderHeapUsedSize": 500752,
+        "backingStorageSize": 1178890
+      },
+      "byType": {
+        "synthetic": {
+          "count": 32,
+          "bytes": 0
+        },
+        "native": {
+          "count": 20460,
+          "bytes": 2260718
+        },
+        "string": {
+          "count": 20606,
+          "bytes": 361384
+        },
+        "object shape": {
+          "count": 8061,
+          "bytes": 478356
+        },
+        "code": {
+          "count": 27397,
+          "bytes": 2750488
+        },
+        "array": {
+          "count": 846,
+          "bytes": 346508
+        },
+        "number": {
+          "count": 8995,
+          "bytes": 14832
+        },
+        "symbol": {
+          "count": 58,
+          "bytes": 64
+        },
+        "object": {
+          "count": 5591,
+          "bytes": 133752
+        },
+        "closure": {
+          "count": 6656,
+          "bytes": 191560
+        },
+        "concatenated string": {
+          "count": 256,
+          "bytes": 5120
+        },
+        "sliced string": {
+          "count": 2,
+          "bytes": 40
+        },
+        "regexp": {
+          "count": 5,
+          "bytes": 120
+        }
+      },
+      "byName": {
+        "system / Hole": 13,
+        "system / Map": 174,
+        "system / PropertyArray": 800,
+        "system / InterceptorInfo": 15,
+        "system / ArrayList": 106,
+        "system / WeakFixedArray": 17,
+        "system / AccessorInfo": 2301,
+        "system / PropertyCell": 3780,
+        "system / ProtectedFixedArray": 319,
+        "system / WeakArrayList": 917,
+        "system / FunctionTemplateInfo": 3777,
+        "system / ObjectTemplateInfo": 247,
+        "Object": 1605,
+        "Array": 790,
+        "system / ClassPositions": 144,
+        "Object3D": 12,
+        "Material": 7,
+        "system / AccessorPair": 2844,
+        "system / Foreign (CFunctionTag)": 140,
+        "Error": 50,
+        "WeakMap": 23,
+        "WebGLProgram": 131,
+        "Color": 79,
+        "Vector4": 21,
+        "TypedArray": 48,
+        "Set": 22,
+        "WebGLTexture": 7,
+        "EventDispatcher": 8,
+        "system / FunctionTemplateRareData": 181,
+        "system / ExternalStringData": 56,
+        "system / RegExpDataWrapper": 31,
+        "Map": 32,
+        "WeakSet": 7,
+        "Vector3": 226,
+        "Euler": 30,
+        "Quaternion": 27,
+        "Matrix4": 108,
+        "Matrix3": 170,
+        "Layers": 22,
+        "Vector2": 59,
+        "BufferAttribute": 14,
+        "Box3": 8,
+        "Sphere": 11,
+        "Float32Array": 13,
+        "system / Context / scope @68023": 21,
+        "Plane": 19,
+        "BufferGeometry": 7,
+        "MeshStandardMaterial": 7,
+        "Mesh": 6,
+        "Texture": 7,
+        "FinalizationRegistry": 6,
+        "system / WeakHomomorphicFixedArray": 20,
+        "KeyframeTrack": 6,
+        "WeakRef": 1408,
+        "Interpolant": 6,
+        "Promise": 49,
+        "WebGLBuffer": 6,
+        "Generator": 6,
+        "TextureSource": 8,
+        "ArrayBuffer": 24,
+        "SingleUniform": 19,
+        "system / JSArrayBufferData": 14,
+        "WebGLUniformLocation": 20,
+        "Loader": 5,
+        "Object (prototype) / http://127.0.0.1:55511": 5,
+        "Object (internal cache) / http://127.0.0.1:55511": 5,
+        "system / CppHeapExternal": 14,
+        "internal": 16,
+        "system / IrRegExpData": 5,
+        "system / UninitializedHeapNumber": 9,
+        "system / ClassBoilerplate": 143,
+        "system / SharedFunctionInfoWrapper": 318,
+        "blink::ComputedStyle": 17,
+        "blink::TransformPaintPropertyNode": 6,
+        "blink::CSSValuePair": 29,
+        "blink::CSSSelectorList": 97,
+        "blink::StyleRuleNestedDeclarations": 66,
+        "blink::StyleRule": 404,
+        "blink::BasicHeapVector<blink::internal::HeapCollectionType::kGCed, cppgc::internal::BasicMember<blink::StyleRuleBase, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>": 36,
+        "blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::StyleRuleBase, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>": 125,
+        "blink::ImmutableCSSPropertyValueSet": 426,
+        "blink::StyleRulePageMargin": 16,
+        "blink::CSSSelector::RareData": 162,
+        "blink::CSSVariableData": 276,
+        "blink::RegisteredEventListener": 13,
+        "EventListener": 13,
+        "ExtensionTracker": 40,
+        "blink::CSSIdentifierValue": 173,
+        "blink::CSSCustomIdentValue": 13,
+        "blink::CSSNumericLiteralValue": 121,
+        "blink::cssvalue::CSSColor": 44,
+        "blink::CSSValueList": 52,
+        "blink::StyleRuleSupports": 87,
+        "blink::CSSUnparsedDeclarationValue": 260,
+        "blink::CSSMathExpressionNumericLiteral": 13,
+        "blink::cssvalue::CSSColorMixValue": 8,
+        "blink::CSSLightDarkValuePair": 26,
+        "blink::CSSMathFunctionValue": 9,
+        "blink::BasicHeapVector<blink::internal::HeapCollectionType::kGCed, cppgc::internal::BasicMember<blink::RegisteredEventListener, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>, 1>": 13,
+        "blink::cssvalue::CSSPendingSubstitutionValue": 72,
+        "blink::CSSUrlData": 6,
+        "blink::CSSMathExpressionOperation": 8,
+        "blink::HeapVectorBacking<cppgc::internal::BasicMember<const blink::CSSMathExpressionNode, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>": 8,
+        "blink::ComputedStyleBase::StyleInheritedData": 8,
+        "blink::ComputedStyleBase::StyleBoxData": 5,
+        "blink::HeapVectorBacking<cppgc::internal::BasicMember<blink::WebGLBuffer, cppgc::internal::StrongMemberTag, cppgc::internal::DijkstraWriteBarrierPolicy>>": 5,
+        "blink::NetworkResourcesData::ResourceData": 305,
+        "blink::Font": 5,
+        "blink::CachedMatchedProperties": 6,
+        "blink::GeometryMapperTransformCache": 6,
+        "blink::RuleSet": 6,
+        "blink::HeapVectorBacking<blink::RuleData>": 11,
+        "blink::CSSImageValue": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+// Compile-only. Exact public types, seen through the installed declarations.
+// An unresolved three import would turn these members into any, which Equal rejects.
+import type { AnimationClip, BufferGeometry, Group, Material, Object3D, Texture } from 'three'
+import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { createOpen, SelectionError } from 'lazy-gltf-loader'
+import type {
+  AnimationSession, ClipAPI, ClipOptions, ClipSelector, ClipStats, ClipTiming, CreateOpen, Open, OpenOptions, Resource,
+  StaticSession,
+} from 'lazy-gltf-loader'
+
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false
+type Expect<T extends true> = T
+
+export type Checks = [
+  Expect<Equal<typeof createOpen, CreateOpen>>,
+  Expect<Equal<CreateOpen, (loader: GLTFLoader) => Open>>,
+  Expect<Equal<Open, (url: string, options: OpenOptions) => Promise<AnimationSession>>>,
+  Expect<Equal<Resource, BufferGeometry | Material | Texture>>,
+  Expect<Equal<OpenOptions['exclude'], string[]>>,
+  Expect<Equal<OpenOptions['external'], Iterable<Resource> | undefined>>,
+  Expect<Equal<OpenOptions['onClipBuilt'], ((timing: ClipTiming) => void) | undefined>>,
+  Expect<Equal<keyof OpenOptions, 'exclude' | 'external' | 'onClipBuilt'>>,
+  Expect<Equal<keyof StaticSession, 'scene' | 'getNodeById' | 'loadNode' | 'detach' | 'release' | 'dispose'>>,
+  Expect<Equal<keyof ClipAPI, 'clipNames' | 'loadClip' | 'loadClips' | 'releaseClip' | 'getClipStats'>>,
+  Expect<Equal<keyof AnimationSession, keyof StaticSession | keyof ClipAPI>>,
+  Expect<Equal<StaticSession['scene'], Group>>,
+  Expect<Equal<StaticSession['getNodeById'], (id: number) => Object3D | undefined>>,
+  Expect<Equal<StaticSession['loadNode'], (name: string, options?: { signal?: AbortSignal }) => Promise<Object3D>>>,
+  Expect<Equal<ClipSelector, string | number>>,
+  Expect<Equal<ClipOptions, { signal?: AbortSignal }>>,
+  Expect<Equal<ClipAPI['clipNames'], readonly string[]>>,
+  Expect<Equal<ClipAPI['loadClip'], (selector: ClipSelector, options?: ClipOptions) => Promise<AnimationClip>>>,
+  Expect<Equal<ClipAPI['loadClips'],
+    (selectors?: readonly ClipSelector[], options?: ClipOptions) => Promise<AnimationClip[]>>>,
+  Expect<Equal<ClipStats, { clips: number; pending: number; buffers: number; bytes: number }>>,
+  Expect<Equal<ClipTiming, { index: number; constructionMs: number }>>,
+  Expect<Equal<SelectionError['code'],
+    'MISSING' | 'AMBIGUOUS' | 'UNSUPPORTED' | 'DISPOSED' | 'RELEASED' | 'UNRESOLVED_TARGET'>>,
+  Expect<Equal<SelectionError['ids'], readonly number[]>>,
+  Expect<Equal<SelectionError extends Error ? true : false, true>>,
+]

@@ -1,0 +1,648 @@
+{
+  "baseline": "6c2edd6e0352d224e454da1fd9d83b25b7c9ef21",
+  "tested": "ecd1400483b922a1f188eb8a33505cd2ed64d317",
+  "archive": "5b1ca11f1e4f1ae8fe33563cd92939a77f0e06bb7253caa0955192697202d022",
+  "machine": "Apple M3 Mac15,12 / macOS 26.6.2 (25G83)",
+  "bun": "1.3.14",
+  "node": "26.5.0",
+  "three": "0.187.0",
+  "typescript": "6.0.3",
+  "playwright": "1.66.0",
+  "suite": {
+    "unit": 137,
+    "browser": 29,
+    "animation": 45,
+    "benchmarkUnit": 22,
+    "dashboard": 14,
+    "clips": 65,
+    "extensions": 36
+  },
+  "consumerChecks": 195,
+  "browsers": {
+    "software": {
+      "version": "160.0.8195.19",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "verifiedMetal": false,
+      "suitePassed": 36,
+      "variants": {
+        "draco": {
+          "cycles": 2,
+          "open": {
+            "modelBody": 5093,
+            "modelTransfer": 5693,
+            "decoderBody": 250876,
+            "decoderTransfer": 251476
+          },
+          "firstLoad": {
+            "modelBody": 432,
+            "modelTransfer": 1032,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "reload": {
+            "modelBody": 432,
+            "modelTransfer": 1032,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            2,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 1,
+            "mean": 7.62939453125e-06
+          }
+        },
+        "meshopt": {
+          "cycles": 2,
+          "open": {
+            "modelBody": 6867,
+            "modelTransfer": 7467,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "firstLoad": {
+            "modelBody": 560,
+            "modelTransfer": 1160,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "reload": {
+            "modelBody": 560,
+            "modelTransfer": 1160,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            2,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 0,
+            "mean": 0
+          }
+        },
+        "ktx2": {
+          "cycles": 2,
+          "open": {
+            "modelBody": 5837,
+            "modelTransfer": 6437,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "firstLoad": {
+            "modelBody": 1597,
+            "modelTransfer": 2197,
+            "decoderBody": 584862,
+            "decoderTransfer": 585462
+          },
+          "reload": {
+            "modelBody": 1597,
+            "modelTransfer": 2197,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            2,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 5805,
+            "mean": 0.5582084655761719
+          }
+        },
+        "combined": {
+          "cycles": 2,
+          "open": {
+            "modelBody": 8512,
+            "modelTransfer": 9112,
+            "decoderBody": 250876,
+            "decoderTransfer": 251476
+          },
+          "firstLoad": {
+            "modelBody": 1159,
+            "modelTransfer": 2059,
+            "decoderBody": 584862,
+            "decoderTransfer": 585462
+          },
+          "reload": {
+            "modelBody": 1159,
+            "modelTransfer": 2059,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            3,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 5467,
+            "mean": 0.2916755676269531
+          }
+        }
+      }
+    },
+    "chrome": {
+      "version": "160.0.8195.19",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+      "verifiedMetal": true,
+      "suitePassed": 36,
+      "variants": {
+        "draco": {
+          "cycles": 50,
+          "open": {
+            "modelBody": 5093,
+            "modelTransfer": 5693,
+            "decoderBody": 250876,
+            "decoderTransfer": 251476
+          },
+          "firstLoad": {
+            "modelBody": 432,
+            "modelTransfer": 1032,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "reload": {
+            "modelBody": 432,
+            "modelTransfer": 1032,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            2,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 1,
+            "mean": 0.00016021728515625
+          }
+        },
+        "meshopt": {
+          "cycles": 50,
+          "open": {
+            "modelBody": 6867,
+            "modelTransfer": 7467,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "firstLoad": {
+            "modelBody": 560,
+            "modelTransfer": 1160,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "reload": {
+            "modelBody": 560,
+            "modelTransfer": 1160,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            2,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 0,
+            "mean": 0
+          }
+        },
+        "ktx2": {
+          "cycles": 50,
+          "open": {
+            "modelBody": 5837,
+            "modelTransfer": 6437,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "firstLoad": {
+            "modelBody": 1597,
+            "modelTransfer": 2197,
+            "decoderBody": 584862,
+            "decoderTransfer": 585462
+          },
+          "reload": {
+            "modelBody": 1597,
+            "modelTransfer": 2197,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            2,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 5814,
+            "mean": 0.5986328125
+          }
+        },
+        "combined": {
+          "cycles": 50,
+          "open": {
+            "modelBody": 8512,
+            "modelTransfer": 9112,
+            "decoderBody": 250876,
+            "decoderTransfer": 251476
+          },
+          "firstLoad": {
+            "modelBody": 1159,
+            "modelTransfer": 2059,
+            "decoderBody": 584862,
+            "decoderTransfer": 585462
+          },
+          "reload": {
+            "modelBody": 1159,
+            "modelTransfer": 2059,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            3,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 5591,
+            "mean": 0.3212089538574219
+          }
+        }
+      }
+    },
+    "brave": {
+      "version": "158.0.8127.108",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+      "verifiedMetal": true,
+      "suitePassed": 36,
+      "variants": {
+        "draco": {
+          "cycles": 50,
+          "open": {
+            "modelBody": 5093,
+            "modelTransfer": 5693,
+            "decoderBody": 250876,
+            "decoderTransfer": 251476
+          },
+          "firstLoad": {
+            "modelBody": 432,
+            "modelTransfer": 1032,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "reload": {
+            "modelBody": 432,
+            "modelTransfer": 1032,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            2,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 1,
+            "mean": 0.00016021728515625
+          }
+        },
+        "meshopt": {
+          "cycles": 50,
+          "open": {
+            "modelBody": 6867,
+            "modelTransfer": 7467,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "firstLoad": {
+            "modelBody": 560,
+            "modelTransfer": 1160,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "reload": {
+            "modelBody": 560,
+            "modelTransfer": 1160,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            2,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 0,
+            "mean": 0
+          }
+        },
+        "ktx2": {
+          "cycles": 50,
+          "open": {
+            "modelBody": 5837,
+            "modelTransfer": 6437,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "firstLoad": {
+            "modelBody": 1597,
+            "modelTransfer": 2197,
+            "decoderBody": 584862,
+            "decoderTransfer": 585462
+          },
+          "reload": {
+            "modelBody": 1597,
+            "modelTransfer": 2197,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            2,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 5814,
+            "mean": 0.5986328125
+          }
+        },
+        "combined": {
+          "cycles": 50,
+          "open": {
+            "modelBody": 8512,
+            "modelTransfer": 9112,
+            "decoderBody": 250876,
+            "decoderTransfer": 251476
+          },
+          "firstLoad": {
+            "modelBody": 1159,
+            "modelTransfer": 2059,
+            "decoderBody": 584862,
+            "decoderTransfer": 585462
+          },
+          "reload": {
+            "modelBody": 1159,
+            "modelTransfer": 2059,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            3,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 5591,
+            "mean": 0.3212089538574219
+          }
+        }
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "renderer": "Apple GPU",
+      "verifiedMetal": false,
+      "suitePassed": 36,
+      "variants": {
+        "draco": {
+          "cycles": 2,
+          "open": {
+            "modelBody": 5093,
+            "modelTransfer": 5693,
+            "decoderBody": 250876,
+            "decoderTransfer": 251476
+          },
+          "firstLoad": {
+            "modelBody": 432,
+            "modelTransfer": 1032,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "reload": {
+            "modelBody": 432,
+            "modelTransfer": 1032,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            2,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 1,
+            "mean": 0.00016021728515625
+          }
+        },
+        "meshopt": {
+          "cycles": 2,
+          "open": {
+            "modelBody": 6867,
+            "modelTransfer": 7467,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "firstLoad": {
+            "modelBody": 560,
+            "modelTransfer": 1160,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "reload": {
+            "modelBody": 560,
+            "modelTransfer": 1160,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            2,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 0,
+            "mean": 0
+          }
+        },
+        "ktx2": {
+          "cycles": 2,
+          "open": {
+            "modelBody": 5837,
+            "modelTransfer": 6437,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "firstLoad": {
+            "modelBody": 1597,
+            "modelTransfer": 2197,
+            "decoderBody": 584862,
+            "decoderTransfer": 585462
+          },
+          "reload": {
+            "modelBody": 1597,
+            "modelTransfer": 2197,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            2,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 5814,
+            "mean": 0.5986328125
+          }
+        },
+        "combined": {
+          "cycles": 2,
+          "open": {
+            "modelBody": 8512,
+            "modelTransfer": 9112,
+            "decoderBody": 250876,
+            "decoderTransfer": 251476
+          },
+          "firstLoad": {
+            "modelBody": 1159,
+            "modelTransfer": 2059,
+            "decoderBody": 584862,
+            "decoderTransfer": 585462
+          },
+          "reload": {
+            "modelBody": 1159,
+            "modelTransfer": 2059,
+            "decoderBody": 0,
+            "decoderTransfer": 0
+          },
+          "openCounts": [
+            1,
+            1
+          ],
+          "loadedCounts": [
+            3,
+            2
+          ],
+          "releaseCounts": [
+            1,
+            1
+          ],
+          "againstUncompressed": {
+            "different": 5591,
+            "mean": 0.3212089538574219
+          }
+        }
+      }
+    }
+  },
+  "hardwareCycles": 400
+}

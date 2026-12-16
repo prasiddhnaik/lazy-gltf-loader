@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazy GLTF Loader · Moving from v1 to v2</title>
+<style>
+  :root { color-scheme: light dark; --ink:#182323; --muted:#526263; --line:#d6dede; --accent:#00665b; --bg:#fff; --code:#f3f6f6 }
+  @media(prefers-color-scheme:dark){ :root{ --ink:#edf2f1; --muted:#b0bfbd; --line:#415150; --accent:#75d7bf; --bg:#161b1a; --code:#202726 } }
+  * { box-sizing:border-box }
+  body { margin:3rem auto; max-width:60rem; padding:0 4%; font:16px/1.55 system-ui,sans-serif; color:var(--ink); background:var(--bg) }
+  h1 { font-size:clamp(1.7rem,4vw,2.4rem); line-height:1.15; margin:.5em 0 }
+  h2 { font-size:1.25rem; margin:2.4rem 0 .4rem }
+  p,li { max-width:76ch; margin:.5rem 0 }
+  .note { border-left:4px solid var(--accent); padding-left:1rem; margin:1.2rem 0 }
+  .label { color:var(--muted); font-size:.89rem; margin:1rem 0 .2rem }
+  code,pre { font:.9em/1.5 ui-monospace,monospace }
+  p code,li code,td code,th code { overflow-wrap:anywhere }
+  pre { margin:.2rem 0 1rem; padding:.8rem 1rem; overflow-x:auto; background:var(--code); border:1px solid var(--line) }
+  pre:focus-visible { outline:2px solid var(--accent) }
+  .scroll { overflow-x:auto; margin:.7rem 0 }
+  table { border-collapse:collapse; width:100%; font-size:.92rem }
+  th,td { text-align:left; vertical-align:top; padding:.5rem .8rem .5rem 0; border-bottom:1px solid var(--line) }
+  th[scope=row] { font-weight:400; width:42% }
+  h1,h2,p,li { text-wrap:pretty }
+</style>
+</head>
+<body>
+<h1>Moving from v1 to v2</h1>
+<p class="note">This guide covers <code>2.0.0-experimental.1</code>. It is a local test build, marked private and not on any
+package registry. The API can still change. Keep v1 if you need something from the
+<a href="#unsupported">unsupported list</a>.</p>
+
+<h2>What changes</h2>
+<ul>
+<li>v1 gave you its own loader class. v2 gives you <code>createOpen</code>, which takes a standard Three.js
+<code>GLTFLoader</code> that your app creates and configures.</li>
+<li>Opening a file returns a session. The session holds the scene, loads optional nodes and clips, and frees what it created.</li>
+<li>v2 needs Three.js <code>0.187.0</code> exactly. Your app installs it. v1 brought its own copy of r129.</li>
+<li>The package is ESM only. The v1 CommonJS, UMD and mini program files have no v2 equivalent.</li>
+</ul>
+
+<h2>Install</h2>
+<p>Copy the tar file into your app folder. If the app already has v1, run <code>bun remove lazy-gltf-loader</code> first. Use these commands in a fresh app with ESM enabled.</p>
+<pre data-install tabindex="0">bun add ./lazy-gltf-loader-2.0.0-experimental.1.tgz three@0.187.0
+bun add --dev @types/three@0.187.0 typescript@6.0.3</pre>
+<p>The second line is for TypeScript apps. The declarations refer to Three.js types, so <code>@types/three</code> is
+required there. Set <code>module</code> to <code>NodeNext</code>, or <code>moduleResolution</code> to <code>bundler</code>.
+Include <code>DOM</code> in <code>lib</code>.</p>
+<p>If you later replace the tar with a rebuilt one of the same name, <code>bun install</code> keeps the old contents.
+Run <code>bun remove lazy-gltf-loader</code> and then add the file again.</p>
+
+<h2>Open a file</h2>
+<p class="label">v1</p>
+<pre tabindex="0">import { LazyGLTFLoader } from 'lazy-gltf-loader'
+
+const gltf = await new LazyGLTFLoader().loadAsync('/models/robot.gltf', { exclude: ['Face'] })
+scene.add(gltf.scene)</pre>
+<p class="label">v2</p>
+<pre data-example tabindex="0">import { Scene } from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { createOpen } from 'lazy-gltf-loader'
+
+const scene = new Scene()
+const open = createOpen(new GLTFLoader())
+const session = await open('/models/robot.gltf', { exclude: ['Face'] })
+scene.add(session.scene)</pre>
+<p><code>exclude</code> is required. Pass <code>[]</code> to load every node at once. Clips still load on demand.</p>
+
+<h2>Choose the optional nodes</h2>
+<p>v2 has no <code>include</code> or <code>childOfNodes</code>. Use <code>exclude</code> to name every optional root.</p>
+<ul>
+<li><code>exclude: ['A']</code> means the same as before.</li>
+<li><code>include: ['A']</code> loaded A and left its siblings for later. Exclude those siblings by name instead.</li>
+<li><code>childOfNodes: ['Parent']</code> left all children for later. Exclude each child by name.</li>
+</ul>
+<p>Only excluded nodes can be hidden or released. If you switch between variants, exclude all of them and load the first
+one after opening.</p>
+<p>Use the exact names from the glTF file. A name must match one node in the scene. Two nodes with the same name give
+<code>AMBIGUOUS</code>, and an unknown name gives <code>MISSING</code>. One excluded node cannot sit inside another.</p>
+
+<h2>Load, hide and release nodes</h2>
+<p class="label">v1</p>
+<pre tabindex="0">const face = await gltf.parser.lazyNode('Face')
+face.removeFromParent()</pre>
+<p class="label">v2</p>
+<pre data-example tabindex="0">// Load it and mount it under its original parent.
+const face = await session.loadNode('Face')
+
+// Hide it and keep it in memory. Loading again returns the same object.
+session.detach('Face')
+await session.loadNode('Face')
+
+// Hide it and free what nothing else uses. Loading again creates a new object.
+session.release('Face')
+const newFace = await session.loadNode('Face')</pre>
+<p><code>loadNode</code> always mounts the node. There is no <code>autoMount</code> option and no
+<code>getLazyNodeParent</code>. Calling <code>detach</code> or <code>release</code> while a node is loading cancels that load,
+and the waiting call rejects with <code>RELEASED</code>.</p>
+<p>v1 <code>lazyNodes</code> mounted a group together. In v2 each node mounts when it is ready:</p>
+<pre data-example tabindex="0">const nodes = await Promise.all(['Left', 'Face'].map(name => session.loadNode(name)))</pre>
+<p><code>loadNode</code> also returns nodes that are already in the scene. To look up a node by its number in the glTF file
+without loading anything, use <code>getNodeById</code>. It returns <code>undefined</code> when that node is not mounted.</p>
+<pre data-example tabindex="0">const mounted = session.getNodeById(5)</pre>
+
+<h2>Load clips</h2>
+<p class="label">v1</p>
+<pre tabindex="0">const bend = await gltf.parser.lazyAnimation('bend')</pre>
+<p class="label">v2</p>
+<pre data-example tabindex="0">import { AnimationMixer } from 'three'
+
+const names = session.clipNames // ['bend', 'smile', 'wave'], known before any clip loads
+const bend = await session.loadClip('bend')
+const [smile, wave] = await session.loadClips(['smile', 2]) // a name or a number
+
+const mixer = new AnimationMixer(session.scene)
+mixer.clipAction(bend).play()
+mixer.update(1 / 60)</pre>
+<ul>
+<li>Clips are never loaded for you, and there is no <code>animations</code> array. <code>loadClips()</code> without
+arguments loads all of them. An unnamed clip is called <code>animation_0</code>, <code>animation_1</code> and so on, by its position.</li>
+<li>Every node a clip moves must be mounted first. Otherwise the call rejects with <code>UNRESOLVED_TARGET</code>, and
+<code>error.ids</code> lists the missing node numbers.</li>
+<li>v1 also made one clip per optional node, such as <code>bend-Face</code>. v2 only loads the clips in the file. If a clip
+moves several variants that are never mounted together, split it when you export the model.</li>
+<li>Detaching or releasing a node also drops the clips that move it. After mounting the node again, call
+<code>loadClip</code> again and use the clip it returns.</li>
+</ul>
+
+<h2>Your mixers and assets stay yours</h2>
+<p>The session never sees your <code>AnimationMixer</code>. Stop and uncache its actions yourself, before you release a clip,
+detach its nodes or dispose the session.</p>
+<pre data-example tabindex="0">mixer.stopAllAction()
+mixer.uncacheClip(bend)
+session.releaseClip('bend')</pre>
+<p>The session frees the geometry, materials and textures it created. List any that your app supplies in
+<code>external</code>, so that release and dispose leave them alone. You dispose those yourself.</p>
+<pre data-example tabindex="0">import { Mesh, MeshStandardMaterial } from 'three'
+
+const paint = new MeshStandardMaterial({ color: 'teal' })
+const painted = await open('/models/robot.gltf', { exclude: ['Face'], external: [paint] })
+const left = await painted.loadNode('Left')
+if (left instanceof Mesh) left.material = paint
+
+painted.dispose() // paint is still usable
+paint.dispose()</pre>
+
+<h2>Retry and cancel</h2>
+<p>v1 remembered a failed node load, so calling <code>lazyNode</code> again failed again. In v2 you call the same method again
+on the same session. A retry may fetch the affected binary again, including any resources stored in the same file. v2 does not retry by itself.</p>
+<pre data-example tabindex="0">import { SelectionError } from 'lazy-gltf-loader'
+
+async function loadWithRetry(name: string, signal?: AbortSignal) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await session.loadNode(name, { signal })
+    } catch (error) {
+      // A selection error or a cancelled wait will not improve by trying again.
+      if (attempt === 3 || signal?.aborted || error instanceof SelectionError) throw error
+      await new Promise(resolve => setTimeout(resolve, 500 * attempt))
+    }
+  }
+}
+
+await loadWithRetry('Face')</pre>
+<p>Pass <code>signal</code> to <code>loadNode</code>, <code>loadClip</code> or <code>loadClips</code> to stop waiting. The call
+rejects with an <code>AbortError</code>. Other callers waiting for the same item still get it. If opening a file fails, call
+<code>open</code> again. Opening does not take a signal.</p>
+<p>A <code>SelectionError</code> has a <code>code</code>, the <code>selector</code> you passed and related node or clip numbers
+in <code>ids</code>. Some file-level errors instead carry a reason in <code>selector</code>.</p>
+<div class="scroll"><table>
+<thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>MISSING</code></th><td>No node or clip has that name or number.</td></tr>
+<tr><th scope="row"><code>AMBIGUOUS</code></th><td>Several have that name.</td></tr>
+<tr><th scope="row"><code>UNSUPPORTED</code></th><td>The file or the selection is outside what v2 handles.</td></tr>
+<tr><th scope="row"><code>UNRESOLVED_TARGET</code></th><td>A clip moves a node that is not mounted.</td></tr>
+<tr><th scope="row"><code>RELEASED</code></th><td>The item was released while it was loading.</td></tr>
+<tr><th scope="row"><code>DISPOSED</code></th><td>The session is closed.</td></tr>
+</tbody></table></div>
+
+<h2>Close the session</h2>
+<p>v1 <code>dispose</code> only cleared its own records. In v2 it also frees the resources the session created. It does not
+remove the scene from yours.</p>
+<pre data-example tabindex="0">session.scene.removeFromParent()
+session.dispose()</pre>
+
+<h2>API at a glance</h2>
+<div class="scroll"><table>
+<thead><tr><th>v1</th><th>v2</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>new LazyGLTFLoader()</code></th><td><code>createOpen(new GLTFLoader())</code></td></tr>
+<tr><th scope="row"><code>loader.load(url, done, options, fail)</code></th><td><code>await open(url, options)</code></td></tr>
+<tr><th scope="row"><code>onProgress</code></th><td>The <code>LoadingManager</code> you give to <code>GLTFLoader</code></td></tr>
+<tr><th scope="row"><code>include</code>, <code>childOfNodes</code></th><td><code>exclude</code></td></tr>
+<tr><th scope="row"><code>gltf.scene</code></th><td><code>session.scene</code></td></tr>
+<tr><th scope="row"><code>gltf.animations</code></th><td><code>session.clipNames</code>, then <code>loadClip</code></td></tr>
+<tr><th scope="row"><code>parser.lazyNode(name)</code></th><td><code>session.loadNode(name)</code></td></tr>
+<tr><th scope="row"><code>parser.lazyNodes(names)</code></th><td><code>Promise.all</code> over <code>loadNode</code></td></tr>
+<tr><th scope="row"><code>parser.getLazyNodeParent(name)</code></th><td>None. Nodes mount by themselves.</td></tr>
+<tr><th scope="row"><code>parser.lazyAnimation(name)</code></th><td><code>session.loadClip(name)</code></td></tr>
+<tr><th scope="row"><code>parser.lazyAnimations(names)</code></th><td><code>session.loadClips(names)</code></td></tr>
+<tr><th scope="row"><code>parser.dispose()</code></th><td><code>session.dispose()</code></td></tr>
+<tr><th scope="row"><code>loader.parse(data, ...)</code></th><td>None. v2 opens a URL.</td></tr>
+<tr><th scope="row"><code>gltf.scenes</code>, <code>cameras</code>, <code>asset</code>, <code>userData</code>, <code>parser</code></th><td>None. The session does not expose them.</td></tr>
+</tbody></table></div>
+
+<h2 id="compression">Configure compressed assets</h2>
+<p>Use the application’s renderer and one set of decoders for all its sessions. Serve the contents of
+<code>three/examples/jsm/libs/draco/gltf/</code> and <code>three/examples/jsm/libs/basis/</code>
+under the local paths below. Keep the matching r187 JavaScript and WASM files together.</p>
+<pre data-example tabindex="0">import type { WebGLRenderer } from 'three'
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+
+function compressedAssets(renderer: WebGLRenderer) {
+  const draco = new DRACOLoader().setDecoderPath('/decoders/draco/')
+  const basis = new KTX2Loader().setTranscoderPath('/decoders/basis/').detectSupport(renderer)
+  const loader = new GLTFLoader()
+    .setDRACOLoader(draco)
+    .setMeshoptDecoder(MeshoptDecoder)
+    .setKTX2Loader(basis)
+  return {
+    open: createOpen(loader),
+    disposeDecoders() {
+      draco.dispose()
+      basis.dispose()
+    },
+  }
+}</pre>
+<p>Call <code>compressedAssets(renderer)</code> once, use its <code>open</code> method as above, and call
+<code>disposeDecoders()</code> after all sessions and in-flight operations finish. Draco can preload its
+decoder at open even when an optional mesh is hidden. KTX2 support detection depends on the actual renderer.</p>
+<p>The fixtures cover <code>KHR_draco_mesh_compression</code>, <code>EXT_meshopt_compression</code>,
+and <code>KHR_texture_basisu</code> with ETC1S and UASTC. The Meshopt animation check uses lossless attribute
+views in a separate file. It also checks an optional Meshopt extension with an external fallback file
+and no decoder. Other filters and extension combinations need their own validation.
+A missing Draco decoder requires reopening. For deferred geometry or textures, configure missing decoders
+and retry the failed node. A failed decoder library can require replacing that application-owned decoder.</p>
+<p>The r187 Basis worker generates JavaScript bindings at runtime. Test your Content Security Policy with
+the actual worker and WASM files. The local demo confines this behavior to its built-in fixture page.</p>
+<p>Custom GLTFLoader plugins remain registered. Deferred nodes load through parser dependencies, so
+<code>afterRoot</code> is not a per-branch callback. Apply per-branch work to the object returned by
+<code>loadNode</code>.</p>
+<h2>After a large scene unloads</h2>
+<p>Stop and uncache your actions, release the branch and render the remaining scene. If it is empty,
+r187 can keep the previous geometry’s vertex attributes in the renderer’s current binding. In the
+endurance check, calling <code>renderer.resetState()</code> between frames made that final buffer collectible.
+Only the application should reset a shared renderer, after all render passes have finished. The loader
+does not own the WebGL context. This check measures JavaScript reachability, not physical GPU bytes.</p>
+<h2 id="unsupported">Unsupported</h2>
+<p>These cases raise <code>UNSUPPORTED</code> when encountered.</p>
+<ul>
+<li>Any Three.js revision other than r187, or a GLTFLoader built against a different copy, even at r187. Before the first request, <code>open()</code> checks the revision and the loader’s base class and rejects with <code>UNSUPPORTED</code> on a mismatch. Configure the app and loader to share one instance of Three.js <code>0.187.0</code>.</li>
+<li>GLB files and embedded buffers. A required Meshopt placeholder can omit its URI when every view has an external compressed source. Export a <code>.gltf</code> file with separate files.</li>
+<li>Files with no scene or more than one scene.</li>
+<li>An excluded node inside another excluded node, or the first child of a node that has a <code>pivot</code> in its extras.</li>
+<li>A skinned mesh whose bones are in a different optional node, or outside the scene. Keep the mesh and its bones together,
+or keep the bones in the part that always loads.</li>
+<li>Animation targets outside translation, rotation, scale and morph weights. The loader rejects animation extensions such as <code>KHR_animation_pointer</code>. Meshopt is handled separately at the buffer-view level.</li>
+<li><code>detach</code> or <code>release</code> on a node that is not in <code>exclude</code>.</li>
+</ul>
+
+<p>A download is saved only when the optional part has its own files. A buffer shared with the first scene is still
+fetched in full when you open the model.</p>
+</body>
+</html>

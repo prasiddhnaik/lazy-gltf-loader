@@ -1,0 +1,362 @@
+{
+  "baseline": "31ed4aad9ffa2c8aa2432e82f42472572f34f968",
+  "head": "bfb53125a02431704d0902cb2f9e7d59728eca61",
+  "pilot": false,
+  "info": {
+    "devices": [
+      {
+        "vendorId": 4203,
+        "deviceId": 0,
+        "vendorString": "Google Inc. (Apple)",
+        "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Version 26.6.2 (Build 25G83))",
+        "driverVendor": "Apple",
+        "driverVersion": "26.6.2"
+      }
+    ],
+    "features": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "skia_graphite": "enabled_on",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    },
+    "version": "158.0.8127.108",
+    "executablePath": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+    "args": [
+      "--mute-audio",
+      "--enable-gpu",
+      "--disable-software-rasterizer",
+      "--use-angle=metal",
+      "--disk-cache-size=536870912"
+    ]
+  },
+  "started": "2026-12-16T01:53:28.517Z",
+  "rounds": [
+    {
+      "round": 0,
+      "time": "2026-12-16T01:53:28.634Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 68,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 1,
+      "time": "2026-12-16T01:58:32.602Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 67,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 2,
+      "time": "2026-12-16T01:58:45.987Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 67,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 3,
+      "time": "2026-12-16T01:58:54.371Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 67,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 4,
+      "time": "2026-12-16T01:59:03.807Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 67,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 5,
+      "time": "2026-12-16T01:59:17.107Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 66,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 6,
+      "time": "2026-12-16T01:59:27.953Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 66,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 7,
+      "time": "2026-12-16T01:59:36.696Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 66,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 8,
+      "time": "2026-12-16T01:59:48.351Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 66,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 9,
+      "time": "2026-12-16T02:00:00.115Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 66,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 10,
+      "time": "2026-12-16T02:00:13.267Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 66,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 11,
+      "time": "2026-12-16T02:00:25.267Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 66,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 12,
+      "time": "2026-12-16T02:00:38.370Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 66,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 13,
+      "time": "2026-12-16T02:00:47.002Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 66,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 14,
+      "time": "2026-12-16T02:02:18.830Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 65,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 15,
+      "time": "2026-12-16T02:02:28.381Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 65,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 16,
+      "time": "2026-12-16T02:02:36.831Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 65,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 17,
+      "time": "2026-12-16T02:02:45.214Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 65,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 18,
+      "time": "2026-12-16T02:02:55.733Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 65,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 19,
+      "time": "2026-12-16T02:03:05.347Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 65,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    }
+  ],
+  "bundleBytes": {
+    "before": 640816,
+    "after": 649833
+  },
+  "hashes": {
+    "vehicle/scene.gltf": {
+      "size": 2555,
+      "sha256": "e00408abdc522b49e6585c2af3d900f8de9763a431747d6433fcb9d3e2de82d9"
+    },
+    "vehicle/base.glb": {
+      "size": 1996,
+      "sha256": "072cf8fafbf94939985d19f5f7c4ff86d1ebc189063641a59e2e743c8a3f9274"
+    },
+    "vehicle/detail.glb": {
+      "size": 2800,
+      "sha256": "49a87434648aeaec50a4d891e0cfe3070a684d4c9384eadac4095992bc76169c"
+    },
+    "vehicle/body.bin": {
+      "size": 840,
+      "sha256": "ce520e7b0461bc888bb12cf49cb6748f21710b1f912a0eb82377e74ad8f2507e"
+    },
+    "vehicle/interior.bin": {
+      "size": 840,
+      "sha256": "a1b13878101dc2f938def5095122f74a5dea2a8e3a973bfe2f1a6c86e6084297"
+    },
+    "vehicle/interior.png": {
+      "size": 220,
+      "sha256": "0da597ed50de5d29daa59bec4b2f57aee992668484e3fd96bbae14d248b5891d"
+    },
+    "CesiumMilkTruck/scene.gltf": {
+      "size": 4617,
+      "sha256": "c06a4f16efefc09d70ed2eac5f7648975c6bacd88277652131adf50ce6f9f627"
+    },
+    "CesiumMilkTruck/base.glb": {
+      "size": 335800,
+      "sha256": "a5d4fbbb30b2dde5b9ead8b655de26bc6358e66fa5d4d781f20edd3b8fcdf4ea"
+    },
+    "CesiumMilkTruck/detail.glb": {
+      "size": 251884,
+      "sha256": "65f2025421e1c6f17e51edd1ad49eeb4be4183994725cfab1bf171968d42727c"
+    },
+    "CesiumMilkTruck/CesiumMilkTruck_data.bin": {
+      "size": 146092,
+      "sha256": "6783d6e3151b9ca72c64cf694cdb6964de3a2cffcf62015c1d91e358df434046"
+    },
+    "CesiumMilkTruck/CesiumMilkTruck.jpg": {
+      "size": 218979,
+      "sha256": "5041b9dcdc5c1587648d829fee1f2e4df373befb29aaf15742d39f83d64e7e2e"
+    },
+    "ToyCar/scene.gltf": {
+      "size": 4839,
+      "sha256": "3a68814224d8422048cc6d4863a2c18f9a68c478537d9039df5222c40e34e12a"
+    },
+    "ToyCar/base.glb": {
+      "size": 4126872,
+      "sha256": "f7e93f89c44dc39bbd9abec9d6c07faf02229bcf7d8edb91e4a06b00a106c190"
+    },
+    "ToyCar/detail.glb": {
+      "size": 1309196,
+      "sha256": "3daa91afc2f9de2c5d9fe40989d8dca8820b59e1bed19cfef191e21f1df4acfb"
+    },
+    "ToyCar/ToyCar.bin": {
+      "size": 3664368,
+      "sha256": "2f264fe41cedb20914817b891a9f02438f2e5049e17f0983b13245f93aeb9ceb"
+    },
+    "ToyCar/ToyCar_normal.png": {
+      "size": 98429,
+      "sha256": "f3af8fd862a8a1ed13b6cf508d4edc3df6a484c43ed32bc5927a03b452515833"
+    },
+    "ToyCar/ToyCar_emissive.png": {
+      "size": 83739,
+      "sha256": "f35fdda6764b6b6521296326143a654f6cae13c082fd6021e766677c422cf7e6"
+    },
+    "ToyCar/ToyCar_basecolor.png": {
+      "size": 196648,
+      "sha256": "7d51b5df33344f00dbc248f9a6043a7eaa6864b9f7ece1fb90f884a425423ed7"
+    },
+    "ToyCar/ToyCar_occlusion_roughness_metallic.png": {
+      "size": 457137,
+      "sha256": "22911f36dc5e9a3b2acc6dfb8f7946f4c963b5296ab10e8dc6cce260140ce8a3"
+    },
+    "ToyCar/Fabric_normal.png": {
+      "size": 294759,
+      "sha256": "24aee901f99facf761329b374b46a83d83060fecac88aa290e2cb92c2f6b90c2"
+    },
+    "ToyCar/Fabric_occlusion.png": {
+      "size": 191518,
+      "sha256": "b9e421842b576be7cf98a8fb8103ebf371b1d3d13eb226379ec4b5d8b8db3fcd"
+    },
+    "ToyCar/Fabric_baseColor.png": {
+      "size": 412812,
+      "sha256": "2d37e6edee4d5249c7076847cd47a732596c0385ce596d8a8d92746b4b902ef7"
+    },
+    "ToyCar/ToyCar_clearcoat.png": {
+      "size": 15362,
+      "sha256": "0dee4964f011c50bb1942cdc4f373f7e85277a3bbd75ae9f45261b763618f0ec"
+    },
+    "AntiqueCamera/scene.gltf": {
+      "size": 3311,
+      "sha256": "810f376d63d7b018db7630a0c814339e22dc267f2d6f515db816fdf4573e22a0"
+    },
+    "AntiqueCamera/base.glb": {
+      "size": 8882664,
+      "sha256": "f69ab0891ef4e86af4b754ee12f64630f8c78968cc6b736402405ff8f303ee71"
+    },
+    "AntiqueCamera/detail.glb": {
+      "size": 8657584,
+      "sha256": "4cff3e00cfbb694434006548c33ad63241b8b5b0ef82789881fa412e46d9a8d8"
+    },
+    "AntiqueCamera/AntiqueCamera.bin": {
+      "size": 798092,
+      "sha256": "12f20fc50360bff836ca5753e1d8eadf60d461e28dd088a4a37d9daaff2f265d"
+    },
+    "AntiqueCamera/camera_camera_Normal.png": {
+      "size": 4826705,
+      "sha256": "7d43acfe4bdbc98ca17eaa7ec42bc0ea46b049b34d52f65e23e573cd4b896bd1"
+    },
+    "AntiqueCamera/camera_camera_BaseColor.png": {
+      "size": 1551223,
+      "sha256": "06def92ef51ce4034906f32a6d2e994423a775b4b310e2f6751c699d214154b8"
+    },
+    "AntiqueCamera/camera_tripod_BaseColor.png": {
+      "size": 4427688,
+      "sha256": "3b7027564cf5bd231a09ec07cd9e5c09e1af8ede062c6c6236bba4234dd55b95"
+    },
+    "AntiqueCamera/camera_tripod_Normal.png": {
+      "size": 2578920,
+      "sha256": "76e1d0eb3ae6f3f75cabce31a3e56029269c26ba293045e0c31f5eb13184e58d"
+    },
+    "AntiqueCamera/camera_camera_Roughness.png": {
+      "size": 1949894,
+      "sha256": "77e4c194c401aee044e2a8c25d0a7599ff6ea34dc981b93b7109687a3149ad7a"
+    },
+    "AntiqueCamera/camera_tripod_Roughness.png": {
+      "size": 1404147,
+      "sha256": "0fa63e80d1e7e9b9bf6090d6ab90ab4aedfafb9e68ad79d470115b10ac14f9ae"
+    }
+  }
+}

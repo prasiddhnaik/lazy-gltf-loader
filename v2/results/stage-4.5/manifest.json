@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "revision": "6927e3f720516e33929f0361d564a2c075f4b3d2",
+  "encoders": {
+    "meshoptimizer": "1.1.1",
+    "@gpu-tex-enc/basis": "1.16.4"
+  },
+  "models": {
+    "fox": {
+      "url": "/characters/fox/fox.gltf",
+      "original": {
+        "url": "/validation/Fox/Fox.gltf",
+        "bytes": 191732,
+        "files": {
+          "Fox/Fox.gltf": "6ddcabf511c0257b87dedf6ac51f1bdb6f21e570eee5fa7c4fa6162d055cb002",
+          "Fox/Fox.bin": "c7d0d8de28a84d5b25623037f88e063e1502495a2ee6c55f182c61161ad12f80",
+          "Fox/Texture.png": "61c8b109ee7f8bf262791933380fafb1465f7b51cbe6472c2d21eff0b31f83a1"
+        }
+      },
+      "names": [],
+      "decoders": [
+        "meshopt",
+        "ktx2"
+      ],
+      "optional": [
+        {
+          "name": "fox",
+          "node": 1,
+          "joints": "initial",
+          "files": [
+            "mesh.bin",
+            "texture.ktx2"
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "index": 0,
+          "name": "Survey",
+          "file": "survey.bin",
+          "channels": 21,
+          "duration": 3.4166667461395264,
+          "keyframes": 1743
+        },
+        {
+          "index": 1,
+          "name": "Walk",
+          "file": "walk.bin",
+          "channels": 21,
+          "duration": 0.7083333134651184,
+          "keyframes": 378
+        },
+        {
+          "index": 2,
+          "name": "Run",
+          "file": "run.bin",
+          "channels": 21,
+          "duration": 1.1583333015441895,
+          "keyframes": 525
+        }
+      ],
+      "counts": {
+        "nodes": 26,
+        "joints": 24,
+        "primitives": 1,
+        "vertices": 1728,
+        "triangles": 576,
+        "materials": 1,
+        "accessors": 71
+      },
+      "files": {
+        "mesh.bin": {
+          "role": "geometry",
+          "encoding": "EXT_meshopt_compression",
+          "bytes": 41984,
+          "rawBytes": 77568,
+          "sha256": "4668324224aa2dbea7efff73d1c9fc80bdce7fc8563ed1a3f6181eab12c12b3c"
+        },
+        "survey.bin": {
+          "role": "motion",
+          "encoding": "EXT_meshopt_compression",
+          "bytes": 17924,
+          "rawBytes": 27888,
+          "sha256": "e8a5fab49c5487f442f0692dbd1886dd719ae55c14b12757d2e29fd6239fb808"
+        },
+        "walk.bin": {
+          "role": "motion",
+          "encoding": "EXT_meshopt_compression",
+          "bytes": 5164,
+          "rawBytes": 6048,
+          "sha256": "896c3783d1790ff94bdb27b2c4ef4ffb010397920e12c19f179507e8bf2bf706"
+        },
+        "run.bin": {
+          "role": "motion",
+          "encoding": "EXT_meshopt_compression",
+          "bytes": 6976,
+          "rawBytes": 8400,
+          "sha256": "7f7db59517fe8143ed0b45a67856b53e1ea45a1823bbd6e86264002b4d1d7bfb"
+        },
+        "texture.ktx2": {
+          "role": "texture",
+          "encoding": "KHR_texture_basisu UASTC",
+          "bytes": 110182,
+          "rawBytes": 4194304,
+          "sha256": "2c11b9f1ab82097f9af9d31b05cfbedbddb58b050be82943fc2a14e549eb5ee8"
+        },
+        "fox.gltf": {
+          "role": "document",
+          "encoding": "none",
+          "bytes": 18760,
+          "sha256": "b6f4ae12eef423b3963fa23b2f6564cb70ddc77adef312c14fb9110072c7cad9"
+        }
+      }
+    },
+    "brainstem": {
+      "url": "/characters/brainstem/brainstem.gltf",
+      "original": {
+        "url": "/validation/BrainStem/BrainStem.gltf",
+        "bytes": 3337581,
+        "files": {
+          "BrainStem/BrainStem.gltf": "8fc99ed74161aa79573236f9a457e238b0649993dfb41234fd7f6eafad696b75",
+          "BrainStem/BrainStem0.bin": "1418d04d972655b9b1907d3d51438cd150e19016716e107bb949cd4379ac5cdb"
+        }
+      },
+      "names": [
+        {
+          "node": 0,
+          "name": "BrainStem"
+        },
+        {
+          "node": 1,
+          "name": "Body"
+        }
+      ],
+      "decoders": [
+        "meshopt"
+      ],
+      "optional": [
+        {
+          "name": "Body",
+          "node": 1,
+          "joints": "initial",
+          "files": [
+            "mesh.bin"
+          ]
+        },
+        {
+          "name": "BrainStem",
+          "node": 0,
+          "joints": "subtree",
+          "files": [
+            "mesh.bin"
+          ]
+        }
+      ],
+      "clips": [
+        {
+          "index": 0,
+          "name": "animation_0",
+          "file": "motion.bin",
+          "channels": 57,
+          "duration": 34.880001068115234,
+          "keyframes": 74613
+        }
+      ],
+      "counts": {
+        "nodes": 22,
+        "joints": 18,
+        "primitives": 59,
+        "vertices": 34159,
+        "triangles": 61666,
+        "materials": 59,
+        "accessors": 372
+      },
+      "files": {
+        "mesh.bin": {
+          "role": "geometry",
+          "encoding": "EXT_meshopt_compression",
+          "bytes": 867232,
+          "rawBytes": 2010780,
+          "sha256": "4df5308ecde9fdf8c567c1d1af02e5d03bcd809a526194c22c4c4ddd93e4fbe4"
+        },
+        "motion.bin": {
+          "role": "motion",
+          "encoding": "EXT_meshopt_compression",
+          "bytes": 350452,
+          "rawBytes": 1094324,
+          "sha256": "744e60ea2ea3e848148e566ca7baa4ffdb3ebafd63e8431f3253b8cc036fae6e"
+        },
+        "brainstem.gltf": {
+          "role": "document",
+          "encoding": "none",
+          "bytes": 89255,
+          "sha256": "888fb4b44e6b1f027d213514de6ab7903ec83f581f64c90cffc7dbb3cec2a905"
+        }
+      }
+    }
+  }
+}

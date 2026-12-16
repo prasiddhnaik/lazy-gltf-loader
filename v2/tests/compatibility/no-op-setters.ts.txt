@@ -1,0 +1,10 @@
+// DIAGNOSTIC ONLY. Stands in for two Loader methods that first exist in r187, so a gate-free copy of the
+// package can get past its first request. The setters do nothing. Results from a page that imports this
+// file describe an altered Three.js and are never evidence of support.
+import { Loader } from 'three'
+
+const prototype = Loader.prototype as unknown as Record<string, unknown>
+for (const name of ['setPriority', 'setCache']) {
+  if (name in prototype) throw new Error(`Three.js already has ${name}`)
+  prototype[name] = function (this: unknown) { return this }
+}

@@ -1,0 +1,150 @@
+{
+  "validator": "2.0.0-dev.3.10",
+  "files": {
+    "/examples/banzi2/banzi2.gltf": {
+      "bytes": 13227,
+      "sha256": "d4ec9d06f2360df8c5448572f16653db4854f60fda8b3b801cd899b276789258"
+    },
+    "/examples/banzi2/banzi2.bin": {
+      "bytes": 67908,
+      "sha256": "0e5efa593b264e2a2099cd0eba264f413c190f7b2824d28b233f859729536343"
+    },
+    "/examples/banzi2/morenhuang_banzi-1.jpg": {
+      "bytes": 118594,
+      "sha256": "98b57b5c51c3f04ae8aee22782811c34b9201f8f27637a576cd97abcef5bb68d"
+    },
+    "/examples/banzi2/FINDI_TOUMING01_nomarl1.jpg": {
+      "bytes": 8944,
+      "sha256": "63d77552672056aa20d7155a120389bb7260d8b615fa56dba135c019f75c2ad0"
+    },
+    "/examples/banzi2/FINDI_TOUMING01_Basecoler.png": {
+      "bytes": 13812,
+      "sha256": "4532f14c44086625e25f8dfff560b8b0e2420bb479e7ad81cb6f88154bf7c4ea"
+    },
+    "/examples/banzi2/lanse_banzi-1.jpg": {
+      "bytes": 132512,
+      "sha256": "aa5b44551e487191f11b62fdf2d0ee37a17a53c24e17ec3b75f2821303e9e051"
+    },
+    "/fixtures/vehicle/vehicle.gltf": {
+      "bytes": 4755,
+      "sha256": "c4316f7bbcfb369ed2810d6ba61b963074b25b4af9fe67f114c5f46b7ef60f59"
+    },
+    "/fixtures/vehicle/body.bin": {
+      "bytes": 840,
+      "sha256": "ce520e7b0461bc888bb12cf49cb6748f21710b1f912a0eb82377e74ad8f2507e"
+    },
+    "/fixtures/vehicle/interior.bin": {
+      "bytes": 840,
+      "sha256": "a1b13878101dc2f938def5095122f74a5dea2a8e3a973bfe2f1a6c86e6084297"
+    },
+    "/fixtures/vehicle/interior.png": {
+      "bytes": 220,
+      "sha256": "0da597ed50de5d29daa59bec4b2f57aee992668484e3fd96bbae14d248b5891d"
+    },
+    "/fixtures/vehicle/vehicle.glb": {
+      "bytes": 4476,
+      "sha256": "0c7c1e2c72f0cb53c0a6b3950cdf5c015d849b42d1a37f3b07a31d62123aee74"
+    }
+  },
+  "issues": {
+    "/examples/banzi2/banzi2.gltf": {
+      "numErrors": 0,
+      "numWarnings": 2,
+      "numInfos": 0,
+      "numHints": 8,
+      "messages": [
+        {
+          "code": "BUFFER_VIEW_TARGET_MISSING",
+          "message": "bufferView.target should be set for vertex or index data.",
+          "severity": 3,
+          "pointer": "/meshes/0/primitives/0/attributes/POSITION"
+        },
+        {
+          "code": "BUFFER_VIEW_TARGET_MISSING",
+          "message": "bufferView.target should be set for vertex or index data.",
+          "severity": 3,
+          "pointer": "/meshes/0/primitives/0/attributes/NORMAL"
+        },
+        {
+          "code": "BUFFER_VIEW_TARGET_MISSING",
+          "message": "bufferView.target should be set for vertex or index data.",
+          "severity": 3,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "BUFFER_VIEW_TARGET_MISSING",
+          "message": "bufferView.target should be set for vertex or index data.",
+          "severity": 3,
+          "pointer": "/meshes/0/primitives/0/indices"
+        },
+        {
+          "code": "BUFFER_VIEW_TARGET_MISSING",
+          "message": "bufferView.target should be set for vertex or index data.",
+          "severity": 3,
+          "pointer": "/meshes/0/primitives/1/attributes/POSITION"
+        },
+        {
+          "code": "BUFFER_VIEW_TARGET_MISSING",
+          "message": "bufferView.target should be set for vertex or index data.",
+          "severity": 3,
+          "pointer": "/meshes/0/primitives/1/attributes/NORMAL"
+        },
+        {
+          "code": "BUFFER_VIEW_TARGET_MISSING",
+          "message": "bufferView.target should be set for vertex or index data.",
+          "severity": 3,
+          "pointer": "/meshes/0/primitives/1/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "BUFFER_VIEW_TARGET_MISSING",
+          "message": "bufferView.target should be set for vertex or index data.",
+          "severity": 3,
+          "pointer": "/meshes/0/primitives/1/indices"
+        },
+        {
+          "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+          "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+          "severity": 1,
+          "pointer": "/meshes/0/primitives/1/material"
+        },
+        {
+          "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+          "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+          "severity": 1,
+          "pointer": "/meshes/1/primitives/1/material"
+        }
+      ],
+      "truncated": false
+    },
+    "/fixtures/vehicle/vehicle.gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "messages": [
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        }
+      ],
+      "truncated": false
+    },
+    "/fixtures/vehicle/vehicle.glb": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "messages": [
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        }
+      ],
+      "truncated": false
+    }
+  }
+}

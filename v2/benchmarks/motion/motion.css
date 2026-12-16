@@ -1,0 +1,32 @@
+body { max-width: 78rem }
+.setup-row, #transport { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-top: 1.75rem }
+#status { margin: .85rem 0; color: var(--muted); overflow-wrap: anywhere }
+#status.failed { color: var(--bad) }
+.screens { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem }
+.screens section, #transport, table { background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; overflow: hidden }
+.screens h2 { font-size: 1rem; padding: .75rem 1rem }
+.screens h2::before { content: ''; display: inline-block; width: .75rem; height: .75rem; border-radius: 50%; background: var(--series); margin-right: .5rem }
+.screens section > div { aspect-ratio: 16/9; background: radial-gradient(ellipse at 50% 40%,#384754,#18242e) }
+canvas { display: block; width: 100% }
+#transport { align-items: center; margin-top: 1rem; padding: .8rem }
+#play { min-width: 5rem; justify-content: center }
+#speed { width: 4.5rem }
+#time { flex: 1 1 10rem; min-width: 0; accent-color: var(--lazy); cursor: ew-resize }
+output, td { font-variant-numeric: tabular-nums }
+#recorded, #measurements { margin-top: 2rem }
+.row { align-items: center; margin-bottom: .85rem }
+.row h2 { margin-right: auto }
+table { table-layout: fixed; border-collapse: separate; border-spacing: 0 }
+th, td { padding: .5rem .9rem; overflow-wrap: anywhere; text-align: right }
+th:first-child { text-align: left; width: 40% }
+tbody th, td { border-top: 1px solid var(--line) }
+thead th { font-weight: 650 }
+#recorded p, #measurements p { margin-top: .75rem; font-size: .875rem; color: var(--muted); overflow-wrap: anywhere }
+@media(max-width: 40rem) {
+  .screens { grid-template-columns: 1fr }
+  th, td { padding: .4rem; font-size: .8rem }
+  #time { flex-basis: 100%; order: -1 }
+  .setup-row, #transport { gap: .45rem }
+}
+
+.history { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1rem }

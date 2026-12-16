@@ -1,0 +1,171 @@
+// Browser side of the probe: the stock loader and the installed package, described in the same plain data.
+import {
+  Cache, Color, REVISION, Texture, Vector2, WebGLRenderer, type BufferAttribute, type InstancedMesh, type Material, type Mesh,
+  type Object3D, type SkinnedMesh,
+} from 'three'
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+import { createOpen, SelectionError } from 'lazy-gltf-loader'
+import { capture } from './capture'
+
+const draco = new DRACOLoader().setDecoderPath('/decoders/draco/')
+const ktx2 = new KTX2Loader().setTranscoderPath('/decoders/basis/').detectSupport(new WebGLRenderer())
+const loader = (decoders = true) => {
+  const next = new GLTFLoader()
+  return decoders ? next.setDRACOLoader(draco).setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder) : next
+}
+
+const describeError = (error: unknown) => {
+  const { name, message } = error instanceof Error ? error : { name: typeof error, message: String(error) }
+  const typed = error instanceof SelectionError
+  return { name, message, typed, code: typed ? error.code : undefined }
+}
+export type Outcome<T> = { value: T; error?: undefined } | { value?: undefined; error: ReturnType<typeof describeError> }
+async function attempt<T>(work: () => Promise<T>): Promise<Outcome<T>> {
+  try { return { value: await work() } } catch (error) { return { error: describeError(error) } }
+}
+
+async function digest({ buffer, byteOffset, byteLength }: ArrayBufferView) {
+  const hash = await crypto.subtle.digest('SHA-256', new Uint8Array(buffer as ArrayBuffer, byteOffset, byteLength).slice())
+  return [...new Uint8Array(hash).slice(0, 8)].map(n => n.toString(16).padStart(2, '0')).join('')
+}
+const matrix = (elements: ArrayLike<number>) => Array.from(elements, n => Math.round(n * 1e6) / 1e6 + 0)
+
+async function describeTexture(t: Texture) {
+  const image = t.image as ImageBitmap | { width: number; height: number } | undefined
+  let pixels: unknown = null
+  if (image instanceof ImageBitmap) {
+    const context = new OffscreenCanvas(image.width, image.height).getContext('2d')!
+    context.drawImage(image, 0, 0)
+    pixels = await digest(context.getImageData(0, 0, image.width, image.height).data)
+  } else if (t.mipmaps?.length) {
+    pixels = await Promise.all((t.mipmaps as { data: Uint8Array }[]).map(level => digest(level.data)))
+  }
+  if (t.matrixAutoUpdate) t.updateMatrix()
+  return {
+    name: t.name, size: image ? [image.width, image.height] : null, pixels, uv: matrix(t.matrix.elements), channel: t.channel,
+    wrap: [t.wrapS, t.wrapT], filters: [t.magFilter, t.minFilter], format: t.format, type: t.type,
+    colorSpace: t.colorSpace, flipY: t.flipY, mipmaps: t.generateMipmaps,
+  }
+}
+
+/** Every value of the material, so a parameter that one revision lacks shows up as a difference.
+ * Three keeps some of them, such as iridescence, in a field with a leading underscore. */
+async function describeMaterial(material: Material) {
+  const entries = await Promise.all(Object.entries(material).map(async ([key, value]) => {
+    if (key === 'uuid' || key === 'version') return []
+    if (value instanceof Texture) return [[key, await describeTexture(value)]]
+    if (value instanceof Color || value instanceof Vector2) return [[key, value.toArray()]]
+    if (Array.isArray(value)) return [[key, value]]
+    return value !== null && typeof value === 'object' ? [] : [[key, value ?? null]]
+  }))
+  return Object.fromEntries(entries.flat()) as Record<string, unknown>
+}
+
+const describeAttribute = async (a: BufferAttribute) => ({
+  count: a.count, size: a.itemSize, normalized: a.normalized, kind: a.array.constructor.name, data: await digest(a.array),
+  instanced: 'isInstancedBufferAttribute' in a,
+})
+async function describeMesh(mesh: Mesh) {
+  const { index, attributes, morphAttributes } = mesh.geometry
+  const all = (values: BufferAttribute[]) => Promise.all(values.map(describeAttribute))
+  const { skeleton } = mesh as SkinnedMesh, { instanceMatrix } = mesh as InstancedMesh
+  return {
+    attributes: Object.fromEntries(await Promise.all(Object.entries(attributes).map(async ([name, a]) =>
+      [name, await describeAttribute(a as BufferAttribute)]))),
+    index: index && await describeAttribute(index),
+    morphs: Object.fromEntries(await Promise.all(Object.entries(morphAttributes).map(async ([name, list]) =>
+      [name, await all(list as BufferAttribute[])]))),
+    bones: skeleton ? skeleton.bones.map(bone => bone.name) : null,
+    instances: instanceMatrix ? await describeAttribute(instanceMatrix) : null,
+    materials: await Promise.all([mesh.material].flat().map(describeMaterial)),
+  }
+}
+/** Three names the parts of a multi-primitive mesh itself, with suffixes in loading order. */
+const isGenerated = (o: Object3D) => !!o.name && o.userData.name === undefined
+interface Tree { name: string; generatedName?: string; type: string; world: number[]; mesh: Awaited<ReturnType<typeof describeMesh>> | null; children: Tree[] }
+async function describe(o: Object3D): Promise<Tree> {
+  return {
+    ...isGenerated(o) ? { name: '', generatedName: o.name } : { name: o.name }, type: o.type, world: matrix(o.matrixWorld.elements),
+    mesh: 'isMesh' in o ? await describeMesh(o as Mesh) : null, children: await Promise.all(o.children.map(describe)),
+  }
+}
+const tree = (root: Object3D) => { root.updateMatrixWorld(true); return describe(root) }
+
+const api = {
+  revision: REVISION,
+  /** The whole model from the stock loader. */
+  stock: (url: string, decoders = true) => attempt(async () => tree((await loader(decoders).loadAsync(url)).scene)),
+
+  /** Open without the optional node, mount it, then release it and load it again. */
+  lazy: (url: string, optional: string, decoders = true) => attempt(async () => {
+    const session = await createOpen(loader(decoders))(url, { exclude: [optional] })
+    const { scene } = session, initial = await tree(scene)
+    const first = await session.loadNode(optional), mounted = await tree(scene)
+    session.release(optional)
+    const left = await tree(scene), second = await session.loadNode(optional), reloaded = await tree(scene)
+    session.dispose()
+    return { initial, mounted, left, reloaded, fresh: first !== second }
+  }),
+
+  /** The server damages the first copy of each optional file. The same session must recover. */
+  retry: (url: string, optional: string) => attempt(async () => {
+    const session = await createOpen(loader())(url, { exclude: [optional] })
+    const { error } = await attempt(() => session.loadNode(optional))
+    const left = await tree(session.scene)
+    await session.loadNode(optional)
+    const mounted = await tree(session.scene)
+    session.dispose()
+    return { failed: !!error, left, mounted }
+  }),
+
+  /** Poses of one clip from a fresh stock scene. */
+  stockClip: (url: string, clip: number, times: number[]) => attempt(async () => {
+    const { scene, animations, parser } = await loader().loadAsync(url), nodes = new Map<number, Object3D>()
+    scene.traverse(o => {
+      const id = parser.associations.get(o)?.nodes
+      if (id !== undefined) nodes.set(id, o)
+    })
+    return capture({ root: scene, clip: animations[clip], nodes }, times)
+  }),
+  /** The same poses from a lazy session with every optional node mounted. */
+  lazyClip: (url: string, clip: number, times: number[], optional: string[], count: number) => attempt(async () => {
+    const session = await createOpen(loader())(url, { exclude: optional })
+    for (const name of optional) await session.loadNode(name)
+    const nodes = new Map<number, Object3D>()
+    for (let id = 0; id < count; id++) {
+      const node = session.getNodeById(id)
+      if (node) nodes.set(id, node)
+    }
+    return capture({ root: session.scene, clip: await session.loadClip(clip), nodes }, times)
+  }),
+
+  /** Two loads at once with Three's cache on, stock or lazy. Each must still receive its image. */
+  concurrent: (url: string, optional?: string) => attempt(async () => {
+    Cache.enabled = true
+    try {
+      const roots = await Promise.all([0, 1].map(async () => {
+        if (!optional) return (await loader().loadAsync(url)).scene
+        const session = await createOpen(loader())(url, { exclude: [optional] })
+        await session.loadNode(optional)
+        return session.scene
+      }))
+      return roots.map(root => {
+        const found: boolean[] = []
+        root.traverse(o => {
+          const map = ((o as Mesh).material as { map?: Texture } | undefined)?.map
+          if (map) found.push(!!map.image)
+        })
+        return found
+      })
+    } finally {
+      Cache.enabled = false
+      Cache.clear()
+    }
+  }),
+}
+export type Probe = typeof api
+declare global { interface Window { probe: Probe } }
+window.probe = api

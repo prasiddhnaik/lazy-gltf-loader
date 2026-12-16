@@ -1,0 +1,533 @@
+{
+  "lazy-banzi": {
+    "startup": [
+      "banzi2.gltf",
+      "banzi2.bin",
+      "morenhuang_banzi-1.jpg",
+      "FINDI_TOUMING01_Basecoler.png",
+      "FINDI_TOUMING01_nomarl1.jpg"
+    ],
+    "activation": [
+      "lanse_banzi-1.jpg"
+    ],
+    "before": {
+      "sha256RGBA": "ddeca70ed027001543cc9c9774ca294a78c094561008b43b204b34c31629976e",
+      "covered": 23858,
+      "decoded": {
+        "geometries": 2,
+        "textures": 3,
+        "geometryBytes": 61528,
+        "textureBytes": 6291456
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 4
+      },
+      "mounts": [],
+      "optionalMaps": []
+    },
+    "after": {
+      "sha256RGBA": "45b4720dea4e13b706ae7bc9ca9a397882471b1382186a8856c7033d6aaa7286",
+      "covered": 23858,
+      "decoded": {
+        "geometries": 2,
+        "textures": 4,
+        "geometryBytes": 61528,
+        "textureBytes": 10485760
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 5
+      },
+      "mounts": [
+        "(scene)"
+      ],
+      "optionalMaps": [
+        "ban_Unlit.001",
+        "FINDI_TOUMING"
+      ]
+    },
+    "switched": {
+      "sha256RGBA": "45b4720dea4e13b706ae7bc9ca9a397882471b1382186a8856c7033d6aaa7286",
+      "covered": 23858,
+      "decoded": {
+        "geometries": 2,
+        "textures": 4,
+        "geometryBytes": 61528,
+        "textureBytes": 10485760
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 5
+      },
+      "mounts": [
+        "(scene)"
+      ],
+      "optionalMaps": [
+        "ban_Unlit.001",
+        "FINDI_TOUMING"
+      ]
+    },
+    "stockBefore": {
+      "sha256RGBA": "ddeca70ed027001543cc9c9774ca294a78c094561008b43b204b34c31629976e",
+      "covered": 23858,
+      "decoded": {
+        "geometries": 2,
+        "textures": 4,
+        "geometryBytes": 61528,
+        "textureBytes": 10485760
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 4
+      },
+      "mounts": [
+        "(scene)"
+      ],
+      "optionalMaps": [
+        "ban_Unlit.001",
+        "FINDI_TOUMING"
+      ]
+    },
+    "stockAfter": {
+      "sha256RGBA": "45b4720dea4e13b706ae7bc9ca9a397882471b1382186a8856c7033d6aaa7286",
+      "covered": 23858,
+      "decoded": {
+        "geometries": 2,
+        "textures": 4,
+        "geometryBytes": 61528,
+        "textureBytes": 10485760
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 5
+      },
+      "mounts": [
+        "(scene)"
+      ],
+      "optionalMaps": [
+        "ban_Unlit.001",
+        "FINDI_TOUMING"
+      ]
+    }
+  },
+  "lazy-vehicle": {
+    "startup": [
+      "vehicle.gltf",
+      "body.bin"
+    ],
+    "activation": [
+      "interior.bin",
+      "interior.png"
+    ],
+    "before": {
+      "sha256RGBA": "cc91628d3d4ca3533337b40a8ae022f8017466fb80972e767a8664a63f760bb8",
+      "covered": 15182,
+      "decoded": {
+        "geometries": 1,
+        "textures": 0,
+        "geometryBytes": 840,
+        "textureBytes": 0
+      },
+      "allocated": {
+        "geometries": 1,
+        "textures": 1
+      },
+      "mounts": [],
+      "optionalMaps": []
+    },
+    "after": {
+      "sha256RGBA": "2c4b64d8a7d503440a9087ebe16eca67a9098dce7a453ac4974cfcef1a50f2e1",
+      "covered": 18734,
+      "decoded": {
+        "geometries": 2,
+        "textures": 1,
+        "geometryBytes": 1680,
+        "textureBytes": 16384
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 2
+      },
+      "mounts": [
+        "Vehicle"
+      ],
+      "optionalMaps": [
+        "Fabric",
+        "Fabric"
+      ]
+    },
+    "switched": {
+      "sha256RGBA": "2c4b64d8a7d503440a9087ebe16eca67a9098dce7a453ac4974cfcef1a50f2e1",
+      "covered": 18734,
+      "decoded": {
+        "geometries": 2,
+        "textures": 1,
+        "geometryBytes": 1680,
+        "textureBytes": 16384
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 2
+      },
+      "mounts": [
+        "Vehicle"
+      ],
+      "optionalMaps": [
+        "Fabric",
+        "Fabric"
+      ]
+    },
+    "stockBefore": {
+      "sha256RGBA": "cc91628d3d4ca3533337b40a8ae022f8017466fb80972e767a8664a63f760bb8",
+      "covered": 15182,
+      "decoded": {
+        "geometries": 2,
+        "textures": 1,
+        "geometryBytes": 1680,
+        "textureBytes": 16384
+      },
+      "allocated": {
+        "geometries": 1,
+        "textures": 1
+      },
+      "mounts": [
+        "Vehicle"
+      ],
+      "optionalMaps": [
+        "Fabric",
+        "Fabric"
+      ]
+    },
+    "stockAfter": {
+      "sha256RGBA": "2c4b64d8a7d503440a9087ebe16eca67a9098dce7a453ac4974cfcef1a50f2e1",
+      "covered": 18734,
+      "decoded": {
+        "geometries": 2,
+        "textures": 1,
+        "geometryBytes": 1680,
+        "textureBytes": 16384
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 2
+      },
+      "mounts": [
+        "Vehicle"
+      ],
+      "optionalMaps": [
+        "Fabric",
+        "Fabric"
+      ]
+    }
+  },
+  "retry-banzi": {
+    "net": {
+      "requested": [
+        "banzi2.gltf",
+        "banzi2.bin",
+        "morenhuang_banzi-1.jpg",
+        "FINDI_TOUMING01_Basecoler.png",
+        "FINDI_TOUMING01_nomarl1.jpg",
+        "lanse_banzi-1.jpg",
+        "lanse_banzi-1.jpg"
+      ],
+      "failed": [
+        "lanse_banzi-1.jpg"
+      ]
+    },
+    "first": {
+      "ok": false,
+      "error": "Error: Failed to load texture lanse_banzi-1.jpg"
+    },
+    "second": {
+      "ok": true,
+      "error": ""
+    },
+    "before": {
+      "sha256RGBA": "ddeca70ed027001543cc9c9774ca294a78c094561008b43b204b34c31629976e",
+      "covered": 23858,
+      "decoded": {
+        "geometries": 2,
+        "textures": 3,
+        "geometryBytes": 61528,
+        "textureBytes": 6291456
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 4
+      },
+      "mounts": [],
+      "optionalMaps": []
+    },
+    "after": {
+      "sha256RGBA": "45b4720dea4e13b706ae7bc9ca9a397882471b1382186a8856c7033d6aaa7286",
+      "covered": 23858,
+      "decoded": {
+        "geometries": 2,
+        "textures": 4,
+        "geometryBytes": 61528,
+        "textureBytes": 10485760
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 5
+      },
+      "mounts": [
+        "(scene)"
+      ],
+      "optionalMaps": [
+        "ban_Unlit.001",
+        "FINDI_TOUMING"
+      ]
+    }
+  },
+  "fault-lazy-interior-bin": {
+    "net": {
+      "requested": [
+        "vehicle.gltf",
+        "body.bin",
+        "interior.bin",
+        "interior.png",
+        "interior.bin"
+      ],
+      "failed": [
+        "interior.bin"
+      ]
+    },
+    "first": {
+      "ok": false,
+      "error": "Error: THREE.GLTFLoader: Failed to load buffer \"interior.bin\"."
+    },
+    "second": {
+      "ok": true,
+      "error": ""
+    },
+    "after": {
+      "sha256RGBA": "2c4b64d8a7d503440a9087ebe16eca67a9098dce7a453ac4974cfcef1a50f2e1",
+      "covered": 18734,
+      "decoded": {
+        "geometries": 2,
+        "textures": 1,
+        "geometryBytes": 1680,
+        "textureBytes": 16384
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 2
+      },
+      "mounts": [
+        "Vehicle"
+      ],
+      "optionalMaps": [
+        "Fabric",
+        "Fabric"
+      ]
+    },
+    "between": {
+      "sha256RGBA": "cc91628d3d4ca3533337b40a8ae022f8017466fb80972e767a8664a63f760bb8",
+      "covered": 15182,
+      "decoded": {
+        "geometries": 1,
+        "textures": 0,
+        "geometryBytes": 840,
+        "textureBytes": 0
+      },
+      "allocated": {
+        "geometries": 1,
+        "textures": 1
+      },
+      "mounts": [],
+      "optionalMaps": []
+    }
+  },
+  "fault-v1-interior-bin": {
+    "net": {
+      "requested": [
+        "vehicle.gltf",
+        "body.bin",
+        "interior.bin",
+        "interior.png"
+      ],
+      "failed": [
+        "interior.bin"
+      ]
+    },
+    "first": {
+      "ok": false,
+      "error": "Error: THREE.GLTFLoader: Failed to load buffer \"interior.bin\"."
+    },
+    "second": {
+      "ok": false,
+      "error": "Error: THREE.GLTFLoader: Failed to load buffer \"interior.bin\"."
+    },
+    "mounted": false,
+    "revision": "129"
+  },
+  "missing-texture-lazy": {
+    "net": {
+      "requested": [
+        "vehicle.gltf",
+        "body.bin",
+        "interior.bin",
+        "interior.png",
+        "interior.png"
+      ],
+      "failed": [
+        "interior.png"
+      ]
+    },
+    "first": {
+      "ok": false,
+      "error": "Error: Failed to load texture interior.png"
+    },
+    "second": {
+      "ok": true,
+      "error": ""
+    },
+    "afterFirst": {
+      "sha256RGBA": "cc91628d3d4ca3533337b40a8ae022f8017466fb80972e767a8664a63f760bb8",
+      "covered": 15182,
+      "decoded": {
+        "geometries": 1,
+        "textures": 0,
+        "geometryBytes": 840,
+        "textureBytes": 0
+      },
+      "allocated": {
+        "geometries": 1,
+        "textures": 1
+      },
+      "mounts": [],
+      "optionalMaps": []
+    },
+    "afterSecond": {
+      "sha256RGBA": "2c4b64d8a7d503440a9087ebe16eca67a9098dce7a453ac4974cfcef1a50f2e1",
+      "covered": 18734,
+      "decoded": {
+        "geometries": 2,
+        "textures": 1,
+        "geometryBytes": 1680,
+        "textureBytes": 16384
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 2
+      },
+      "mounts": [
+        "Vehicle"
+      ],
+      "optionalMaps": [
+        "Fabric",
+        "Fabric"
+      ]
+    }
+  },
+  "missing-texture-eager": {
+    "net": {
+      "requested": [
+        "vehicle.gltf",
+        "body.bin",
+        "interior.bin",
+        "interior.png"
+      ],
+      "failed": [
+        "interior.png"
+      ]
+    },
+    "first": {
+      "ok": true,
+      "error": ""
+    },
+    "second": {
+      "ok": true,
+      "error": ""
+    },
+    "afterFirst": {
+      "sha256RGBA": "7cd664fd6b42d124735245d6259dc2c85abed62860e7f3677a138812c40ea5d7",
+      "covered": 18734,
+      "decoded": {
+        "geometries": 2,
+        "textures": 0,
+        "geometryBytes": 1680,
+        "textureBytes": 0
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 1
+      },
+      "mounts": [
+        "Vehicle"
+      ],
+      "optionalMaps": []
+    },
+    "afterSecond": {
+      "sha256RGBA": "7cd664fd6b42d124735245d6259dc2c85abed62860e7f3677a138812c40ea5d7",
+      "covered": 18734,
+      "decoded": {
+        "geometries": 2,
+        "textures": 0,
+        "geometryBytes": 1680,
+        "textureBytes": 0
+      },
+      "allocated": {
+        "geometries": 2,
+        "textures": 1
+      },
+      "mounts": [
+        "Vehicle"
+      ],
+      "optionalMaps": []
+    }
+  },
+  "separate": {
+    "startup": [
+      "banzi2.gltf",
+      "banzi2.bin",
+      "morenhuang_banzi-1.jpg",
+      "FINDI_TOUMING01_Basecoler.png",
+      "FINDI_TOUMING01_nomarl1.jpg"
+    ],
+    "activation": [
+      "banzi2.bin",
+      "lanse_banzi-1.jpg",
+      "FINDI_TOUMING01_Basecoler.png",
+      "FINDI_TOUMING01_nomarl1.jpg"
+    ],
+    "decoded": {
+      "geometries": 4,
+      "textures": 6,
+      "geometryBytes": 123056,
+      "textureBytes": 12582912
+    },
+    "allocated": {
+      "geometries": 4,
+      "textures": 7
+    }
+  },
+  "negativeControl": {
+    "substitution": "Stock eager, remove excluded nodes after loading",
+    "failed": [
+      {
+        "unexpected": "lanse_banzi-1.jpg",
+        "requests": [
+          "banzi2.gltf",
+          "banzi2.bin",
+          "morenhuang_banzi-1.jpg",
+          "FINDI_TOUMING01_Basecoler.png",
+          "FINDI_TOUMING01_nomarl1.jpg",
+          "lanse_banzi-1.jpg"
+        ]
+      },
+      {
+        "unexpected": "interior.bin",
+        "requests": [
+          "vehicle.gltf",
+          "body.bin",
+          "interior.bin",
+          "interior.png"
+        ]
+      }
+    ]
+  }
+}

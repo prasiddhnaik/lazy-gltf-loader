@@ -1,0 +1,643 @@
+{
+  "lifecycle": {
+    "vehicle": {
+      "cycles": 50,
+      "roots": 50,
+      "uniqueOptionalTextures": 50,
+      "base": {
+        "geometries": 1,
+        "textures": 1
+      },
+      "loaded": {
+        "geometries": 2,
+        "textures": 2
+      },
+      "retained": {
+        "geometries": 2,
+        "textures": 2
+      },
+      "released": {
+        "geometries": 1,
+        "textures": 1
+      },
+      "final": {
+        "geometries": 0,
+        "textures": 1
+      },
+      "requests": {
+        "vehicle.gltf": 1,
+        "body.bin": 1,
+        "interior.bin": 50,
+        "interior.png": 50
+      }
+    },
+    "banzi": {
+      "cycles": 50,
+      "roots": 50,
+      "uniqueOptionalTextures": 50,
+      "base": {
+        "geometries": 2,
+        "textures": 4
+      },
+      "loaded": {
+        "geometries": 2,
+        "textures": 5
+      },
+      "retained": {
+        "geometries": 2,
+        "textures": 5
+      },
+      "released": {
+        "geometries": 2,
+        "textures": 4
+      },
+      "final": {
+        "geometries": 0,
+        "textures": 1
+      },
+      "requests": {
+        "banzi2.gltf": 1,
+        "banzi2.bin": 1,
+        "morenhuang_banzi-1.jpg": 1,
+        "FINDI_TOUMING01_Basecoler.png": 1,
+        "FINDI_TOUMING01_nomarl1.jpg": 1,
+        "lanse_banzi-1.jpg": 50
+      }
+    }
+  },
+  "cancellation": {
+    "error": "AbortError",
+    "survivorMounted": true,
+    "net": {
+      "requested": [
+        "vehicle.gltf",
+        "body.bin",
+        "interior.bin",
+        "interior.png"
+      ],
+      "failed": []
+    }
+  },
+  "collision": {
+    "stock": [
+      "1.position",
+      "2.position",
+      "2.position",
+      "4.position"
+    ],
+    "authored": [
+      "1.position",
+      "2.position",
+      "3.position",
+      "4.position"
+    ],
+    "byId": true,
+    "stockMismatchCount": 11
+  },
+  "bindings": [
+    {
+      "clip": 0,
+      "mountedChecks": 881,
+      "reloadChecks": 881
+    },
+    {
+      "clip": 1,
+      "mountedChecks": 881,
+      "reloadChecks": 881
+    },
+    {
+      "clip": 2,
+      "mountedChecks": 881,
+      "reloadChecks": 881
+    },
+    {
+      "clip": 3,
+      "mountedChecks": 121,
+      "reloadChecks": 121
+    }
+  ],
+  "tolerances": {
+    "duration": 0.000001,
+    "translation": 0.000001,
+    "rotation": 0.00001,
+    "length": 0.00001,
+    "scale": 0.000001,
+    "weights": 0.000001,
+    "vertices": 0.00001
+  },
+  "largest": {
+    "duration": 0,
+    "translation": 0,
+    "rotation": 2.288783399261119e-16,
+    "length": 2.853428426874416e-8,
+    "scale": 0,
+    "weights": 0,
+    "vertices": 0
+  },
+  "references": [
+    {
+      "case": "Animation_Node_00 linear translation",
+      "samples": 6,
+      "bindings": [
+        "0.position"
+      ],
+      "compared": 25,
+      "maxDelta": 0
+    },
+    {
+      "case": "Animation_Node_01 linear rotation",
+      "samples": 10,
+      "bindings": [
+        "0.quaternion"
+      ],
+      "compared": 41,
+      "maxDelta": 1.711427100037355e-8
+    },
+    {
+      "case": "Animation_Node_02 linear scale",
+      "samples": 6,
+      "bindings": [
+        "0.scale"
+      ],
+      "compared": 25,
+      "maxDelta": 0
+    },
+    {
+      "case": "Animation_Node_03 step translation",
+      "samples": 10,
+      "bindings": [
+        "0.position"
+      ],
+      "compared": 41,
+      "maxDelta": 0
+    },
+    {
+      "case": "Animation_Node_04 cubic translation",
+      "samples": 8,
+      "bindings": [
+        "0.position"
+      ],
+      "compared": 33,
+      "maxDelta": 0
+    },
+    {
+      "case": "Animation_Node_05 cubic rotation",
+      "samples": 14,
+      "bindings": [
+        "0.quaternion"
+      ],
+      "compared": 57,
+      "maxDelta": 2.220446049250313e-16
+    },
+    {
+      "case": "banzi2 an1",
+      "samples": 110,
+      "bindings": [
+        "0.position",
+        "0.quaternion",
+        "1.position",
+        "1.quaternion"
+      ],
+      "compared": 881,
+      "maxDelta": 4.440892098500626e-16
+    },
+    {
+      "case": "banzi2 an1_FENDI_PAIZI.000",
+      "samples": 110,
+      "bindings": [
+        "0.position",
+        "0.quaternion"
+      ],
+      "compared": 881,
+      "maxDelta": 4.440892098500626e-16
+    },
+    {
+      "case": "banzi2 an1_FENDI_PAIZI.001",
+      "samples": 110,
+      "bindings": [
+        "1.position",
+        "1.quaternion"
+      ],
+      "compared": 881,
+      "maxDelta": 4.440892098500626e-16
+    },
+    {
+      "case": "names duplicates",
+      "samples": 6,
+      "bindings": [
+        "1.position",
+        "2.position",
+        "4.position"
+      ],
+      "compared": 121,
+      "maxDelta": 0
+    },
+    {
+      "case": "names outside",
+      "samples": 6,
+      "bindings": [
+        "1.position",
+        "?.position"
+      ],
+      "compared": 121,
+      "maxDelta": 0
+    },
+    {
+      "case": "names targetless",
+      "samples": 6,
+      "bindings": [
+        "1.position"
+      ],
+      "compared": 121,
+      "maxDelta": 0
+    },
+    {
+      "case": "rig-separate bend",
+      "samples": 7,
+      "bindings": [
+        "1.position",
+        "2.quaternion"
+      ],
+      "compared": 211,
+      "maxDelta": 2.853428426874416e-8
+    },
+    {
+      "case": "rig-separate smile",
+      "samples": 6,
+      "bindings": [
+        "5.morphTargetInfluences",
+        "5.morphTargetInfluences"
+      ],
+      "compared": 181,
+      "maxDelta": 0
+    },
+    {
+      "case": "rig-separate wave",
+      "samples": 8,
+      "bindings": [
+        "2.quaternion",
+        "5.morphTargetInfluences",
+        "5.morphTargetInfluences"
+      ],
+      "compared": 241,
+      "maxDelta": 1.1102230246251565e-16
+    },
+    {
+      "case": "rig-shared bend",
+      "samples": 7,
+      "bindings": [
+        "1.position",
+        "2.quaternion"
+      ],
+      "compared": 211,
+      "maxDelta": 2.853428426874416e-8
+    },
+    {
+      "case": "rig-shared smile",
+      "samples": 6,
+      "bindings": [
+        "5.morphTargetInfluences",
+        "5.morphTargetInfluences"
+      ],
+      "compared": 181,
+      "maxDelta": 0
+    },
+    {
+      "case": "rig-shared wave",
+      "samples": 8,
+      "bindings": [
+        "2.quaternion",
+        "5.morphTargetInfluences",
+        "5.morphTargetInfluences"
+      ],
+      "compared": 241,
+      "maxDelta": 1.1102230246251565e-16
+    }
+  ],
+  "controls": {
+    "Animation_Node_00-linear-translation-late": {
+      "duration": 1,
+      "translation": 4
+    },
+    "Animation_Node_01-linear-rotation-late": {
+      "duration": 1,
+      "rotation": 8
+    },
+    "Animation_Node_02-linear-scale-late": {
+      "duration": 1,
+      "scale": 4
+    },
+    "Animation_Node_03-step-translation-linear": {
+      "translation": 4
+    },
+    "Animation_Node_04-cubic-translation-linear": {
+      "translation": 3
+    },
+    "Animation_Node_05-cubic-rotation-linear": {
+      "rotation": 4
+    },
+    "banzi2-an1-drop": {
+      "bindings": 1,
+      "rotation": 99
+    },
+    "banzi2-an1-duplicate": {
+      "bindings": 1
+    },
+    "banzi2-an1-late": {
+      "duration": 1,
+      "translation": 216,
+      "rotation": 200
+    },
+    "banzi2-an1-loop": {
+      "translation": 4,
+      "rotation": 2
+    },
+    "banzi2-an1_FENDI_PAIZI.001-retarget": {
+      "bindings": 1,
+      "translation": 218
+    },
+    "names-duplicates-authoredName": {
+      "bindings": 1,
+      "translation": 10
+    },
+    "rig-separate-wave-loop": {
+      "rotation": 2,
+      "vertices": 8,
+      "weights": 4
+    },
+    "rig-shared-bend-bones": {
+      "joints": 1,
+      "vertices": 12
+    },
+    "rig-shared-smile-drop": {
+      "bindings": 1,
+      "weights": 5,
+      "vertices": 5
+    },
+    "rig-shared-wave-linear": {
+      "rotation": 4,
+      "vertices": 16,
+      "weights": 8
+    }
+  },
+  "transfers": {
+    "banzi2": {
+      "bytes": {
+        "banzi2.bin": {
+          "keyframes": 6380,
+          "total": 67908
+        }
+      },
+      "full": [
+        {
+          "file": "banzi2.bin",
+          "body": 67908,
+          "transfer": 68208
+        }
+      ],
+      "still": [
+        {
+          "file": "banzi2.bin",
+          "body": 67908,
+          "transfer": 68208
+        }
+      ],
+      "deferrable": 0
+    },
+    "rig-separate": {
+      "bytes": {
+        "rig-mesh.bin": {
+          "keyframes": 0,
+          "total": 764
+        },
+        "rig-motion.bin": {
+          "keyframes": 368,
+          "total": 368
+        }
+      },
+      "full": [
+        {
+          "file": "rig-mesh.bin",
+          "body": 764,
+          "transfer": 1064
+        },
+        {
+          "file": "rig-motion.bin",
+          "body": 368,
+          "transfer": 668
+        }
+      ],
+      "still": [
+        {
+          "file": "rig-mesh.bin",
+          "body": 764,
+          "transfer": 1064
+        }
+      ],
+      "deferrable": 368
+    },
+    "rig-shared": {
+      "bytes": {
+        "rig.bin": {
+          "keyframes": 368,
+          "total": 1132
+        }
+      },
+      "full": [
+        {
+          "file": "rig.bin",
+          "body": 1132,
+          "transfer": 1432
+        }
+      ],
+      "still": [
+        {
+          "file": "rig.bin",
+          "body": 1132,
+          "transfer": 1432
+        }
+      ],
+      "deferrable": 0
+    }
+  },
+  "metadata": {
+    "tested": "fb371484cb212f5917dcb396c1b6d10bd818b722",
+    "validator": "2.0.0-dev.3.10",
+    "files": {
+      "/examples/banzi2/banzi2.gltf": {
+        "bytes": 13227,
+        "sha256": "d4ec9d06f2360df8c5448572f16653db4854f60fda8b3b801cd899b276789258"
+      },
+      "/examples/banzi2/banzi2.bin": {
+        "bytes": 67908,
+        "sha256": "0e5efa593b264e2a2099cd0eba264f413c190f7b2824d28b233f859729536343"
+      },
+      "/examples/banzi2/morenhuang_banzi-1.jpg": {
+        "bytes": 118594,
+        "sha256": "98b57b5c51c3f04ae8aee22782811c34b9201f8f27637a576cd97abcef5bb68d"
+      },
+      "/examples/banzi2/FINDI_TOUMING01_nomarl1.jpg": {
+        "bytes": 8944,
+        "sha256": "63d77552672056aa20d7155a120389bb7260d8b615fa56dba135c019f75c2ad0"
+      },
+      "/examples/banzi2/FINDI_TOUMING01_Basecoler.png": {
+        "bytes": 13812,
+        "sha256": "4532f14c44086625e25f8dfff560b8b0e2420bb479e7ad81cb6f88154bf7c4ea"
+      },
+      "/examples/banzi2/lanse_banzi-1.jpg": {
+        "bytes": 132512,
+        "sha256": "aa5b44551e487191f11b62fdf2d0ee37a17a53c24e17ec3b75f2821303e9e051"
+      },
+      "/fixtures/vehicle/vehicle.gltf": {
+        "bytes": 4755,
+        "sha256": "c4316f7bbcfb369ed2810d6ba61b963074b25b4af9fe67f114c5f46b7ef60f59"
+      },
+      "/fixtures/vehicle/body.bin": {
+        "bytes": 840,
+        "sha256": "ce520e7b0461bc888bb12cf49cb6748f21710b1f912a0eb82377e74ad8f2507e"
+      },
+      "/fixtures/vehicle/interior.bin": {
+        "bytes": 840,
+        "sha256": "a1b13878101dc2f938def5095122f74a5dea2a8e3a973bfe2f1a6c86e6084297"
+      },
+      "/fixtures/vehicle/interior.png": {
+        "bytes": 220,
+        "sha256": "0da597ed50de5d29daa59bec4b2f57aee992668484e3fd96bbae14d248b5891d"
+      },
+      "/fixtures/vehicle/vehicle.glb": {
+        "bytes": 4476,
+        "sha256": "0c7c1e2c72f0cb53c0a6b3950cdf5c015d849b42d1a37f3b07a31d62123aee74"
+      },
+      "/animation/fixtures/khronos/Animation_Node_00.gltf": {
+        "bytes": 2847,
+        "sha256": "4923563977859c7f3b720ccd9e595ffed562892437776defdf85a93b5c2d6dba"
+      },
+      "/animation/fixtures/khronos/Animation_Node_00.bin": {
+        "bytes": 960,
+        "sha256": "ce22dc6b00227eafbd4f62ab9d488ee81be88c9e432004e710e1e74e8d1ec457"
+      },
+      "/animation/fixtures/khronos/Textures/BaseColor_Cube.png": {
+        "bytes": 21356,
+        "sha256": "cd696e9834bfd42beebba5d044681b6f5449534d81535cfe39a466f2942136c9"
+      },
+      "/animation/fixtures/khronos/Animation_Node_01.gltf": {
+        "bytes": 2845,
+        "sha256": "40e6cfadf16f16a2272319bf26a3c210e195fe0c94600d6aa1f68315a34d1f53"
+      },
+      "/animation/fixtures/khronos/Animation_Node_01.bin": {
+        "bytes": 1012,
+        "sha256": "80ebc8237a37bcfb0d6ca5699ce9d92f0ee1ec9a8f5187310ac689a87182497c"
+      },
+      "/animation/fixtures/khronos/Animation_Node_02.gltf": {
+        "bytes": 2841,
+        "sha256": "c9956ab724531a6610074bdc9b42c2392cc3a851411e7ce87c4e816bb4ed8b1a"
+      },
+      "/animation/fixtures/khronos/Animation_Node_02.bin": {
+        "bytes": 960,
+        "sha256": "d05ff80325527bb37ed76d97fa27098992a60209912305b468c3e24eb3777fc1"
+      },
+      "/animation/fixtures/khronos/Animation_Node_03.gltf": {
+        "bytes": 2882,
+        "sha256": "c0fc300db7428fdbafb31f333156df664447687f8d505cee3a40b9e84b69767b"
+      },
+      "/animation/fixtures/khronos/Animation_Node_03.bin": {
+        "bytes": 992,
+        "sha256": "96940569d2db6e14e7b6e8799e93aafbe076b9b57574a3bba1a63dcdcb303d76"
+      },
+      "/animation/fixtures/khronos/Animation_Node_04.gltf": {
+        "bytes": 2891,
+        "sha256": "9204fe472a1ef3889421b058ccb03bfa0c4dcc86da16f9323c96c8911cd70b81"
+      },
+      "/animation/fixtures/khronos/Animation_Node_04.bin": {
+        "bytes": 1032,
+        "sha256": "dfaa41304372bf4fb84857d51ef0f94fbfc8ce9221974bb9fcf7447e6c0ca0d6"
+      },
+      "/animation/fixtures/khronos/Animation_Node_05.gltf": {
+        "bytes": 2889,
+        "sha256": "6722ca9fb143dd0736ca57f0d2b623136bdfe5e5d816aca19650f49650a19efb"
+      },
+      "/animation/fixtures/khronos/Animation_Node_05.bin": {
+        "bytes": 1172,
+        "sha256": "675248fd4b04b6652eba8af76d765cdf6d28e56284afda1b74b7e720e4a2f81d"
+      },
+      "/animation/fixtures/synthetic/names.gltf": {
+        "bytes": 2043,
+        "sha256": "76b780265fcb5d0e7eaab8e975c6b232df4bee4d6587f6a22105742c676d44ce"
+      },
+      "/animation/fixtures/synthetic/names.bin": {
+        "bytes": 156,
+        "sha256": "426c64c7b02d173aeb3d13840b32910774e929a27f87bc04a9997995b0ab9ff2"
+      },
+      "/animation/fixtures/synthetic/rig-separate.gltf": {
+        "bytes": 4186,
+        "sha256": "70f9255ebc6fb4f2ddda10cfb2b879f932097de55f58aee389e66d94e47be930"
+      },
+      "/animation/fixtures/synthetic/rig-mesh.bin": {
+        "bytes": 764,
+        "sha256": "9ed754953294a83c379e48f7b8ba357aca4d158af26db24576abfd4e7c1471d5"
+      },
+      "/animation/fixtures/synthetic/rig-motion.bin": {
+        "bytes": 368,
+        "sha256": "9cfe5cd15330ffecae631499f5526710c4d3a36352e6ba2bb9922d478e33fec9"
+      },
+      "/animation/fixtures/synthetic/rig-shared.gltf": {
+        "bytes": 4148,
+        "sha256": "5bdc8ba12186dbf474cdf6e809a56c5b4222d82530a7ae066ea08e46e121e614"
+      },
+      "/animation/fixtures/synthetic/rig.bin": {
+        "bytes": 1132,
+        "sha256": "ff45b281cb8c0ef21e86598cc98ff87361522f46dc2bef16d44564e12adb8c68"
+      }
+    },
+    "issues": {
+      "/examples/banzi2/banzi2.gltf": [
+        0,
+        2
+      ],
+      "/fixtures/vehicle/vehicle.gltf": [
+        0,
+        0
+      ],
+      "/fixtures/vehicle/vehicle.glb": [
+        0,
+        0
+      ],
+      "/animation/fixtures/khronos/Animation_Node_00.gltf": [
+        0,
+        0
+      ],
+      "/animation/fixtures/khronos/Animation_Node_01.gltf": [
+        0,
+        0
+      ],
+      "/animation/fixtures/khronos/Animation_Node_02.gltf": [
+        0,
+        0
+      ],
+      "/animation/fixtures/khronos/Animation_Node_03.gltf": [
+        0,
+        0
+      ],
+      "/animation/fixtures/khronos/Animation_Node_04.gltf": [
+        0,
+        0
+      ],
+      "/animation/fixtures/khronos/Animation_Node_05.gltf": [
+        0,
+        0
+      ],
+      "/animation/fixtures/synthetic/names.gltf": [
+        0,
+        0
+      ],
+      "/animation/fixtures/synthetic/rig-separate.gltf": [
+        0,
+        0
+      ],
+      "/animation/fixtures/synthetic/rig-shared.gltf": [
+        0,
+        0
+      ]
+    }
+  }
+}

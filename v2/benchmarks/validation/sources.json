@@ -1,0 +1,10 @@
+{
+  "revision": "6927e3f720516e33929f0361d564a2c075f4b3d2",
+  "hashes": {
+    "Fox/Fox.gltf": "6ddcabf511c0257b87dedf6ac51f1bdb6f21e570eee5fa7c4fa6162d055cb002",
+    "Fox/Fox.bin": "c7d0d8de28a84d5b25623037f88e063e1502495a2ee6c55f182c61161ad12f80",
+    "Fox/Texture.png": "61c8b109ee7f8bf262791933380fafb1465f7b51cbe6472c2d21eff0b31f83a1",
+    "BrainStem/BrainStem.gltf": "8fc99ed74161aa79573236f9a457e238b0649993dfb41234fd7f6eafad696b75",
+    "BrainStem/BrainStem0.bin": "1418d04d972655b9b1907d3d51438cd150e19016716e107bb949cd4379ac5cdb"
+  }
+}

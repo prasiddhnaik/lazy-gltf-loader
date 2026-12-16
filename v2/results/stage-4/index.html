@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4 · Lazy GLTF Loader | Compression and release readiness</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#162423;--muted:#526464;--line:#cfdad8;--accent:#036957;--soft:#edf6f3}
+@media(prefers-color-scheme:dark){:root{--paper:#121a19;--ink:#e6efed;--muted:#acc2bd;--line:#364845;--accent:#83dcc4;--soft:#1e302c}}
+*{box-sizing:border-box}
+body{max-width:59rem;padding:0 1.25rem;margin:3rem auto 6rem;font:16px/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(1.95rem,5vw,2.85rem);letter-spacing:-.042em;margin:.5rem 0 1.2rem}
+h2{font-size:1.43rem;letter-spacing:-.022em;margin:2.4rem 0 .9rem}
+a{color:var(--accent);text-underline-offset:.19em}
+p,li{max-width:79ch;margin:.6rem 0;text-wrap:pretty}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;margin:1.35rem 0}
+small,.meta,caption{font-size:.88rem;color:var(--muted)}
+.meta{font-weight:560;letter-spacing:.025em}
+.decision{padding:.55rem 1.1rem;border-left:4px solid var(--accent);background:var(--soft);margin-top:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{padding:.68rem .6rem .68rem 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th[scope=row]{font-weight:550}
+.numbers th:not(:first-child),.numbers td{text-align:right}
+caption{caption-side:bottom;text-align:left;padding:.65rem 0}
+code,pre{font:.9em/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+pre{padding:1rem;background:var(--soft);white-space:pre-wrap}
+.scroll{overflow-x:auto}
+li{padding-left:.15rem}
+ol,ul{padding-left:1.35rem}
+summary{cursor:pointer;font-weight:580;color:var(--accent)}
+details{margin-top:1.25rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:36rem){body{margin-top:1.5rem;padding:0 1rem}td,th{font-size:.86rem}table{min-width:30rem}}
+</style></head>
+<body>
+<header>
+<div class="meta">LAZY GLTF LOADER &nbsp; / &nbsp; STAGE 4 &nbsp; · &nbsp; 16 DEC 2026</div>
+<h1>Compression and release readiness</h1>
+<div class="decision">
+<p><strong>Go for local evaluation with Three.js 0.187.0.</strong> The private ESM build recovered from corrupt downloads, deferred the optional files and returned to baseline renderer counts after every release in 400 hardware cycles.</p>
+<p><strong>Hold public release.</strong> Safari automation was unavailable. Hosted CI, the package name and permission to distribute the code under its declared license still need confirmation.</p>
+</div>
+<nav aria-label="Sections"><a href="#runtime">Compatibility</a><a href="#transfer">Requests</a><a href="#review">Review findings</a><a href="#run">Reproduce</a><a href="#evidence">Raw data</a></nav>
+<p class="meta">Tested commit <code>ecd1400</code> · Baseline <code>6c2edd6</code> · Private build <code>2.0.0-experimental.0</code></p>
+</header>
+<main>
+<h2 id="runtime">What passed</h2>
+<p>The root command passed <strong>348 tests</strong> across seven suites, plus the playback checks, archive audit, installation in a separate application and a browser run of the packed module. The consumer passed <strong>195 of 195 checks</strong>. Each browser below ran the same 36 extension tests against source. The separate lifecycle runs substituted the archive’s ESM entry into the demo.</p>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">Browser</th><th scope="col">Rendering evidence</th><th scope="col">Extension tests</th><th scope="col">Packed cycles</th></tr></thead>
+<tbody>
+<tr><th scope="row">Chrome for Testing 160.0.8195.19</th><td>Apple M3 Metal, verified</td><td>36 / 36</td><td>4 × 50</td></tr>
+<tr><th scope="row">Brave, Chromium 158.0.8127.108</th><td>Apple M3 Metal, verified</td><td>36 / 36</td><td>4 × 50</td></tr>
+<tr><th scope="row">Playwright WebKit 27.2</th><td>Reports Apple GPU, acceleration unverified</td><td>36 / 36</td><td>4 × 2</td></tr>
+<tr><th scope="row">Chromium shell 160.0.8195.19</th><td>SwiftShader software rendering</td><td>36 / 36</td><td>4 × 2</td></tr>
+<tr><th scope="row">Safari</th><td>Remote automation disabled</td><td>Skipped</td><td>Skipped</td></tr>
+</tbody>
+<caption>Mac15,12 · Apple M3 · macOS 26.6.2 (25G83) · Playwright 1.66.0 · Headless browsers. The Chromium shell extension suite is included in the root count.</caption>
+</table></div>
+<p>The hardware checks required enabled WebGL and GPU compositing in the Chrome DevTools Protocol, an Apple GPU and a matching WebGL renderer string on the demo page. The test disabled software fallback. Safari WebDriver returned HTTP 500 because “Allow remote automation” was off. The setting was left unchanged. Playwright WebKit provides separate engine coverage.</p>
+<p>The fixtures exercise Draco geometry, EXT Meshopt geometry, ETC1S KTX2 textures and a combined scene with Meshopt body and seat, Draco interior and UASTC KTX2. Tests compare the authored hierarchy, matrices, geometry arrays, texture properties and every rendered pixel against stock r187 for the same encoding. The scene uses nested relative file paths. A caller plugin also observes deferred node creation.</p>
+<p>The animation suite adds a synthetic Meshopt motion binary with nonzero offsets. All three rig clips matched the original tracks, key times, values and interpolated samples. The tests cover no early transfer, one shared file, cancellation during decode, retry after HTTP 503 and an external fallback when no decoder is configured.</p>
+
+<h2 id="transfer">Which bytes move, and when</h2>
+<p>With all three codecs enabled, opening the vehicle transferred 9,112 model bytes. Mounting the interior added 2,059 model bytes and the Basis transcoder. Detaching, remounting and releasing each made zero model or decoder requests.</p>
+<div class="scroll" tabindex="0"><table class="numbers">
+<thead><tr><th scope="col">Fixture</th><th scope="col">Open<br>model</th><th scope="col">First load<br>model</th><th scope="col">Open<br>decoder</th><th scope="col">First load<br>decoder</th><th scope="col">Reload<br>model</th></tr></thead>
+<tbody>
+<tr><th scope="row">Draco</th><td>5,693</td><td>1,032</td><td>251,476</td><td>0</td><td>1,032</td></tr>
+<tr><th scope="row">Meshopt</th><td>7,467</td><td>1,160</td><td>0</td><td>0</td><td>1,160</td></tr>
+<tr><th scope="row">KTX2</th><td>6,437</td><td>2,197</td><td>0</td><td>585,462</td><td>2,197</td></tr>
+<tr><th scope="row">Combined</th><td>9,112</td><td>2,059</td><td>251,476</td><td>585,462</td><td>2,059</td></tr>
+</tbody>
+<caption>Chrome for Testing · Resource Timing transferSize in bytes, including the browser’s HTTP overhead estimate. Each fixture opened in a new context on loopback with no-store responses. Page and application bundle bytes are excluded.</caption>
+</table></div>
+<p>Meshopt ships inside the demo script. Draco initializes at open even in the combined file where its mesh is deferred. Basis first loads with the KTX2 texture. The app reuses both decoders on subsequent loads. For the combined case the two decoder downloads accounted for 836,938 bytes, far more than the model. These small synthetic assets establish request behavior. They cannot predict production compression ratios or frame latency.</p>
+<p>Each packed cycle loaded the branch, detached it, remounted the same object and released it. The next cycle required a fresh UUID. Renderer counts stayed at 2 geometries and 2 textures while mounted or detached, or 3 and 2 for the combined scene. All 400 hardware releases returned to 1 geometry and 1 texture and cleared the live node binding. These counters include renderer resources. GPU bytes and heap retention were outside this check.</p>
+
+<h2 id="review">Failures and fixes</h2>
+<p>Two independent Opus 5.5 workers started from <code>cd0fcd0</code>. The extension worker observed 20 failures in 30 tests on that base. The consumer worker checked the archive from a separate app. A fresh Opus 5.5 reviewer requested changes on <code>d755051</code>. The lead reproduced the findings, applied fixes and reran the suites on <code>ecd1400</code>. The review covered the earlier commit.</p>
+<ul>
+<li><strong>Compression support.</strong> Valid URI-less Meshopt placeholders were rejected. Draco could return disposed geometry after release. Failed KTX2 images could silently yield missing maps and escape disposal. The adapter now tracks actual compressed inputs and image bindings and rejects failed images before mounting.</li>
+<li><strong>Retry with a pending sibling.</strong> A decoder could reuse a failed input while an unrelated download held up cleanup. New browser tests keep the body request open and truncate a deferred buffer. Draco, KTX2 in a buffer view and Meshopt now fetch the input a second time and succeed before the body finishes.</li>
+<li><strong>Fallback and sharing.</strong> The loader accepts the Meshopt fallback marker on an optional raw motion file. The image cache follows r187’s URI or buffer view plus sampler identity. KTX2 textures clone before sampler assignment. Tests check duplicate image indices, shared decoded sources and four concurrent sessions with different wrap modes.</li>
+<li><strong>Demo.</strong> A completion message could appear one frame early. Actions now finish recording before the page signals readiness. The r187 Basis worker generates JS bindings dynamically. The demo confines the needed script permission to its built-in fixture page.</li>
+</ul>
+<h2>Why one pixel differed</h2>
+<p>Early hardware runs failed exact Draco comparison by one pixel. Both opaque meshes intersect. Three sorts by material ID, and asynchronous decode can change which material gets the lower ID. The control varied draw order on the same fully loaded scene in 24 fresh Chrome contexts.</p>
+<p>With default sorting, 11 of 16 stock renders drew Interior and Seat first. That changed pixel (145, 134) from RGBA (174, 132, 67, 255) to (177, 52, 52, 255). The other five stock renders and all eight lazy renders drew Body first. With authored scene order, all 48 captures shared one RGBA hash. The comparison fixture now draws both methods in scene order with a zero-pixel tolerance. The runtime leaves the application’s sorting policy alone. See the <a href="order.json">draw sequences and hashes</a>.</p>
+
+<h2>Package boundary</h2>
+<p>The 38,382-byte private archive contains 18 files, including TypeScript source, a 44,386-byte uncompressed ESM module, generated public declarations and a migration guide. Its runtime exports are <code>createOpen</code> and <code>SelectionError</code>. The application supplies a single copy of Three.js 0.187.0. The archive contains no Three.js runtime or decoder binaries.</p>
+<p>The external consumer checked installed files against the archive, compiled with strict NodeNext and bundler resolution, rejected 30 invalid uses in each mode, and exercised Bun and Node.js in four configurations. The guide’s decoder factory compiles in this check. The browser runs exercise the actual decoder setup. A separate v1 pack retained the original r129 files and excluded v2 and CI files.</p>
+<p>Archive SHA-256<br><code>5b1ca11f1e4f1ae8fe33563cd92939a77f0e06bb7253caa0955192697202d022</code></p>
+<h2>Assumptions and gaps</h2>
+<ul>
+<li>Scope is one external glTF scene with caller-configured decoders. The r187 adapter depends on parser internals, including Draco’s primitive decoder. Keep the exact peer pin until other releases pass this matrix.</li>
+<li>The validator found zero errors in 21 files. It reported two existing tangent warnings in banzi2 and four KTX2 format warnings across the new fixtures. Its extension coverage is incomplete. Separate checks decoded geometry against source triangles, verified file hashes, and rendered both KTX2 modes with seven mip levels.</li>
+<li>Skipped native Safari, other GPUs, GLB streaming, Meshopt filters, KHR Meshopt, missing decoder library downloads and long-term heap profiling. No new startup speed or frame-rate claim follows from these functional tests. Earlier performance and animation evidence remains unchanged.</li>
+<li>The Linux and macOS workflow is configured for Node.js 22 and Bun 1.3.14. These results are local on Node.js 26.5.0, Bun 1.3.14 and TypeScript 6.0.3. Hosted CI has not run. The clean consumer may need a registry connection for its dependencies.</li>
+<li>The manifest follows v1’s MIT metadata. There is no standalone license text in this checkout or the archive. Confirm rights, attribution and the package name before distributing it. Nothing was published or pushed.</li>
+</ul>
+<h2 id="run">Reproduce</h2>
+<p>From the repository root with Bun, Node.js and tar available, run the full automated check.</p>
+<pre>bun run test</pre>
+<p>The command installs locked dependencies and Chromium shell, then generates the private archive in <code>v2/output/</code>. Run <code>bun run dashboard</code> in <code>v2</code> and visit <code>/compression</code> for the demo, <code>/migration</code> for the guide and <code>/compression/report/index.html</code> for this report. The main dashboard may fetch pinned sample assets on its first run.</p>
+<details><summary>Additional local browser checks</summary>
+<p>Run these separately in <code>v2</code> after the root check. The hardware runners here use Chrome for Testing and the local Brave installation on macOS. The WebKit test uses Playwright’s WebKit build.</p>
+<pre>bun run playwright install chromium webkit
+bun benchmarks/compression/order.ts
+bun benchmarks/compression/verify.ts chrome
+bun benchmarks/compression/verify.ts brave
+bun benchmarks/compression/verify.ts webkit</pre>
+<p>Hardware checks stop if WebGL acceleration is unavailable. Each target writes a separate, timestamped directory in <code>output/stage4</code>. To regenerate the synthetic assets, run <code>bun tests/extensions/generate.ts</code>. Regeneration was byte-identical on this machine.</p>
+</details>
+<h2 id="evidence">Raw evidence</h2>
+<nav aria-label="Run files"><a href="summary.json">Summary</a><a href="checks.txt">Test logs</a><a href="archive.json">Archive inventory</a><a href="fixtures.json">Fixtures and validation</a><a href="order.json">Draw order</a></nav>
+<nav aria-label="Lifecycle and rendering"><a href="chrome.json">Chrome cycles</a><a href="brave.json">Brave cycles</a><a href="webkit.json">WebKit cycles</a><a href="software.json">Software cycles</a><a href="parity.json.gz" download>Parity and recovery records · gzip</a></nav>
+<p>Each cycle file includes the browser version, archive hash, action sequence, resource entries, current node UUID and renderer counts. In the compressed JSON, each <code>pngId</code> points to a PNG data URL in <code>images</code>. The bundle groups the 108 recorded snapshots and scenarios by browser. The test log also covers assertions without snapshots.</p>
+<p><small>Implementation references include the <a href="https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md">Khronos EXT_meshopt_compression specification</a>, the Three.js <a href="https://threejs.org/docs/pages/GLTFLoader.html">GLTFLoader</a> and <a href="https://threejs.org/docs/pages/KTX2Loader.html">KTX2Loader</a> documentation, and the pinned r187 source.</small></p>
+</main>
+</body>
+</html>

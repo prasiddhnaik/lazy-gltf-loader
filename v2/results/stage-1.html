@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazy GLTF Loader · Static selection experiment</title>
+<style>
+  :root { color-scheme: light dark; --ink:#182323; --muted:#526263; --line:#d6dede; --accent:#00665b; --bg:#fff; }
+  @media(prefers-color-scheme:dark){ :root{ --ink:#edf2f1; --muted:#b0bfbd; --line:#415150; --accent:#75d7bf; --bg:#161b1a } }
+  * { box-sizing:border-box }
+  body { margin: 3rem auto; max-width: 72rem; padding: 0 4%; font:16px/1.55 system-ui,sans-serif; color:var(--ink); background:var(--bg) }
+  h1 { font-size:clamp(1.7rem,4vw,2.55rem); line-height:1.15; margin:.5em 0 }
+  h2 { font-size:1.25rem; margin:2rem 0 .4rem }
+  p,li { max-width: 86ch; margin:.5rem 0 }
+  .meta, small, caption { color:var(--muted); font-size:.89rem }
+  .decision { border-left:4px solid var(--accent); padding-left:1rem; margin:1.2rem 0 }
+  code { font: .93em ui-monospace,monospace; overflow-wrap:anywhere }
+  .scroll { overflow-x:auto; margin:.7rem 0 }
+  table { border-collapse:collapse; width:100%; font-size:.88rem; font-variant-numeric:tabular-nums }
+  th,td { text-align:right; white-space:nowrap; padding:.48rem .65rem; border-bottom:1px solid var(--line) }
+  th:first-child,td:first-child,caption { text-align:left; padding-left:0 }
+  caption { margin-bottom:.45rem }
+  a, strong { color:var(--accent) }
+  h1,h2,p { text-wrap:pretty }
+  @media print { body{max-width:none;margin:0;padding:0;font-size:10pt} table{font-size:8pt} tr{break-inside:avoid} }
+</style>
+<body>
+<header>
+<p class="meta">Lazy GLTF Loader &nbsp; / &nbsp; Stages 0 and 1 &nbsp; / &nbsp; 15 December 2026</p>
+<h1>Loading optional scene branches</h1>
+</header>
+
+<p class="decision"><strong>Proceed to Stage 2 for lifecycle work and independent animation references.</strong>
+Both external assets deferred the optional files, reproduced the stock image and transforms, and kept resources stable. A failed request recovered in the same session. A 60 FPS release target remains unverified.</p>
+<p>Run <code>bun run test</code> from the repository root with Bun and Node.js installed. It installs locked development dependencies and Chromium Headless Shell, checks TypeScript, validates the assets, and runs the unit and browser suites. The v1 package entry points remain unchanged.</p>
+<h2>Measured results</h2>
+<p>Cold startup transfer fell by <strong>132,812 B (37.2%)</strong> for banzi2 and <strong>1,660 B (21.1%)</strong> for the vehicle. Loading the optional branch later consumed exactly the saved transfer in both cases. Fully warm navigations transferred zero asset bytes. On the tiny vehicle the single GLB still transferred fewer bytes than even the initial external selection.</p>
+<div class="scroll"><table>
+<caption>Ten runs per row. Times in ms show the median and full range. Transfers were constant within each row. The final two rows describe the superseded separate-parse prototype.</caption>
+<thead><tr><th>Asset and path</th><th>Cache</th><th>First frame</th><th>Activation</th><th>Longest frame gap</th><th>Gap &gt;16.7 ms</th><th>Start B</th><th>Switch B</th></tr></thead>
+<tbody>
+<tr><th scope="row">Banzi eager</th><td>cold</td><td><b>424.9</b> <small>(279.5–570.2)</small></td><td><b>46.5</b> <small>(40.3–158.8)</small></td><td><b>33.4</b> <small>(16.7–133.4)</small></td><td>7/10</td><td>356,797</td><td>0</td></tr>
+<tr><th scope="row">Banzi eager</th><td>warm</td><td><b>474.5</b> <small>(296.4–539.9)</small></td><td><b>42.3</b> <small>(29.5–57.3)</small></td><td><b>33.3</b> <small>(16.7–50.0)</small></td><td>6/10</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Banzi lazy</th><td>cold</td><td><b>391.1</b> <small>(315.0–501.3)</small></td><td><b>51.3</b> <small>(44.2–79.0)</small></td><td><b>33.3</b> <small>(16.7–50.0)</small></td><td>9/10</td><td>223,985</td><td>132,812</td></tr>
+<tr><th scope="row">Banzi lazy</th><td>warm</td><td><b>352.8</b> <small>(313.3–413.8)</small></td><td><b>56.0</b> <small>(39.9–120.4)</small></td><td><b>33.4</b> <small>(16.7–100.1)</small></td><td>9/10</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Vehicle eager</th><td>cold</td><td><b>108.3</b> <small>(89.0–144.2)</small></td><td><b>114.1</b> <small>(104.5–129.9)</small></td><td><b>83.3</b> <small>(83.2–116.7)</small></td><td>10/10</td><td>7,855</td><td>0</td></tr>
+<tr><th scope="row">Vehicle eager</th><td>warm</td><td><b>89.1</b> <small>(77.8–104.3)</small></td><td><b>114.5</b> <small>(111.3–125.7)</small></td><td><b>100.0</b> <small>(83.3–100.1)</small></td><td>10/10</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Vehicle lazy</th><td>cold</td><td><b>95.6</b> <small>(90.8–122.1)</small></td><td><b>115.4</b> <small>(110.8–118.4)</small></td><td><b>99.9</b> <small>(83.3–100.0)</small></td><td>10/10</td><td>6,195</td><td>1,660</td></tr>
+<tr><th scope="row">Vehicle lazy</th><td>warm</td><td><b>95.8</b> <small>(81.8–119.2)</small></td><td><b>117.1</b> <small>(86.2–128.5)</small></td><td><b>100.0</b> <small>(66.7–100.1)</small></td><td>10/10</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Vehicle GLB</th><td>cold</td><td><b>107.3</b> <small>(100.3–124.2)</small></td><td><b>119.4</b> <small>(104.8–273.5)</small></td><td><b>100.0</b> <small>(83.3–250.1)</small></td><td>10/10</td><td>4,776</td><td>0</td></tr>
+<tr><th scope="row">Vehicle GLB</th><td>warm</td><td><b>106.5</b> <small>(90.9–228.9)</small></td><td><b>127.8</b> <small>(116.5–189.7)</small></td><td><b>100.0</b> <small>(100.0–166.7)</small></td><td>10/10</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Banzi separate</th><td>cold</td><td><b>168.1</b> <small>(160.3–197.6)</small></td><td><b>39.9</b> <small>(38.1–41.8)</small></td><td><b>16.7</b> <small>(16.7–16.8)</small></td><td>2/10</td><td>223,985</td><td>132,812</td></tr>
+<tr><th scope="row">Banzi separate</th><td>warm</td><td><b>171.5</b> <small>(135.1–185.9)</small></td><td><b>42.8</b> <small>(37.5–48.4)</small></td><td><b>16.7</b> <small>(16.7–33.3)</small></td><td>2/10</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>First frame runs from opening the asset to the first rendered frame with the selected geometry and maps. Activation runs from selection through the rendered switch. A one-pixel readback waits for drawing. The longest frame gap is the largest interval between animation frame callbacks through three settling frames. A gap and the time to show a selection measure different things.</p>
+<p>The headless renderer used SwiftShader. Frame gaps above 16.7 ms occurred even on the eager path. These localhost samples include shader compilation, draw and synchronization costs. Timing alone does not establish a speedup on hardware.</p>
+<h2>Download and rendering checks</h2>
+<div class="scroll"><table>
+<caption>Counts refer to distinct resources in both selections after activation. Renderer counts include renderer-managed textures.</caption>
+<thead><tr><th>Case</th><th>Scene geometries</th><th>Scene textures</th><th>Renderer geometries</th><th>Renderer textures</th></tr></thead><tbody>
+<tr><th>Banzi eager</th><td>2</td><td>4</td><td>2</td><td>5</td></tr>
+<tr><th>Banzi separate</th><td>4</td><td>6</td><td>4</td><td>7</td></tr>
+<tr><th>Banzi lazy</th><td>2</td><td>4</td><td>2</td><td>5</td></tr>
+<tr><th>Banzi after image retry</th><td>2</td><td>4</td><td>2</td><td>5</td></tr>
+<tr><th>Vehicle eager</th><td>2</td><td>1</td><td>2</td><td>2</td></tr>
+<tr><th>Vehicle lazy</th><td>2</td><td>1</td><td>2</td><td>2</td></tr>
+</tbody></table></div>
+<ul>
+<li>The initial <code>FENDI_PAIZI</code> required all 67,908 bytes of <code>banzi2.bin</code>. Switching to <code>FENDI_PAIZI.001</code> requested only <code>lanse_banzi-1.jpg</code>.</li>
+<li>The vehicle opened with Body under a rotated, translated and scaled Vehicle. Activating Interior requested <code>interior.bin</code> and <code>interior.png</code> and mounted a single subtree including Seat under Vehicle.</li>
+<li>Both 256 × 256 render pairs had zero differing pixels at startup and activation. The harness also compared the authored hierarchy, materials and world matrices rounded to six decimals. Twenty further switches per fixture preserved object IDs, resources and pixels without new requests.</li>
+<li>With routing enabled only for faults, Chromium reported the first <code>interior.bin</code> failure. The initial attempt mounted nothing. Retry issued a second request, with one document and body request overall, and matched the stock image. The v1 r129 control rejected twice, made one binary request and mounted nothing.</li>
+<li>Stock r187 resolved a missing vehicle texture without its map. The experiment rejected before mounting and reloaded the image successfully. A separate failed blue JPEG test requested that image twice, the common assets once, and retained both live geometries.</li>
+<li>The 4,476-byte GLB transferred upfront. Cold file load took <b>3.1</b> <small>(2.7–9.8)</small> ms and parsing with decoding took <b>4.5</b> <small>(4.1–6.0)</small> ms. Warm values were <b>0.9</b> <small>(0.6–2.0)</small> and <b>1.6</b> <small>(1.4–2.2)</small> ms. Both geometries and the image were decoded initially. Renderer geometry and texture counts changed from 1 and 1 to 2 and 2 at activation. No GPU byte estimate was made.</li>
+</ul>
+<h2>Verification and failed controls</h2>
+<p><strong>35 unit tests, 12 browser tests and five benchmark cases passed.</strong> Both vehicle exports had zero validator errors or warnings. The original asset had zero errors, two tangent-space warnings and eight hints. Regenerating the vehicle reproduced its checked-in files.</p>
+<ul>
+<li>Base <code>fe625a9</code> was clean on main. The v1 Rollup build passed. The original test script intentionally exited 1. pnpm 11.6.0 rewrote its incompatible 5.3 lockfile during setup. Generated changes were restored. The original r129 demo rendered through all three controls, with 36 HTTP 200 responses and no browser errors.</li>
+<li>Both isolated implementations started at <code>73f3e07</code>. T3 confirmed Claude Opus 5.5 for both workers and the independent read-only review of <code>02519c7</code>. A process-specific fixture port initially broke the browser runner. It now passes the selected port to every worker.</li>
+<li>Separate parses repeated three common asset requests and doubled geometry. The separate experiment ran earlier under different system load, so its timing is diagnostic only. Its benchmark flagged zero transfer on those repeated URLs in an otherwise cold context. For those diagnostic rows only, each first URL was verified cold and repeated URLs were verified cache hits. The integrated run passed the original cache checks. Temporarily substituting eager loading failed both startup assertions as intended. The entry was restored. A clean archive of the final code also passed the root command and reproduced both negative-control failures.</li>
+<li>Review found duplication after a failed selection, missed image failures on points and lines, false failure after a material edit, and premature manager completion. Each was reproduced and corrected. The final full run used <code>c6de53d</code>. Review covered the preceding implementation, with regression tests verifying the fixes.</li>
+</ul>
+<h2>Assumptions and limits</h2>
+<p>The experimental entry <code>v2/src/experimental/index.ts</code> exposes <code>createOpen(configuredLoader)</code>. Single-scene static glTF with external resources is the target. Exact original names resolve to source indices. Unknown names reject with MISSING, duplicates with AMBIGUOUS and candidate IDs. Overlapping exclusions, skins and GLB selections reject. Animations are omitted. Dispose prevents future and late mounts. GPU release and cancellation belong to the next stage.</p>
+<p>The r187 adapter resolves deferred nodes on the original parser. Rejection replaces the parser on demand while session-local hooks preserve successful views, base textures and simple geometry. Generated Three.js names may differ after recovery. Use original IDs for later animation bindings. Plugins relying on a complete scene in <code>afterRoot</code> do not see later mounts.</p>
+<p>MacBook Air M3, 16 GB, macOS 26.6.2, Bun 1.3.14, Node 26.5.0, Playwright 1.66.0, Chromium Headless Shell 160.0.8195.19, WebGL via ANGLE SwiftShader. Three.js 0.187.0 for both modern paths and 0.129.0 for v1. Fixed order, one worker, same camera and lighting per asset, no throttling. Other local applications were running.</p>
+<p>For timing only, run <code>cd v2 &amp;&amp; bun run bench</code> after setup. Cold runs use a new browser context. Warm runs navigate the same page after priming. Each case excludes a pilot and prime. Passive Resource Timing transferSize counts asset responses including Chromium's header allowance, excluding the harness. The benchmark checks cache use without routing. Full per-run observations are saved locally under <code>v2/output/</code>.</p>
+<h2>Skipped checks</h2>
+<p>Safari, physical GPU timings, remote-network tests, split GLBs, compressed extensions, animation playback in v2, cancellation, release cycles, and package installation by consumers remain untested. No package or branch was published.</p>
+<p><a href="samples.csv">Individual runs</a> · <a href="checks.json">Requests, pixel hashes and counts</a> · <a href="assets.json">Asset SHA-256 and validation</a></p>
+</body></html>

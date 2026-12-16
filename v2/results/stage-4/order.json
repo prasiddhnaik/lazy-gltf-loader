@@ -1,0 +1,1078 @@
+{
+  "gpu": {
+    "devices": [
+      {
+        "vendorId": 4203,
+        "deviceId": 0,
+        "vendorString": "Google Inc. (Apple)",
+        "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Version 26.6.2 (Build 25G83))",
+        "driverVendor": "Apple",
+        "driverVersion": "26.6.2"
+      }
+    ],
+    "features": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "skia_graphite": "enabled_on",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    },
+    "version": "160.0.8195.19",
+    "args": [
+      "--mute-audio",
+      "--enable-gpu",
+      "--disable-software-rasterizer",
+      "--use-angle=metal"
+    ]
+  },
+  "trials": [
+    {
+      "i": 0,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 0,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Interior",
+        "Seat",
+        "Body"
+      ],
+      "sha256": "9d348f5b93db710cc396901c1cb8b179422729e91a9183925c7ee08a87e95cd8",
+      "different": 1,
+      "first": {
+        "x": 145,
+        "y": 134,
+        "scene": [
+          174,
+          132,
+          67,
+          255
+        ],
+        "actual": [
+          177,
+          52,
+          52,
+          255
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 1,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 1,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Interior",
+        "Seat",
+        "Body"
+      ],
+      "sha256": "9d348f5b93db710cc396901c1cb8b179422729e91a9183925c7ee08a87e95cd8",
+      "different": 1,
+      "first": {
+        "x": 145,
+        "y": 134,
+        "scene": [
+          174,
+          132,
+          67,
+          255
+        ],
+        "actual": [
+          177,
+          52,
+          52,
+          255
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 2,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 2,
+      "mode": "lazy",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 2,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 3,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 3,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 3,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 4,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 4,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Interior",
+        "Seat",
+        "Body"
+      ],
+      "sha256": "9d348f5b93db710cc396901c1cb8b179422729e91a9183925c7ee08a87e95cd8",
+      "different": 1,
+      "first": {
+        "x": 145,
+        "y": 134,
+        "scene": [
+          174,
+          132,
+          67,
+          255
+        ],
+        "actual": [
+          177,
+          52,
+          52,
+          255
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 5,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 5,
+      "mode": "lazy",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 5,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 6,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 6,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Interior",
+        "Seat",
+        "Body"
+      ],
+      "sha256": "9d348f5b93db710cc396901c1cb8b179422729e91a9183925c7ee08a87e95cd8",
+      "different": 1,
+      "first": {
+        "x": 145,
+        "y": 134,
+        "scene": [
+          174,
+          132,
+          67,
+          255
+        ],
+        "actual": [
+          177,
+          52,
+          52,
+          255
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 7,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 7,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Interior",
+        "Seat",
+        "Body"
+      ],
+      "sha256": "9d348f5b93db710cc396901c1cb8b179422729e91a9183925c7ee08a87e95cd8",
+      "different": 1,
+      "first": {
+        "x": 145,
+        "y": 134,
+        "scene": [
+          174,
+          132,
+          67,
+          255
+        ],
+        "actual": [
+          177,
+          52,
+          52,
+          255
+        ]
+      }
+    },
+    {
+      "i": 7,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 8,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 8,
+      "mode": "lazy",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 8,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 9,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 9,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Interior",
+        "Seat",
+        "Body"
+      ],
+      "sha256": "9d348f5b93db710cc396901c1cb8b179422729e91a9183925c7ee08a87e95cd8",
+      "different": 1,
+      "first": {
+        "x": 145,
+        "y": 134,
+        "scene": [
+          174,
+          132,
+          67,
+          255
+        ],
+        "actual": [
+          177,
+          52,
+          52,
+          255
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 10,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 10,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Interior",
+        "Seat",
+        "Body"
+      ],
+      "sha256": "9d348f5b93db710cc396901c1cb8b179422729e91a9183925c7ee08a87e95cd8",
+      "different": 1,
+      "first": {
+        "x": 145,
+        "y": 134,
+        "scene": [
+          174,
+          132,
+          67,
+          255
+        ],
+        "actual": [
+          177,
+          52,
+          52,
+          255
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 11,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 11,
+      "mode": "lazy",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 11,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 12,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 12,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 12,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 13,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 13,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Interior",
+        "Seat",
+        "Body"
+      ],
+      "sha256": "9d348f5b93db710cc396901c1cb8b179422729e91a9183925c7ee08a87e95cd8",
+      "different": 1,
+      "first": {
+        "x": 145,
+        "y": 134,
+        "scene": [
+          174,
+          132,
+          67,
+          255
+        ],
+        "actual": [
+          177,
+          52,
+          52,
+          255
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 14,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 14,
+      "mode": "lazy",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 14,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 15,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 15,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 15,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 16,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 16,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 16,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 17,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 17,
+      "mode": "lazy",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 17,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 18,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 18,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Interior",
+        "Seat",
+        "Body"
+      ],
+      "sha256": "9d348f5b93db710cc396901c1cb8b179422729e91a9183925c7ee08a87e95cd8",
+      "different": 1,
+      "first": {
+        "x": 145,
+        "y": 134,
+        "scene": [
+          174,
+          132,
+          67,
+          255
+        ],
+        "actual": [
+          177,
+          52,
+          52,
+          255
+        ]
+      }
+    },
+    {
+      "i": 18,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 19,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 19,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Interior",
+        "Seat",
+        "Body"
+      ],
+      "sha256": "9d348f5b93db710cc396901c1cb8b179422729e91a9183925c7ee08a87e95cd8",
+      "different": 1,
+      "first": {
+        "x": 145,
+        "y": 134,
+        "scene": [
+          174,
+          132,
+          67,
+          255
+        ],
+        "actual": [
+          177,
+          52,
+          52,
+          255
+        ]
+      }
+    },
+    {
+      "i": 19,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 20,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 20,
+      "mode": "lazy",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 20,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 21,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 21,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Interior",
+        "Seat",
+        "Body"
+      ],
+      "sha256": "9d348f5b93db710cc396901c1cb8b179422729e91a9183925c7ee08a87e95cd8",
+      "different": 1,
+      "first": {
+        "x": 145,
+        "y": 134,
+        "scene": [
+          174,
+          132,
+          67,
+          255
+        ],
+        "actual": [
+          177,
+          52,
+          52,
+          255
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 22,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 22,
+      "mode": "eager",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 22,
+      "mode": "eager",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 23,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 23,
+      "mode": "lazy",
+      "order": "default",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    },
+    {
+      "i": 23,
+      "mode": "lazy",
+      "order": "scene",
+      "draws": [
+        "Body",
+        "Interior",
+        "Seat"
+      ],
+      "sha256": "59ff5c33b41c5161b30247d6e4b50a6263553b4c5b28113d1a1c9cbfc76c52c1",
+      "different": 0
+    }
+  ]
+}

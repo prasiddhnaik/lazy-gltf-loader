@@ -1,0 +1,1289 @@
+Pre-fix Bun morph failure
+-------------------------
+bun test v1.3.14 (0d9b296a)
+
+tests/unit/failed-branch.test.ts:
+55 |     await session.loadClip('bend')
+56 |     const afterRelease = reads - before
+57 |     const released = dispose.mock.calls.length
+58 |     session.dispose()
+59 |     expect({ failures, afterFailures, afterRelease, extraGeometries: dispose.mock.calls.length - released })
+60 |       .toEqual({ failures: 20, afterFailures: 1, afterRelease: 1, extraGeometries: 0 })
+            ^
+error: expect(received).toEqual(expected)
+
+  {
+-   "afterFailures": 1,
+-   "afterRelease": 1,
+-   "extraGeometries": 0,
++   "afterFailures": 0,
++   "afterRelease": 0,
++   "extraGeometries": 20,
+    "failures": 20,
+  }
+
+- Expected  - 3
++ Received  + 3
+
+      at <anonymous> (v2/tests/unit/failed-branch.test.ts:60:8)
+(fail) failed morph subtrees neither accumulate geometry nor pin scene bytes [124.25ms]
+
+ 0 pass
+ 1 fail
+ 41 expect() calls
+Ran 1 test across 1 file. [333.00ms]
+
+Pre-fix Chromium pixel mismatch
+-------------------------------
+Running 5 tests using 1 worker
+
+  ✘  1 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after release (284ms)
+  ✘  2 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after abort (284ms)
+  ✘  3 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after partial (290ms)
+  ✘  4 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after switch (282ms)
+  ✓  5 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after texture (261ms)
+
+
+  1) tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after release ─────
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 4
+    + Received  + 4
+
+      Object {
+    -   "changed": 0,
+    -   "fresh": true,
+    +   "changed": 3799,
+    +   "fresh": false,
+        "late": false,
+    -   "newWidth": 64,
+    +   "newWidth": 0,
+        "oldWidth": 0,
+        "remaining": Object {
+          "geometries": 0,
+    -     "textures": 1,
+    +     "textures": 2,
+        },
+        "sharedTextureWidth": 64,
+      }
+
+      14 |     expect(result.colors).toBeGreaterThan(5)
+      15 |     expect(result.width).toBeGreaterThan(0)
+    > 16 |     expect(result).toMatchObject({ oldWidth:0, newWidth:result.width, fresh:true, changed:0,
+         |                    ^
+      17 |       late:false, sharedTextureWidth:result.width, remaining:result.baseline })
+      18 |   })
+      19 | }
+        at v2/tests/browser/overlap.spec.ts:16:20
+
+    Error Context: test-results/tests-browser-overlap-late-c2b82-closed-bitmap-after-release/error-context.md
+
+  2) tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after abort ───────
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 4
+    + Received  + 4
+
+      Object {
+    -   "changed": 0,
+    -   "fresh": true,
+    +   "changed": 3799,
+    +   "fresh": false,
+        "late": false,
+    -   "newWidth": 64,
+    +   "newWidth": 0,
+        "oldWidth": 0,
+        "remaining": Object {
+          "geometries": 0,
+    -     "textures": 1,
+    +     "textures": 2,
+        },
+        "sharedTextureWidth": 64,
+      }
+
+      14 |     expect(result.colors).toBeGreaterThan(5)
+      15 |     expect(result.width).toBeGreaterThan(0)
+    > 16 |     expect(result).toMatchObject({ oldWidth:0, newWidth:result.width, fresh:true, changed:0,
+         |                    ^
+      17 |       late:false, sharedTextureWidth:result.width, remaining:result.baseline })
+      18 |   })
+      19 | }
+        at v2/tests/browser/overlap.spec.ts:16:20
+
+    Error Context: test-results/tests-browser-overlap-late-a4e99-a-closed-bitmap-after-abort/error-context.md
+
+  3) tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after partial ─────
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 4
+    + Received  + 4
+
+      Object {
+    -   "changed": 0,
+    -   "fresh": true,
+    +   "changed": 3799,
+    +   "fresh": false,
+        "late": false,
+    -   "newWidth": 64,
+    +   "newWidth": 0,
+        "oldWidth": 0,
+        "remaining": Object {
+          "geometries": 0,
+    -     "textures": 1,
+    +     "textures": 2,
+        },
+        "sharedTextureWidth": 64,
+      }
+
+      14 |     expect(result.colors).toBeGreaterThan(5)
+      15 |     expect(result.width).toBeGreaterThan(0)
+    > 16 |     expect(result).toMatchObject({ oldWidth:0, newWidth:result.width, fresh:true, changed:0,
+         |                    ^
+      17 |       late:false, sharedTextureWidth:result.width, remaining:result.baseline })
+      18 |   })
+      19 | }
+        at v2/tests/browser/overlap.spec.ts:16:20
+
+    Error Context: test-results/tests-browser-overlap-late-a6edd-closed-bitmap-after-partial/error-context.md
+
+  4) tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after switch ──────
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 4
+    + Received  + 4
+
+      Object {
+    -   "changed": 0,
+    -   "fresh": true,
+    +   "changed": 3799,
+    +   "fresh": false,
+        "late": false,
+    -   "newWidth": 64,
+    +   "newWidth": 0,
+        "oldWidth": 0,
+        "remaining": Object {
+          "geometries": 0,
+    -     "textures": 1,
+    +     "textures": 2,
+        },
+        "sharedTextureWidth": 64,
+      }
+
+      14 |     expect(result.colors).toBeGreaterThan(5)
+      15 |     expect(result.width).toBeGreaterThan(0)
+    > 16 |     expect(result).toMatchObject({ oldWidth:0, newWidth:result.width, fresh:true, changed:0,
+         |                    ^
+      17 |       late:false, sharedTextureWidth:result.width, remaining:result.baseline })
+      18 |   })
+      19 | }
+        at v2/tests/browser/overlap.spec.ts:16:20
+
+    Error Context: test-results/tests-browser-overlap-late-6022f--closed-bitmap-after-switch/error-context.md
+
+  4 failed
+    tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after release ──────
+    tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after abort ────────
+    tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after partial ──────
+    tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after switch ───────
+  1 passed (2.9s)
+error: "playwright" exited with code 1
+
+Intermediate material regression failures
+-----------------------------------------
+Running 4 tests using 1 worker
+
+  ✘  1 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for instanced (99ms)
+  ✘  2 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for plugin (100ms)
+  ✘  3 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for skin (97ms)
+  ✘  4 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for lines (100ms)
+
+
+  1) tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for instanced ─
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "closed": 0,
+        "fresh": true,
+    -   "live": 64,
+    +   "live": 0,
+        "reloaded": 64,
+      }
+
+      27 |     await record('material-' + kind, result)
+      28 |     if (kind === 'instanced') expect(result.instanced).toBe(true)
+    > 29 |     expect(result).toMatchObject({live:64, closed:0, fresh:true, reloaded:64})
+         |                    ^
+      30 |   })
+      31 | }
+      32 |
+        at v2/tests/browser/overlap.spec.ts:29:20
+
+    Error Context: test-results/tests-browser-overlap-bitm-0b972-inal-material-for-instanced/error-context.md
+
+  2) tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for plugin ────
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "closed": 0,
+        "fresh": true,
+    -   "live": 64,
+    +   "live": 0,
+        "reloaded": 64,
+      }
+
+      27 |     await record('material-' + kind, result)
+      28 |     if (kind === 'instanced') expect(result.instanced).toBe(true)
+    > 29 |     expect(result).toMatchObject({live:64, closed:0, fresh:true, reloaded:64})
+         |                    ^
+      30 |   })
+      31 | }
+      32 |
+        at v2/tests/browser/overlap.spec.ts:29:20
+
+    Error Context: test-results/tests-browser-overlap-bitm-785bb-e-final-material-for-plugin/error-context.md
+
+  3) tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for skin ──────
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+        "closed": 0,
+    -   "fresh": true,
+    +   "fresh": false,
+        "live": 64,
+    -   "reloaded": 64,
+    +   "reloaded": 0,
+      }
+
+      27 |     await record('material-' + kind, result)
+      28 |     if (kind === 'instanced') expect(result.instanced).toBe(true)
+    > 29 |     expect(result).toMatchObject({live:64, closed:0, fresh:true, reloaded:64})
+         |                    ^
+      30 |   })
+      31 | }
+      32 |
+        at v2/tests/browser/overlap.spec.ts:29:20
+
+    Error Context: test-results/tests-browser-overlap-bitm-b61cb-the-final-material-for-skin/error-context.md
+
+  4) tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for lines ─────
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+        "closed": 0,
+    -   "fresh": true,
+    +   "fresh": false,
+        "live": 64,
+    -   "reloaded": 64,
+    +   "reloaded": 0,
+      }
+
+      27 |     await record('material-' + kind, result)
+      28 |     if (kind === 'instanced') expect(result.instanced).toBe(true)
+    > 29 |     expect(result).toMatchObject({live:64, closed:0, fresh:true, reloaded:64})
+         |                    ^
+      30 |   })
+      31 | }
+      32 |
+        at v2/tests/browser/overlap.spec.ts:29:20
+
+    Error Context: test-results/tests-browser-overlap-bitm-085de-he-final-material-for-lines/error-context.md
+
+  4 failed
+    tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for instanced ──
+    tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for plugin ─────
+    tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for skin ───────
+    tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for lines ──────
+error: "playwright" exited with code 1
+
+Intermediate late read failure
+------------------------------
+bun test v1.3.14 (0d9b296a)
+
+tests/unit/failed-branch.test.ts:
+(pass) failed morph subtrees neither accumulate geometry nor pin scene bytes [27.42ms]
+102 |     resume.resolve()
+103 |     await finished.promise
+104 |     expect(reads).toBe(1)
+105 |     await session.loadClip('bend')
+106 |     session.dispose()
+107 |     expect(reads).toBe(2)
+                        ^
+error: expect(received).toBe(expected)
+
+Expected: 2
+Received: 1
+
+      at <anonymous> (v2/tests/unit/failed-branch.test.ts:107:19)
+(fail) morph views requested after a sibling failure cannot repopulate the scene cache [4.40ms]
+
+ 1 pass
+ 1 fail
+ 45 expect() calls
+Ran 2 tests across 1 file. [70.00ms]
+
+Integrated test command
+-----------------------
+$ cd v2 && bun install --frozen-lockfile && bun run playwright install chromium --only-shell && bun run test
+bun install v1.3.14 (0d9b296a)
+
+Checked 38 installs across 65 packages (no changes) [25.00ms]
+$ bun run typecheck && bun tests/validate.mjs && bun run unit && bun run browser && bun run animation && bun test ./benchmarks/dashboard/tests/ ./benchmarks/investigation/ ./benchmarks/lab/conditions.test.ts && bun run lab:ui && bun run clips && bun run motion:ui
+$ tsc --noEmit
+/examples/banzi2/banzi2.gltf: 0 errors, 2 warnings
+/fixtures/vehicle/vehicle.gltf: 0 errors, 0 warnings
+/fixtures/vehicle/vehicle.glb: 0 errors, 0 warnings
+/animation/fixtures/khronos/Animation_Node_00.gltf: 0 errors, 0 warnings
+/animation/fixtures/khronos/Animation_Node_01.gltf: 0 errors, 0 warnings
+/animation/fixtures/khronos/Animation_Node_02.gltf: 0 errors, 0 warnings
+/animation/fixtures/khronos/Animation_Node_03.gltf: 0 errors, 0 warnings
+/animation/fixtures/khronos/Animation_Node_04.gltf: 0 errors, 0 warnings
+/animation/fixtures/khronos/Animation_Node_05.gltf: 0 errors, 0 warnings
+/animation/fixtures/synthetic/names.gltf: 0 errors, 0 warnings
+/animation/fixtures/synthetic/rig-separate.gltf: 0 errors, 0 warnings
+/animation/fixtures/synthetic/rig-shared.gltf: 0 errors, 0 warnings
+/clips/fixtures/branches.gltf: 0 errors, 0 warnings
+/clips/fixtures/names-mounted.gltf: 0 errors, 0 warnings
+/clips/fixtures/turns-encoded.gltf: 0 errors, 0 warnings
+/clips/fixtures/turns.gltf: 0 errors, 0 warnings
+/motion/fixtures/rig-split.gltf: 0 errors, 0 warnings
+$ bun test ./tests/unit/
+bun test v1.3.14 (0d9b296a)
+
+tests/unit/skins.test.ts:
+(pass) renewed parser uses the original live bones and shares a skin until its last owner releases it [9.97ms]
+(pass) cannot detach the only joint subtree of a live skinned mesh [0.52ms]
+(pass) a completed clip can supply the later mesh read without a second shared binary request [2.02ms]
+(pass) a batch never hands out a cached clip whose target left during a sibling build [1.61ms]
+(pass) releasing the last morph or skin owner drops the complete shared binary [2.34ms]
+
+tests/unit/entry.test.ts:
+(pass) shares geometry only within a session (fault = false) [4.39ms]
+(pass) shares geometry only within a session (fault = true) [3.76ms]
+
+tests/unit/failed-branch.test.ts:
+(pass) failed morph subtrees neither accumulate geometry nor pin scene bytes [11.72ms]
+(pass) morph views requested after a sibling failure cannot repopulate the scene cache [3.95ms]
+
+tests/unit/session.test.ts:
+(pass) detach retains the branch, release forgets its descendants and preserves caller assets [2.56ms]
+(pass) caller plugin material and texture survive release and final disposal [1.01ms]
+(pass) release during I/O cannot mount a late result or invalidate its replacement [0.95ms]
+(pass) lifecycle actions reject invalid roots and a pre-canceled wait cannot mount [0.63ms]
+(pass) an abandoned load leaves the manager ready without reporting a failed transfer [0.88ms]
+
+tests/unit/distribution.test.ts:
+(pass) performance report uses midpoint median and nearest-rank p95 without dropping outliers [0.84ms]
+(pass) recorded series  preserves 20 observations per configuration [14.38ms]
+(pass) recorded series slow/ preserves 20 observations per configuration [2.86ms]
+
+tests/unit/rig-retry.test.ts:
+(pass) live self-contained skeleton after failure [4.89ms]
+(pass) live self-contained skeleton after abort [2.57ms]
+(pass) releasing a rig while an unrelated branch is loading never reuses dead bones [3.40ms]
+(pass) one binary serves a concurrent mesh and clip even if the clip caller leaves [14.32ms]
+(pass) mixed skinned and ordinary instances of one mesh retain their own type [1.03ms]
+(pass) private motion fetch honors use-credentials on the loader [0.92ms]
+
+tests/unit/clips/lifetime.test.ts:
+(pass) selectors, order, duplicates and identity [2.97ms]
+(pass) bad selectors fail before any transfer [0.99ms]
+(pass) targets outside the live tree fail the whole batch before any transfer [2.88ms]
+(pass) unsupported extensions fail before any transfer [3.52ms]
+(pass) concurrent clips share one transfer, and the last owner drops it [3.86ms]
+(pass) a buffer the scene already requested is reused, retained and never aborted [0.85ms]
+(pass) one aborted caller leaves the shared load running [2.12ms]
+(pass) the last aborted caller cancels the download and leaves a clean retry [3.29ms]
+(pass) an abort before the load starts makes no request [0.55ms]
+(pass) release and dispose reject pending callers and cancel their downloads [4.05ms]
+(pass) a failed transfer fails its clips once and can be retried, even from the manager [3.66ms]
+(pass) a failed shared read is asked for again on retry [1.89ms]
+(pass) invalidation retires only clips that use a departing node [1.92ms]
+(pass) invalidation rejects an affected pending clip and spares the others [1.74ms]
+(pass) releasing from onClipBuilt or from the manager rejects instead of handing out a retired clip [1.05ms]
+(pass) private transport uses the loader URL modifier, headers and credentials [0.63ms]
+(pass) the URL modifier decides which file is fetched [0.66ms]
+(pass) aborting the manager cancels the transfer without poisoning a retry [3.03ms]
+(pass) releasing as the manager starts the load makes no request and retains nothing [7.23ms]
+
+tests/unit/clips/tracks.test.ts:
+(pass) every clip of banzi2.gltf matches stock r187 [3.83ms]
+(pass) every clip of rig-separate.gltf matches stock r187 [1.27ms]
+(pass) every clip of rig-shared.gltf matches stock r187 [0.77ms]
+(pass) every clip of Animation_Node_00.gltf matches stock r187 [0.71ms]
+(pass) every clip of Animation_Node_01.gltf matches stock r187 [0.49ms]
+(pass) every clip of Animation_Node_02.gltf matches stock r187 [0.39ms]
+(pass) every clip of Animation_Node_03.gltf matches stock r187 [0.47ms]
+(pass) every clip of Animation_Node_04.gltf matches stock r187 [0.42ms]
+(pass) every clip of Animation_Node_05.gltf matches stock r187 [0.45ms]
+(pass) a mixer drives joints and every primitive of a morph mesh [1.46ms]
+(pass) weights skip nested source nodes and application children [0.79ms]
+(pass) colliding names bind by source ID, and a channel without a target is ignored [0.80ms]
+(pass) accessor storage > strided and normalized [0.82ms]
+(pass) accessor storage > sparse over a view [2.64ms]
+(pass) accessor storage > sparse over zeros [0.59ms]
+(pass) accessor storage > tracks never alias the retained buffer [0.65ms]
+(pass) a child mesh under a single-primitive morph node stays unbound [0.59ms]
+
+tests/unit/resources/resources.test.ts:
+(pass) loading > concurrent calls share one read and one mount, then hit the cache silently [0.58ms]
+(pass) loading > branches load independently [0.14ms]
+(pass) loading > manager onLoad sees the mounted branch before callers resume [0.10ms]
+(pass) loading > onError can retry synchronously and a failure reaches every caller [0.16ms]
+(pass) loading > a start callback that throws rejects and permits retry [0.12ms]
+(pass) loading > a failed mount is undone, freed and retried with a fresh read [0.23ms]
+(pass) abort > rejects only its caller and keeps the shared read [0.12ms]
+(pass) abort > the last abort cancels and invalidates synchronously, then frees the late result [0.14ms]
+(pass) abort > an already aborted signal neither reads nor remounts [0.12ms]
+(pass) abort > aborting before the request starts performs no read [0.05ms]
+(pass) abort > aborting after completion leaves the branch loaded [0.07ms]
+(pass) abort > a read that honors abort settles without an unhandled rejection [0.21ms]
+(pass) races > an abandoned read cannot disturb its replacement, old first [0.34ms]
+(pass) races > an abandoned read cannot disturb its replacement, new first [0.10ms]
+(pass) races > a late failure cannot cancel the replacement [0.11ms]
+(pass) races > a late result identical to the live root is ignored [0.09ms]
+(pass) races > a release waits for a pending branch that may adopt the same cached resource [0.14ms]
+(pass) races > waiting resources are freed when the pending branch fails [0.11ms]
+(pass) races > waiting resources are freed when the pending branch is released [0.05ms]
+(pass) races > an uncancellable abandoned read does not hold back other releases [0.12ms]
+(pass) races > release inside onLoad rejects callers still in flight [0.10ms]
+(pass) races > detach inside onLoad rejects callers still in flight [0.04ms]
+(pass) races > dispose inside onLoad rejects callers still in flight [0.04ms]
+(pass) races > release during mount leaves nothing mounted [0.15ms]
+(pass) races > dispose during mount leaves nothing mounted [0.06ms]
+(pass) races > callbacks that reload during release start a request that stays valid [0.14ms]
+(pass) races > an abort listener that reloads starts a request that stays valid [0.10ms]
+(pass) ownership > frees each distinct resource once, after its last owner [0.15ms]
+(pass) ownership > the initial scene keeps shared resources until disposal [0.09ms]
+(pass) ownership > records material arrays and every texture slot, including uniforms [0.22ms]
+(pass) ownership > frees the loaded originals, never application replacements [0.16ms]
+(pass) ownership > never closes images [0.07ms]
+(pass) ownership > a resource returned again after it was freed is owned and freed again [0.08ms]
+(pass) detach > keeps resources and remounts the same root without a read or manager event [0.10ms]
+(pass) detach > respects a root the application moved and remounts one it removed [0.06ms]
+(pass) detach > cancels a pending load [0.08ms]
+(pass) detach > a failed remount stays detached, cached and retryable [0.09ms]
+(pass) release and dispose > release is idempotent, works while detached and allows a fresh load [0.09ms]
+(pass) release and dispose > dispose rejects pending and new work, frees once and leaves the graph intact [0.27ms]
+(pass) release and dispose > 50 cycles keep one copy alive and free everything exactly once [2.68ms]
+
+tests/unit/static/static.test.ts:
+(pass) open > loads only resources used by the initial scene and preserves relative URLs [2.40ms]
+(pass) open > matches a normal load after nested and out-of-order mounts [1.53ms]
+(pass) open > inserts deferred scene roots in authored order [0.65ms]
+(pass) open > returns live nodes that share one mesh [0.61ms]
+(pass) open > keeps application objects and custom loader plugins [1.17ms]
+(pass) open > honors loader path and resourcePath [0.73ms]
+(pass) open > reports manager completion once per operation [0.65ms]
+(pass) selection > MISSING exclusion [ "Nope" ] reports [] before resources load [0.18ms]
+(pass) selection > MISSING exclusion [ "Orphan" ] reports [] before resources load [0.14ms]
+(pass) selection > MISSING exclusion [ "Body" ] reports [] before resources load [0.13ms]
+(pass) selection > MISSING exclusion [ "Interior001" ] reports [] before resources load [0.14ms]
+(pass) selection > AMBIGUOUS exclusion [ "Twin" ] reports [ 6, 7 ] before resources load [0.15ms]
+(pass) selection > UNSUPPORTED exclusion [ "Seat", "Vehicle" ] reports [ 0, 5 ] before resources load [0.12ms]
+(pass) selection > loadNode selects exact source names and leaves a failed selection side-effect free [0.69ms]
+(pass) selection > rejects several scenes [0.18ms]
+(pass) selection > rejects no scene [0.18ms]
+(pass) selection > rejects a skinned node [0.14ms]
+(pass) selection > rejects a cycle [0.14ms]
+(pass) selection > rejects a shared child [0.13ms]
+(pass) selection > rejects a dangling child [0.12ms]
+(pass) selection > rejects an embedded buffer [0.11ms]
+(pass) selection > rejects a pivot without its first child [0.13ms]
+(pass) requests > missing image rejects primitive mode 0 and permits retry [1.66ms]
+(pass) requests > missing image rejects primitive mode 1 and permits retry [2.33ms]
+(pass) requests > a live material edited by the application is not a failed download [0.69ms]
+(pass) requests > concurrent calls share one parse and one mount [1.73ms]
+(pass) requests > concurrent siblings keep authored order when the later one finishes first [0.67ms]
+(pass) requests > rejects every caller on a failed interior.bin, then retries [0.86ms]
+(pass) requests > rejects every caller on a failed interior.png, then retries [3.05ms]
+(pass) requests > reopens after a failed open [0.78ms]
+(pass) requests > disposal rejects late and new work without mounting [1.69ms]
+(pass) requests > disposal is per session [1.03ms]
+(pass) banzi2 source defers the blue paddle texture [1.54ms]
+
+ 132 pass
+ 0 fail
+ 2467 expect() calls
+Ran 132 tests across 10 files. [247.00ms]
+$ playwright test tests/browser
+
+Running 29 tests using 1 worker
+
+  ✓   1 tests/browser/bindings.spec.ts:12:3 › source IDs survive detach and rebind on release for Arm_1 (290ms)
+  ✓   2 tests/browser/bindings.spec.ts:12:3 › source IDs survive detach and rebind on release for FENDI_PAIZI.001 (359ms)
+  ✓   3 tests/browser/eager.spec.ts:13:1 › eager vehicle fixtures are valid glTF (15ms)
+  ✓   4 tests/browser/eager.spec.ts:22:3 › eager banzi eager renders, activates and keeps its resources (1.2s)
+  ✓   5 tests/browser/eager.spec.ts:22:3 › eager vehicle eager renders, activates and keeps its resources (1.1s)
+  ✓   6 tests/browser/eager.spec.ts:22:3 › eager vehicle glb renders, activates and keeps its resources (1.0s)
+  ✓   7 tests/browser/eager.spec.ts:45:1 › eager vehicle glb equals the external glTF (736ms)
+  ✓   8 tests/browser/faults.spec.ts:11:1 › lazy session recovers after interior.bin fails once (735ms)
+  ✓   9 tests/browser/faults.spec.ts:39:1 › retrying the blue variant reuses the live geometry and common maps (430ms)
+  ✓  10 tests/browser/faults.spec.ts:73:1 › v1 outcome after interior.bin fails once (77ms)
+  ✓  11 tests/browser/faults.spec.ts:95:3 › eager missing texture observation (401ms)
+  ✓  12 tests/browser/faults.spec.ts:95:3 › lazy missing texture observation (404ms)
+  ✓  13 tests/browser/lazy.spec.ts:10:3 › lazy banzi matches the stock control (2.1s)
+  ✓  14 tests/browser/lazy.spec.ts:10:3 › lazy vehicle matches the stock control (2.0s)
+  ✓  15 tests/browser/lifecycle.spec.ts:7:3 › vehicle releases and reloads 50 times without renderer growth (1.9s)
+  ✓  16 tests/browser/lifecycle.spec.ts:7:3 › banzi releases and reloads 50 times without renderer growth (2.1s)
+  ✓  17 tests/browser/lifecycle.spec.ts:69:1 › one canceled caller leaves the in-flight binary usable by another (149ms)
+  ✓  18 tests/browser/lifecycle.spec.ts:93:1 › closes only the released bitmap and keeps the shared image readable (227ms)
+  ✓  19 tests/browser/lifecycle.spec.ts:117:1 › a bitmap held by the application cache survives release and disposal (144ms)
+  ✓  20 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after release (208ms)
+  ✓  21 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after abort (195ms)
+  ✓  22 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after partial (206ms)
+  ✓  23 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after switch (203ms)
+  ✓  24 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after texture (193ms)
+  ✓  25 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for instanced (58ms)
+  ✓  26 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for plugin (64ms)
+  ✓  27 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for skin (60ms)
+  ✓  28 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for lines (58ms)
+  ✓  29 tests/browser/pending.spec.ts:6:1 › rapid selection changes abandon pending mounts and share one final download (929ms)
+
+  29 passed (18.3s)
+$ playwright test tests/animation
+
+Running 45 tests using 1 worker
+
+  ✓   1 tests/animation/controls.spec.ts:28:1 › linear rotation reaches 90 degrees halfway through a 180 degree turn (2ms)
+  ✓   2 tests/animation/controls.spec.ts:37:3 › control banzi2 an1 rejects drop (109ms)
+  ✓   3 tests/animation/controls.spec.ts:37:3 › control banzi2 an1 rejects duplicate (94ms)
+  ✓   4 tests/animation/controls.spec.ts:37:3 › control banzi2 an1 rejects loop (96ms)
+  ✓   5 tests/animation/controls.spec.ts:37:3 › control banzi2 an1 rejects late (92ms)
+  ✓   6 tests/animation/controls.spec.ts:37:3 › control banzi2 an1_FENDI_PAIZI.001 rejects retarget (90ms)
+  ✓   7 tests/animation/controls.spec.ts:37:3 › control Animation_Node_00 linear translation rejects late (68ms)
+  ✓   8 tests/animation/controls.spec.ts:37:3 › control Animation_Node_01 linear rotation rejects late (70ms)
+  ✓   9 tests/animation/controls.spec.ts:37:3 › control Animation_Node_02 linear scale rejects late (69ms)
+  ✓  10 tests/animation/controls.spec.ts:37:3 › control Animation_Node_03 step translation rejects linear (68ms)
+  ✓  11 tests/animation/controls.spec.ts:37:3 › control Animation_Node_04 cubic translation rejects linear (68ms)
+  ✓  12 tests/animation/controls.spec.ts:37:3 › control Animation_Node_05 cubic rotation rejects linear (69ms)
+  ✓  13 tests/animation/controls.spec.ts:37:3 › control names duplicates rejects authoredName (64ms)
+  ✓  14 tests/animation/controls.spec.ts:37:3 › control rig-shared bend rejects bones (69ms)
+  ✓  15 tests/animation/controls.spec.ts:37:3 › control rig-shared smile rejects drop (69ms)
+  ✓  16 tests/animation/controls.spec.ts:37:3 › control rig-shared wave rejects linear (71ms)
+  ✓  17 tests/animation/controls.spec.ts:37:3 › control rig-separate wave rejects loop (73ms)
+  ✓  18 tests/animation/controls.spec.ts:49:1 › keys and midpoints alone cannot see cubic rotation in Animation_Node_05 (75ms)
+  ✓  19 tests/animation/controls.spec.ts:67:1 › comparison accepts half of each tolerance and rejects double (1ms)
+  ✓  20 tests/animation/controls.spec.ts:83:1 › comparison rejects structural errors, NaN and empty references (3ms)
+  ✓  21 tests/animation/reference.spec.ts:7:3 › reference banzi2 an1 (154ms)
+  ✓  22 tests/animation/reference.spec.ts:7:3 › reference banzi2 an1_FENDI_PAIZI.000 (162ms)
+  ✓  23 tests/animation/reference.spec.ts:7:3 › reference banzi2 an1_FENDI_PAIZI.001 (157ms)
+  ✓  24 tests/animation/reference.spec.ts:7:3 › reference Animation_Node_00 linear translation (122ms)
+  ✓  25 tests/animation/reference.spec.ts:7:3 › reference Animation_Node_01 linear rotation (123ms)
+  ✓  26 tests/animation/reference.spec.ts:7:3 › reference Animation_Node_02 linear scale (126ms)
+  ✓  27 tests/animation/reference.spec.ts:7:3 › reference Animation_Node_03 step translation (122ms)
+  ✓  28 tests/animation/reference.spec.ts:7:3 › reference Animation_Node_04 cubic translation (124ms)
+  ✓  29 tests/animation/reference.spec.ts:7:3 › reference Animation_Node_05 cubic rotation (127ms)
+  ✓  30 tests/animation/reference.spec.ts:7:3 › reference names duplicates (128ms)
+  ✓  31 tests/animation/reference.spec.ts:7:3 › reference names targetless (117ms)
+  ✓  32 tests/animation/reference.spec.ts:7:3 › reference names outside (119ms)
+  ✓  33 tests/animation/reference.spec.ts:7:3 › reference rig-shared bend (129ms)
+  ✓  34 tests/animation/reference.spec.ts:7:3 › reference rig-shared smile (125ms)
+  ✓  35 tests/animation/reference.spec.ts:7:3 › reference rig-shared wave (134ms)
+  ✓  36 tests/animation/reference.spec.ts:7:3 › reference rig-separate bend (140ms)
+  ✓  37 tests/animation/reference.spec.ts:7:3 › reference rig-separate smile (143ms)
+  ✓  38 tests/animation/reference.spec.ts:7:3 › reference rig-separate wave (178ms)
+  ✓  39 tests/animation/reference.spec.ts:38:1 › banzi2 clips cover 0 to 2.25 seconds on the authored variants (118ms)
+  ✓  40 tests/animation/reference.spec.ts:53:1 › colliding names and missing targets keep to original IDs (76ms)
+  ✓  41 tests/animation/reference.spec.ts:78:1 › stock misplaces motion when a generated name collides, source IDs do not (71ms)
+  ✓  42 tests/animation/reference.spec.ts:90:1 › two meshes share one animated skeleton and storage does not change poses (96ms)
+  ✓  43 tests/animation/transfer.spec.ts:24:3 › transfer rig-separate (126ms)
+  ✓  44 tests/animation/transfer.spec.ts:24:3 › transfer rig-shared (132ms)
+  ✓  45 tests/animation/transfer.spec.ts:24:3 › transfer banzi2 (180ms)
+
+  45 passed (5.1s)
+bun test v1.3.14 (0d9b296a)
+
+benchmarks/dashboard/tests/unit.test.ts:
+(pass) summaries use the middle pair and nearest-rank p95 [0.43ms]
+(pass) formatting and change never invent a ratio [1.39ms]
+(pass) grouping keeps separators inside values apart [0.14ms]
+(pass) incomplete samples are refused [0.21ms]
+(pass) loaders are offered only for inputs they can run [0.10ms]
+(pass) CSV keeps raw fields, quotes text and defuses formulas [0.34ms]
+(pass) paths normalize without hiding a parent folder [0.06ms]
+(pass) a folder resolves sidecars and lists usable parts [2.01ms]
+(pass) missing, remote and ambiguous sidecars are explained [0.32ms]
+(pass) loose, encoded and parent-folder sidecars resolve [0.10ms]
+(pass) parts need a unique name and a mesh, and cycles end [0.07ms]
+(pass) broken files are refused by name [0.73ms]
+(pass) a GLB runs alone and can be half of a pair [0.58ms]
+(pass) every object URL is revoked once, and files are shared [0.59ms]
+(pass) input files use their folder path when there is one [0.12ms]
+(pass) unsupported uploads explain their limits before a trial starts [0.29ms]
+
+benchmarks/investigation/stats.test.ts:
+(pass) median and nearest-rank p95 [0.08ms]
+(pass) the bootstrap is repeatable and brackets the median [35.38ms]
+(pass) concurrent intervals count once and are clipped [0.30ms]
+(pass) twenty rounds pair the modes, alternate their order and move through the positions [1.41ms]
+(pass) critical phases add up and overlapping work stays separate [0.72ms]
+
+benchmarks/lab/conditions.test.ts:
+(pass) load monitor returns bounded system-wide busy core count [51.99ms]
+
+ 22 pass
+ 0 fail
+ 341 expect() calls
+Ran 22 tests across 3 files. [121.00ms]
+$ playwright test -c benchmarks/dashboard/tests/playwright.config.ts
+
+Running 14 tests using 1 worker
+
+  ✓   1 benchmarks/dashboard/tests/ui.check.ts:30:1 › runs every loader serially, rotates the order and keeps the final poses (1.7s)
+  ✓   2 benchmarks/dashboard/tests/ui.check.ts:59:1 › reports a failed loader and still runs the others (942ms)
+  ✓   3 benchmarks/dashboard/tests/ui.check.ts:69:1 › stops after the current run and locks the setup meanwhile (912ms)
+  ✓   4 benchmarks/dashboard/tests/ui.check.ts:79:1 › a single GLB offers stock only (210ms)
+  ✓   5 benchmarks/dashboard/tests/ui.check.ts:87:1 › runs uploaded files with sidecars, a chosen part and a manual pair (556ms)
+  ✓   6 benchmarks/dashboard/tests/ui.check.ts:125:1 › takes a dropped folder-style list and a manual pair alone (306ms)
+  ✓   7 benchmarks/dashboard/tests/ui.check.ts:142:1 › a folder offers a choice between its models (83ms)
+  ✓   8 benchmarks/dashboard/tests/ui.check.ts:150:1 › filters, summarizes and exports recorded runs (175ms)
+  ✓   9 benchmarks/dashboard/tests/ui.check.ts:168:1 › says so when the server has nothing to give (102ms)
+  ✓  10 benchmarks/dashboard/tests/ui.check.ts:180:1 › frame strips answer to the keyboard (413ms)
+  ✓  11 benchmarks/dashboard/tests/ui.check.ts:191:44 › fits 320px without sideways scrolling (413ms)
+  ✓  12 benchmarks/dashboard/tests/ui.check.ts:191:44 › fits 390px without sideways scrolling (417ms)
+  ✓  13 benchmarks/dashboard/tests/ui.check.ts:191:44 › fits 768px without sideways scrolling (412ms)
+  ✓  14 benchmarks/dashboard/tests/ui.check.ts:191:44 › fits 1280px without sideways scrolling (414ms)
+
+  14 passed (7.5s)
+$ playwright test tests/clips
+
+Running 65 tests using 1 worker
+
+  ✓   1 tests/clips/branches.spec.ts:16:3 › clips follow banzi2 second board through detach, remount, release and reload (314ms)
+  ✓   2 tests/clips/branches.spec.ts:16:3 › clips follow morph weights through detach, remount, release and reload (179ms)
+  ✓   3 tests/clips/branches.spec.ts:16:3 › clips follow repeated names through detach, remount, release and reload (190ms)
+  ✓   4 tests/clips/branches.spec.ts:16:3 › clips follow colliding name through detach, remount, release and reload (148ms)
+  ✓   5 tests/clips/branches.spec.ts:53:3 › a deferred skinned mesh joins the live skeleton with shared storage (175ms)
+  ✓   6 tests/clips/branches.spec.ts:53:3 › a deferred skinned mesh joins the live skeleton with separate storage (173ms)
+  ✓   7 tests/clips/branches.spec.ts:71:1 › an application mixer binds the reloaded node and a retired clip moves nothing live (61ms)
+  ✓   8 tests/clips/branches.spec.ts:114:3 › detach retires a pending clip for that branch only (231ms)
+  ✓   9 tests/clips/branches.spec.ts:114:3 › release retires a pending clip for that branch only (229ms)
+  ✓  10 tests/clips/branches.spec.ts:138:1 › dispose retires pending and finished clips for good (163ms)
+  ✓  11 tests/clips/controls.spec.ts:12:1 › 18 cases hold 444 sample times, 6 of them on the clip without a live target (3ms)
+  ✓  12 tests/clips/controls.spec.ts:21:1 › the mounted twin of names.gltf differs only by its scene roots (0ms)
+  ✓  13 tests/clips/controls.spec.ts:31:3 › stock plays turns as the source file dictates (59ms)
+  ✓  14 tests/clips/controls.spec.ts:31:3 › stock plays turns-encoded as the source file dictates (62ms)
+  ✓  15 tests/clips/controls.spec.ts:31:3 › stock plays names-mounted as the source file dictates (68ms)
+  ✓  16 tests/clips/controls.spec.ts:31:3 › stock plays branches as the source file dictates (87ms)
+  ✓  17 tests/clips/controls.spec.ts:40:1 › half turns follow the sphere and shared names expose wrong targets (174ms)
+  ✓  18 tests/clips/controls.spec.ts:56:1 › the document walk finds live nodes with and without a branch (62ms)
+  ✓  19 tests/clips/controls.spec.ts:68:1 › a correct clip passes on the candidate scene and a misdirected one fails (133ms)
+  ✓  20 tests/clips/controls.spec.ts:78:1 › a cached file still counts as a request (60ms)
+  ✓  21 tests/clips/controls.spec.ts:86:3 › one refused connection reaches the page, then the file loads (66ms)
+  ✓  22 tests/clips/controls.spec.ts:86:3 › one body cut short reaches the page, then the file loads (87ms)
+  ✓  23 tests/clips/controls.spec.ts:86:3 › one server error reaches the page, then the file loads (60ms)
+  ✓  24 tests/clips/playback.spec.ts:10:3 › candidate banzi2 an1 (144ms)
+  ✓  25 tests/clips/playback.spec.ts:10:3 › candidate banzi2 an1_FENDI_PAIZI.000 (145ms)
+  ✓  26 tests/clips/playback.spec.ts:10:3 › candidate banzi2 an1_FENDI_PAIZI.001 (144ms)
+  ✓  27 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_00 linear translation (127ms)
+  ✓  28 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_01 linear rotation (124ms)
+  ✓  29 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_02 linear scale (124ms)
+  ✓  30 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_03 step translation (124ms)
+  ✓  31 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_04 cubic translation (127ms)
+  ✓  32 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_05 cubic rotation (125ms)
+  ✓  33 tests/clips/playback.spec.ts:10:3 › candidate names duplicates (121ms)
+  ✓  34 tests/clips/playback.spec.ts:10:3 › candidate names targetless (121ms)
+  ✓  35 tests/clips/playback.spec.ts:10:3 › candidate names outside (153ms)
+  ✓  36 tests/clips/playback.spec.ts:10:3 › candidate rig-shared bend (130ms)
+  ✓  37 tests/clips/playback.spec.ts:10:3 › candidate rig-shared smile (127ms)
+  ✓  38 tests/clips/playback.spec.ts:10:3 › candidate rig-shared wave (131ms)
+  ✓  39 tests/clips/playback.spec.ts:10:3 › candidate rig-separate bend (131ms)
+  ✓  40 tests/clips/playback.spec.ts:10:3 › candidate rig-separate smile (133ms)
+  ✓  41 tests/clips/playback.spec.ts:10:3 › candidate rig-separate wave (138ms)
+  ✓  42 tests/clips/playback.spec.ts:30:3 › candidate plays every turns clip (142ms)
+  ✓  43 tests/clips/playback.spec.ts:30:3 › candidate plays every turns-encoded clip (132ms)
+  ✓  44 tests/clips/playback.spec.ts:30:3 › candidate plays every branches clip (188ms)
+  ✓  45 tests/clips/playback.spec.ts:46:1 › candidate keeps a colliding name on its own node where stock does not (124ms)
+  ✓  46 tests/clips/playback.spec.ts:56:1 › a channel without a target is skipped, one with a missing target is refused (131ms)
+  ✓  47 tests/clips/playback.spec.ts:69:1 › a target that is not in the document is never bound (73ms)
+  ✓  48 tests/clips/requests.spec.ts:9:1 › separate keyframes transfer once, on demand, until the last owner lets go (142ms)
+  ✓  49 tests/clips/requests.spec.ts:34:3 › rig-shared clips reuse the buffer the scene already has (161ms)
+  ✓  50 tests/clips/requests.spec.ts:34:3 › banzi2 clips reuse the buffer the scene already has (238ms)
+  ✓  51 tests/clips/requests.spec.ts:51:1 › each buffer lives as long as some clip needs it (71ms)
+  ✓  52 tests/clips/requests.spec.ts:67:1 › concurrent callers share one clip, one build and one transfer (147ms)
+  ✓  53 tests/clips/requests.spec.ts:86:1 › one aborted caller leaves the shared work to the others (157ms)
+  ✓  54 tests/clips/requests.spec.ts:109:1 › a fully aborted clip leaves nothing behind and loads later (147ms)
+  ✓  55 tests/clips/requests.spec.ts:125:1 › releasing a pending clip rejects its callers and spares its neighbour (156ms)
+  ✓  56 tests/clips/requests.spec.ts:142:3 › a clip recovers in the same session after one refused connection (160ms)
+  ✓  57 tests/clips/requests.spec.ts:142:3 › a clip recovers in the same session after one body cut short (184ms)
+  ✓  58 tests/clips/requests.spec.ts:142:3 › a clip recovers in the same session after one server error (158ms)
+  ✓  59 tests/clips/requests.spec.ts:173:3 › 100 load and release cycles with separate storage hold nothing (225ms)
+  ✓  60 tests/clips/requests.spec.ts:173:3 › 100 load and release cycles with shared storage hold nothing (207ms)
+  ✓  61 tests/clips/selection.spec.ts:5:1 › names keep their order and an unnamed clip uses its index (67ms)
+  ✓  62 tests/clips/selection.spec.ts:13:1 › loadClips defaults to every clip and keeps caller order and repeats (70ms)
+  ✓  63 tests/clips/selection.spec.ts:23:1 › unknown and repeated names are refused before any transfer (76ms)
+  ✓  64 tests/clips/selection.spec.ts:34:1 › a clip for an unloaded branch is refused before any transfer (73ms)
+  ✓  65 tests/clips/selection.spec.ts:48:1 › releaseClip accepts either selector and gives up one clip (74ms)
+
+  65 passed (9.0s)
+$ bun benchmarks/motion/ui.ts
+Playback, pose pixels, scrub, release, responsive layout, all models, exports and local files passed. ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)
+
+Brave browser and clip regression suite
+---------------------------------------
+Running 94 tests using 1 worker
+
+  ✓   1 tests/browser/bindings.spec.ts:12:3 › source IDs survive detach and rebind on release for Arm_1 (295ms)
+  ✓   2 tests/browser/bindings.spec.ts:12:3 › source IDs survive detach and rebind on release for FENDI_PAIZI.001 (478ms)
+  ✓   3 tests/browser/eager.spec.ts:13:1 › eager vehicle fixtures are valid glTF (14ms)
+  ✓   4 tests/browser/eager.spec.ts:22:3 › eager banzi eager renders, activates and keeps its resources (1.0s)
+  ✓   5 tests/browser/eager.spec.ts:22:3 › eager vehicle eager renders, activates and keeps its resources (965ms)
+  ✓   6 tests/browser/eager.spec.ts:22:3 › eager vehicle glb renders, activates and keeps its resources (956ms)
+  ✓   7 tests/browser/eager.spec.ts:45:1 › eager vehicle glb equals the external glTF (528ms)
+  ✓   8 tests/browser/faults.spec.ts:11:1 › lazy session recovers after interior.bin fails once (749ms)
+  ✓   9 tests/browser/faults.spec.ts:39:1 › retrying the blue variant reuses the live geometry and common maps (422ms)
+  ✓  10 tests/browser/faults.spec.ts:73:1 › v1 outcome after interior.bin fails once (178ms)
+  ✓  11 tests/browser/faults.spec.ts:95:3 › eager missing texture observation (448ms)
+  ✓  12 tests/browser/faults.spec.ts:95:3 › lazy missing texture observation (351ms)
+  ✓  13 tests/browser/lazy.spec.ts:10:3 › lazy banzi matches the stock control (2.0s)
+  ✓  14 tests/browser/lazy.spec.ts:10:3 › lazy vehicle matches the stock control (1.9s)
+  ✓  15 tests/browser/lifecycle.spec.ts:7:3 › vehicle releases and reloads 50 times without renderer growth (1.9s)
+  ✓  16 tests/browser/lifecycle.spec.ts:7:3 › banzi releases and reloads 50 times without renderer growth (1.9s)
+  ✓  17 tests/browser/lifecycle.spec.ts:69:1 › one canceled caller leaves the in-flight binary usable by another (223ms)
+  ✓  18 tests/browser/lifecycle.spec.ts:93:1 › closes only the released bitmap and keeps the shared image readable (272ms)
+  ✓  19 tests/browser/lifecycle.spec.ts:117:1 › a bitmap held by the application cache survives release and disposal (221ms)
+  ✓  20 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after release (483ms)
+  ✓  21 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after abort (202ms)
+  ✓  22 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after partial (202ms)
+  ✓  23 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after switch (195ms)
+  ✓  24 tests/browser/overlap.spec.ts:6:3 › late mesh cannot return a closed bitmap after texture (189ms)
+  ✓  25 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for instanced (182ms)
+  ✓  26 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for plugin (246ms)
+  ✓  27 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for skin (198ms)
+  ✓  28 tests/browser/overlap.spec.ts:22:3 › bitmap lifetime follows the final material for lines (166ms)
+  ✓  29 tests/browser/pending.spec.ts:6:1 › rapid selection changes abandon pending mounts and share one final download (983ms)
+  ✓  30 tests/clips/branches.spec.ts:16:3 › clips follow banzi2 second board through detach, remount, release and reload (460ms)
+  ✓  31 tests/clips/branches.spec.ts:16:3 › clips follow morph weights through detach, remount, release and reload (326ms)
+  ✓  32 tests/clips/branches.spec.ts:16:3 › clips follow repeated names through detach, remount, release and reload (332ms)
+  ✓  33 tests/clips/branches.spec.ts:16:3 › clips follow colliding name through detach, remount, release and reload (274ms)
+  ✓  34 tests/clips/branches.spec.ts:53:3 › a deferred skinned mesh joins the live skeleton with shared storage (328ms)
+  ✓  35 tests/clips/branches.spec.ts:53:3 › a deferred skinned mesh joins the live skeleton with separate storage (486ms)
+  ✓  36 tests/clips/branches.spec.ts:71:1 › an application mixer binds the reloaded node and a retired clip moves nothing live (166ms)
+  ✓  37 tests/clips/branches.spec.ts:114:3 › detach retires a pending clip for that branch only (389ms)
+  ✓  38 tests/clips/branches.spec.ts:114:3 › release retires a pending clip for that branch only (423ms)
+  ✓  39 tests/clips/branches.spec.ts:138:1 › dispose retires pending and finished clips for good (267ms)
+  ✓  40 tests/clips/controls.spec.ts:12:1 › 18 cases hold 444 sample times, 6 of them on the clip without a live target (6ms)
+  ✓  41 tests/clips/controls.spec.ts:21:1 › the mounted twin of names.gltf differs only by its scene roots (1ms)
+  ✓  42 tests/clips/controls.spec.ts:31:3 › stock plays turns as the source file dictates (195ms)
+  ✓  43 tests/clips/controls.spec.ts:31:3 › stock plays turns-encoded as the source file dictates (153ms)
+  ✓  44 tests/clips/controls.spec.ts:31:3 › stock plays names-mounted as the source file dictates (144ms)
+  ✓  45 tests/clips/controls.spec.ts:31:3 › stock plays branches as the source file dictates (196ms)
+  ✓  46 tests/clips/controls.spec.ts:40:1 › half turns follow the sphere and shared names expose wrong targets (295ms)
+  ✓  47 tests/clips/controls.spec.ts:56:1 › the document walk finds live nodes with and without a branch (141ms)
+  ✓  48 tests/clips/controls.spec.ts:68:1 › a correct clip passes on the candidate scene and a misdirected one fails (244ms)
+  ✓  49 tests/clips/controls.spec.ts:78:1 › a cached file still counts as a request (137ms)
+  ✓  50 tests/clips/controls.spec.ts:86:3 › one refused connection reaches the page, then the file loads (139ms)
+  ✓  51 tests/clips/controls.spec.ts:86:3 › one body cut short reaches the page, then the file loads (157ms)
+  ✓  52 tests/clips/controls.spec.ts:86:3 › one server error reaches the page, then the file loads (149ms)
+  ✓  53 tests/clips/playback.spec.ts:10:3 › candidate banzi2 an1 (226ms)
+  ✓  54 tests/clips/playback.spec.ts:10:3 › candidate banzi2 an1_FENDI_PAIZI.000 (232ms)
+  ✓  55 tests/clips/playback.spec.ts:10:3 › candidate banzi2 an1_FENDI_PAIZI.001 (229ms)
+  ✓  56 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_00 linear translation (196ms)
+  ✓  57 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_01 linear rotation (199ms)
+  ✓  58 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_02 linear scale (197ms)
+  ✓  59 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_03 step translation (209ms)
+  ✓  60 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_04 cubic translation (211ms)
+  ✓  61 tests/clips/playback.spec.ts:10:3 › candidate Animation_Node_05 cubic rotation (203ms)
+  ✓  62 tests/clips/playback.spec.ts:10:3 › candidate names duplicates (199ms)
+  ✓  63 tests/clips/playback.spec.ts:10:3 › candidate names targetless (202ms)
+  ✓  64 tests/clips/playback.spec.ts:10:3 › candidate names outside (252ms)
+  ✓  65 tests/clips/playback.spec.ts:10:3 › candidate rig-shared bend (208ms)
+  ✓  66 tests/clips/playback.spec.ts:10:3 › candidate rig-shared smile (217ms)
+  ✓  67 tests/clips/playback.spec.ts:10:3 › candidate rig-shared wave (216ms)
+  ✓  68 tests/clips/playback.spec.ts:10:3 › candidate rig-separate bend (230ms)
+  ✓  69 tests/clips/playback.spec.ts:10:3 › candidate rig-separate smile (220ms)
+  ✓  70 tests/clips/playback.spec.ts:10:3 › candidate rig-separate wave (227ms)
+  ✓  71 tests/clips/playback.spec.ts:30:3 › candidate plays every turns clip (203ms)
+  ✓  72 tests/clips/playback.spec.ts:30:3 › candidate plays every turns-encoded clip (212ms)
+  ✓  73 tests/clips/playback.spec.ts:30:3 › candidate plays every branches clip (320ms)
+  ✓  74 tests/clips/playback.spec.ts:46:1 › candidate keeps a colliding name on its own node where stock does not (212ms)
+  ✓  75 tests/clips/playback.spec.ts:56:1 › a channel without a target is skipped, one with a missing target is refused (217ms)
+  ✓  76 tests/clips/playback.spec.ts:69:1 › a target that is not in the document is never bound (138ms)
+  ✓  77 tests/clips/requests.spec.ts:9:1 › separate keyframes transfer once, on demand, until the last owner lets go (245ms)
+  ✓  78 tests/clips/requests.spec.ts:34:3 › rig-shared clips reuse the buffer the scene already has (306ms)
+  ✓  79 tests/clips/requests.spec.ts:34:3 › banzi2 clips reuse the buffer the scene already has (358ms)
+  ✓  80 tests/clips/requests.spec.ts:51:1 › each buffer lives as long as some clip needs it (144ms)
+  ✓  81 tests/clips/requests.spec.ts:67:1 › concurrent callers share one clip, one build and one transfer (244ms)
+  ✓  82 tests/clips/requests.spec.ts:86:1 › one aborted caller leaves the shared work to the others (238ms)
+  ✓  83 tests/clips/requests.spec.ts:109:1 › a fully aborted clip leaves nothing behind and loads later (207ms)
+  ✓  84 tests/clips/requests.spec.ts:125:1 › releasing a pending clip rejects its callers and spares its neighbour (227ms)
+  ✓  85 tests/clips/requests.spec.ts:142:3 › a clip recovers in the same session after one refused connection (226ms)
+  ✓  86 tests/clips/requests.spec.ts:142:3 › a clip recovers in the same session after one body cut short (252ms)
+  ✓  87 tests/clips/requests.spec.ts:142:3 › a clip recovers in the same session after one server error (229ms)
+  ✓  88 tests/clips/requests.spec.ts:173:3 › 100 load and release cycles with separate storage hold nothing (318ms)
+  ✓  89 tests/clips/requests.spec.ts:173:3 › 100 load and release cycles with shared storage hold nothing (285ms)
+  ✓  90 tests/clips/selection.spec.ts:5:1 › names keep their order and an unnamed clip uses its index (132ms)
+  ✓  91 tests/clips/selection.spec.ts:13:1 › loadClips defaults to every clip and keeps caller order and repeats (137ms)
+  ✓  92 tests/clips/selection.spec.ts:23:1 › unknown and repeated names are refused before any transfer (151ms)
+  ✓  93 tests/clips/selection.spec.ts:34:1 › a clip for an unloaded branch is refused before any transfer (150ms)
+  ✓  94 tests/clips/selection.spec.ts:48:1 › releaseClip accepts either selector and gives up one clip (143ms)
+
+  94 passed (34.0s)
+
+Playwright WebKit functional check
+----------------------------------
+$ bun run validation:prepare && bun benchmarks/validation/run.ts --webkit
+$ bun benchmarks/validation/prepare.mjs
+Fox/Fox 3 clips, 0 errors, 0 warnings
+Fox/split 3 clips, 0 errors, 0 warnings
+Fox/library 96 clips, 0 errors, 0 warnings
+BrainStem/BrainStem 1 clips, 0 errors, 1 warnings
+Writing output/webkit-1797443354915
+fox stock uncontrolled Apple GPU 3761032969 3613666115 1
+fox lazy uncontrolled Apple GPU 3761032969 3613666115 1
+individual lazy uncontrolled Apple GPU 3761032969 3613666115 2
+individual stock uncontrolled Apple GPU 3761032969 3613666115 4
+library stock uncontrolled Apple GPU 3761032969 3613666115 97
+library lazy uncontrolled Apple GPU 3761032969 3613666115 2
+robot lazy uncontrolled Apple GPU 3422606255 1009614361 1
+robot stock uncontrolled Apple GPU 3422606255 1009614361 1
+Completed round 1
+Crowd stock Apple GPU 8 0
+Crowd lazy Apple GPU 8 0
+
+Long retention run and fault probes
+-----------------------------------
+$ bun run validation:prepare && bun benchmarks/motion/memory.ts --long
+$ bun benchmarks/validation/prepare.mjs
+Fox/Fox 3 clips, 0 errors, 0 warnings
+Fox/split 3 clips, 0 errors, 0 warnings
+Fox/library 96 clips, 0 errors, 0 warnings
+BrainStem/BrainStem 1 clips, 0 errors, 1 warnings
+100 4325156 {
+  clip: {
+    sampled: 100,
+    live: 0,
+  },
+  track: {
+    sampled: 300,
+    live: 0,
+  },
+  keyframes: {
+    sampled: 300,
+    live: 0,
+  },
+  root: {
+    sampled: 100,
+    live: 0,
+  },
+  mesh: {
+    sampled: 200,
+    live: 0,
+  },
+  material: {
+    sampled: 200,
+    live: 0,
+  },
+  geometry: {
+    sampled: 200,
+    live: 0,
+  },
+}
+300 4779160 {
+  clip: {
+    sampled: 100,
+    live: 0,
+  },
+  track: {
+    sampled: 300,
+    live: 0,
+  },
+  keyframes: {
+    sampled: 300,
+    live: 0,
+  },
+  root: {
+    sampled: 100,
+    live: 0,
+  },
+  mesh: {
+    sampled: 200,
+    live: 0,
+  },
+  material: {
+    sampled: 200,
+    live: 0,
+  },
+  geometry: {
+    sampled: 200,
+    live: 0,
+  },
+}
+500 4830016 {
+  clip: {
+    sampled: 100,
+    live: 0,
+  },
+  track: {
+    sampled: 300,
+    live: 0,
+  },
+  keyframes: {
+    sampled: 300,
+    live: 0,
+  },
+  root: {
+    sampled: 100,
+    live: 0,
+  },
+  mesh: {
+    sampled: 200,
+    live: 0,
+  },
+  material: {
+    sampled: 200,
+    live: 0,
+  },
+  geometry: {
+    sampled: 200,
+    live: 0,
+  },
+}
+1000 5171652 {
+  clip: {
+    sampled: 100,
+    live: 0,
+  },
+  track: {
+    sampled: 300,
+    live: 0,
+  },
+  keyframes: {
+    sampled: 300,
+    live: 0,
+  },
+  root: {
+    sampled: 100,
+    live: 0,
+  },
+  mesh: {
+    sampled: 200,
+    live: 0,
+  },
+  material: {
+    sampled: 200,
+    live: 0,
+  },
+  geometry: {
+    sampled: 200,
+    live: 0,
+  },
+}
+1500 5178140 {
+  clip: {
+    sampled: 100,
+    live: 0,
+  },
+  track: {
+    sampled: 300,
+    live: 0,
+  },
+  keyframes: {
+    sampled: 300,
+    live: 0,
+  },
+  root: {
+    sampled: 100,
+    live: 0,
+  },
+  mesh: {
+    sampled: 200,
+    live: 0,
+  },
+  material: {
+    sampled: 200,
+    live: 0,
+  },
+  geometry: {
+    sampled: 200,
+    live: 0,
+  },
+}
+2000 5198444 {
+  clip: {
+    sampled: 100,
+    live: 0,
+  },
+  track: {
+    sampled: 300,
+    live: 0,
+  },
+  keyframes: {
+    sampled: 300,
+    live: 0,
+  },
+  root: {
+    sampled: 100,
+    live: 0,
+  },
+  mesh: {
+    sampled: 200,
+    live: 0,
+  },
+  material: {
+    sampled: 200,
+    live: 0,
+  },
+  geometry: {
+    sampled: 200,
+    live: 0,
+  },
+}
+output/retention-1797442976256.json
+Failed and abandoned {
+  count: 20,
+  closed: 20,
+  refsByKind: {
+    "fail.mesh": {
+      sampled: 10,
+      live: 0,
+    },
+    "fail.skeleton": {
+      sampled: 10,
+      live: 0,
+    },
+    "fail.geometry": {
+      sampled: 10,
+      live: 0,
+    },
+    "fail.material": {
+      sampled: 10,
+      live: 0,
+    },
+    "fail.texture": {
+      sampled: 10,
+      live: 0,
+    },
+    "fail.bitmap": {
+      sampled: 10,
+      live: 0,
+    },
+    "retry.mesh": {
+      sampled: 20,
+      live: 0,
+    },
+    "retry.skeleton": {
+      sampled: 20,
+      live: 0,
+    },
+    "retry.geometry": {
+      sampled: 20,
+      live: 0,
+    },
+    "retry.material": {
+      sampled: 20,
+      live: 0,
+    },
+    "retry.texture": {
+      sampled: 20,
+      live: 0,
+    },
+    "retry.bitmap": {
+      sampled: 20,
+      live: 0,
+    },
+    "abort.mesh": {
+      sampled: 10,
+      live: 0,
+    },
+    "abort.skeleton": {
+      sampled: 10,
+      live: 0,
+    },
+    "abort.geometry": {
+      sampled: 10,
+      live: 0,
+    },
+    "abort.material": {
+      sampled: 10,
+      live: 0,
+    },
+    "abort.texture": {
+      sampled: 10,
+      live: 0,
+    },
+    "abort.bitmap": {
+      sampled: 10,
+      live: 0,
+    },
+  },
+}
+Failed and abandoned {
+  count: 100,
+  closed: 100,
+  refsByKind: {
+    "fail.mesh": {
+      sampled: 50,
+      live: 0,
+    },
+    "fail.skeleton": {
+      sampled: 50,
+      live: 0,
+    },
+    "fail.geometry": {
+      sampled: 50,
+      live: 0,
+    },
+    "fail.material": {
+      sampled: 50,
+      live: 0,
+    },
+    "fail.texture": {
+      sampled: 50,
+      live: 0,
+    },
+    "fail.bitmap": {
+      sampled: 50,
+      live: 0,
+    },
+    "retry.mesh": {
+      sampled: 100,
+      live: 0,
+    },
+    "retry.skeleton": {
+      sampled: 100,
+      live: 0,
+    },
+    "retry.geometry": {
+      sampled: 100,
+      live: 0,
+    },
+    "retry.material": {
+      sampled: 100,
+      live: 0,
+    },
+    "retry.texture": {
+      sampled: 100,
+      live: 0,
+    },
+    "retry.bitmap": {
+      sampled: 100,
+      live: 0,
+    },
+    "abort.mesh": {
+      sampled: 50,
+      live: 0,
+    },
+    "abort.skeleton": {
+      sampled: 50,
+      live: 0,
+    },
+    "abort.geometry": {
+      sampled: 50,
+      live: 0,
+    },
+    "abort.material": {
+      sampled: 50,
+      live: 0,
+    },
+    "abort.texture": {
+      sampled: 50,
+      live: 0,
+    },
+    "abort.bitmap": {
+      sampled: 50,
+      live: 0,
+    },
+  },
+}
+
+Rig timing run
+--------------
+$ bun run validation:prepare && bun benchmarks/validation/run.ts
+$ bun benchmarks/validation/prepare.mjs
+Fox/Fox 3 clips, 0 errors, 0 warnings
+Fox/split 3 clips, 0 errors, 0 warnings
+Fox/library 96 clips, 0 errors, 0 warnings
+BrainStem/BrainStem 1 clips, 0 errors, 1 warnings
+Writing output/rigs-1797442976979
+Completed round 1
+Completed round 2
+Completed round 3
+Completed round 4
+Completed round 5
+Completed round 6
+Completed round 7
+Completed round 8
+Completed round 9
+Completed round 10
+Completed round 11
+Completed round 12
+Completed round 13
+Completed round 14
+Completed round 15
+Completed round 16
+Completed round 17
+Completed round 18
+Completed round 19
+Completed round 20
+Crowd stock ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version) 8 0
+Crowd lazy ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version) 8 0
+
+Stage 2.5 and motion controls
+-----------------------------
+$ bun benchmarks/motion/run.ts
+output/motion-1797443146874 158.0.8127.108 ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Version 26.6.2 (Build 25G83)) {
+  before: 640816,
+  after: 650914,
+}
+Completed round 1 2026-12-16T17:46:02.170Z
+Completed round 2 2026-12-16T17:46:16.638Z
+Completed round 3 2026-12-16T17:46:29.497Z
+Completed round 4 2026-12-16T17:46:43.284Z
+Completed round 5 2026-12-16T17:46:51.831Z
+Completed round 6 2026-12-16T17:47:00.415Z
+Completed round 7 2026-12-16T17:47:09.006Z
+Completed round 8 2026-12-16T17:47:17.734Z
+Completed round 9 2026-12-16T17:47:26.280Z
+Completed round 10 2026-12-16T17:47:34.878Z
+Completed round 11 2026-12-16T17:47:43.443Z
+Completed round 12 2026-12-16T17:47:52.099Z
+Completed round 13 2026-12-16T17:48:02.746Z
+Completed round 14 2026-12-16T17:48:11.374Z
+Completed round 15 2026-12-16T17:48:19.823Z
+Completed round 16 2026-12-16T17:48:28.301Z
+Completed round 17 2026-12-16T17:48:36.864Z
+Completed round 18 2026-12-16T17:48:46.643Z
+Completed round 19 2026-12-16T17:48:54.904Z
+Completed round 20 2026-12-16T17:49:06.207Z
+Passed 100 release and rebind cycles
+
+Live dashboard
+--------------
+$ bun run validation:prepare && bun benchmarks/validation/ui.ts
+$ bun benchmarks/validation/prepare.mjs
+Fox/Fox 3 clips, 0 errors, 0 warnings
+Fox/split 3 clips, 0 errors, 0 warnings
+Fox/library 96 clips, 0 errors, 0 warnings
+BrainStem/BrainStem 1 clips, 0 errors, 1 warnings
+158.0.8127.108 ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Version 26.6.2 (Build 25G83))
+fox scrubbed pose -600468565 matches, export and recorded measurements verified
+individual scrubbed pose -600468565 matches, export and recorded measurements verified
+library scrubbed pose 1644755362 matches, export and recorded measurements verified
+robot scrubbed pose -1552460723 matches, export and recorded measurements verified
+Layout, report and local links passed
+
+Motion controls on hardware
+---------------------------
+$ bun benchmarks/motion/ui.ts --hardware
+Playback, pose pixels, scrub, release, responsive layout, all models, exports and local files passed. ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)

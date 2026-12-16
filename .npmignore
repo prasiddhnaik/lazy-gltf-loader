@@ -5,3 +5,5 @@ docs
 demo.gif
 rollup.config.js
 pnpm-lock.yaml
+v2/
+.github/

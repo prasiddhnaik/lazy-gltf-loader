@@ -1,0 +1,250 @@
+/* Colour means one thing on this page: which loader a mark belongs to.
+   The three series colours were checked for colour-blind separation and
+   contrast against --surface in both themes. Controls stay neutral. */
+:root {
+  color-scheme: light dark;
+  --plane: light-dark(#edf1ef, #0e1110);
+  --surface: light-dark(#fbfcfb, #171b1a);
+  --sunken: light-dark(#e3e9e6, #101413);
+  --ink: light-dark(#16201d, #e9eeec);
+  --muted: light-dark(#55625d, #9aa7a2);
+  --line: light-dark(#d5ddd9, #2b3230);
+  --edge: light-dark(#84918c, #6f7c77);
+  --bad: light-dark(#a8201a, #ff9a90);
+  --stock: light-dark(#c9582b, #e8703f);
+  --lazy: light-dark(#3567d6, #5b93f5);
+  --split: light-dark(#0a9e83, #1fb191);
+  --gutter: 13.5rem;
+  --pad: 1rem;
+}
+
+*, ::before, ::after { box-sizing: border-box }
+[hidden] { display: none !important }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+body {
+  margin: 0 auto;
+  max-width: 84rem;
+  padding: 2.5rem clamp(1rem, 3vw, 2.5rem) 3rem;
+  background: var(--plane);
+  color: var(--ink);
+  font: 400 .9375rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1, h2, h3, p, dl, dd { margin: 0 }
+h1 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); font-weight: 680; line-height: 1.1; letter-spacing: -.025em; text-wrap: balance }
+h2 { font-size: 1.375rem; font-weight: 650; line-height: 1.25; letter-spacing: -.012em }
+h3 { font-size: 1rem; font-weight: 620 }
+h3 span { color: var(--muted); font-weight: 400 }
+a { color: inherit; text-underline-offset: .2em }
+code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace }
+small { font-size: .8125rem; color: var(--muted) }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip:focus { position: fixed; top: .75rem; left: .75rem; z-index: 2; padding: .5rem .75rem; background: var(--ink); color: var(--surface) }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+
+.top { display: grid; grid-template-columns: 1fr auto; gap: .5rem 2rem; align-items: end }
+.top h1 { grid-column: 1 / -1 }
+.top p { max-width: 62ch; color: var(--muted); font-size: 1.0625rem; text-wrap: pretty }
+.top nav { display: flex; flex-wrap: wrap; gap: 1.25rem; white-space: nowrap }
+.top nav a { padding: .25rem 0 }
+section[aria-labelledby] { margin-top: 3rem; scroll-margin-top: 1rem }
+#live { margin-top: 2.5rem }
+.head { margin-bottom: 1.25rem }
+.head p, .note, .key, footer p, .own-part > p:not(.state) { max-width: 72ch; color: var(--muted); text-wrap: pretty }
+.row { display: flex; flex-wrap: wrap; gap: .5rem }
+.after { display: grid; gap: 1rem; margin-top: 1rem }
+footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .875rem }
+.notice { margin: 0 0 1.25rem; padding: .75rem 1rem; border: 1px solid var(--bad); border-radius: 6px; background: var(--surface) }
+.failed { color: var(--bad) }
+.empty { padding: 2rem var(--pad); border-radius: 8px; background: var(--surface); color: var(--muted) }
+.empty.failed { color: var(--bad) }
+
+/* Controls */
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0 }
+.field { display: grid; gap: .25rem; font-size: .875rem; font-weight: 560; min-width: 0 }
+.field small { font-weight: 400 }
+.grow { flex: 1 1 16rem }
+input, select, button, .button {
+  min-height: 2.5rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.25;
+}
+input, select { width: 100%; padding: .4375rem .625rem; text-overflow: ellipsis }
+input[type=number] { width: 7rem }
+input[type=file] { padding: .3125rem; font-size: .875rem }
+input[type=checkbox] { flex: none; width: 1.125rem; height: 1.125rem; min-height: 0; margin: 0; accent-color: var(--ink) }
+button, .button { display: inline-flex; align-items: center; padding: .4375rem .875rem; font-weight: 560; cursor: pointer }
+button:hover:enabled, .button:hover { border-color: var(--ink) }
+button:active:enabled { background: var(--sunken) }
+.primary { border-color: var(--ink); background: var(--ink); color: var(--surface) }
+.primary:hover:enabled { background: color-mix(in oklab, var(--ink) 86%, var(--surface)) }
+:disabled, fieldset:disabled :is(.button, select, input) { cursor: not-allowed }
+button:disabled, select:disabled, input:disabled, fieldset:disabled .button { border-color: var(--line); color: var(--muted) }
+button:disabled { background: none }
+/* The native file input stays focusable inside its styled label. */
+.button { position: relative }
+.button:focus-within { outline: 2px solid var(--ink); outline-offset: 2px }
+.button input { position: absolute; inset: 0; opacity: 0; min-height: 0; cursor: inherit }
+.check { display: flex; gap: .5rem; align-items: center; font-size: .875rem }
+
+#setup { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-bottom: 1rem }
+#controls { display: flex; flex: 1 1 20rem; flex-wrap: wrap; gap: .75rem; align-items: end }
+#run, #stop { min-width: 11.5rem; justify-content: center }
+
+.own { margin-bottom: 1rem; padding: 1.25rem; border-radius: 8px; background: var(--surface) }
+.own > fieldset { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem 2.5rem }
+.own-part { display: grid; gap: .75rem; align-content: start; min-width: 0 }
+.own-part .button { align-self: start }
+.own-part > button { justify-self: start }
+.drop { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; justify-content: space-between; padding: 1rem; border: 1px dashed var(--edge); border-radius: 6px; background: var(--plane) }
+.drop.over { border-style: solid; border-color: var(--ink); background: var(--sunken) }
+.state { font-size: .875rem; overflow-wrap: anywhere }
+.state:empty { display: none }
+
+/* The bays and the comparison share columns, so every number sits under its loader. */
+.sheet { border-radius: 8px; background: var(--surface); overflow: clip }
+.bays { display: grid; grid-template-columns: var(--gutter) 1fr }
+.bay-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 0 }
+.readout { display: flex; flex-direction: column; gap: 1rem; justify-content: space-between; padding: var(--pad); font-size: .875rem }
+#status { font-weight: 560; font-size: .9375rem }
+#gpu { display: grid; gap: .625rem }
+dt { color: var(--muted); font-size: .8125rem }
+dd { overflow-wrap: anywhere }
+.bay { display: flex; flex-direction: column; min-width: 0; padding: var(--pad); border-left: 1px solid var(--line) }
+.bay h3 label { display: flex; gap: .5rem; align-items: center; min-height: 1.75rem; cursor: pointer }
+.bay .reason { margin: .125rem 0 .75rem; color: var(--muted); font-size: .8125rem }
+.stage { display: grid; place-items: center; margin-top: auto; aspect-ratio: 4 / 3; border-radius: 4px; background: var(--sunken); overflow: hidden }
+/* The engine may set a fixed pixel size on its canvas. */
+.stage canvas { display: block; width: 100% !important; height: 100% !important }
+.stage p { max-height: 100%; padding: .75rem; overflow: auto; color: var(--muted); font-size: .8125rem; text-align: center; overflow-wrap: anywhere }
+.stage p.failed { color: var(--bad) }
+.stage:has(.previous) { aspect-ratio: auto; place-items: stretch }
+.previous { display: grid; gap: .8rem; padding: var(--pad); font-variant-numeric: tabular-nums }
+.previous > small { font-weight: 600 }
+.previous strong { display: block; font-size: clamp(1rem, 1.9vw, 1.625rem); letter-spacing: -.03em }
+.previous .bar { background: var(--line) }
+#comparison > .empty { padding: .85rem var(--pad); border-top: 1px solid var(--line); font-size: .875rem }
+.bay.off .stage { opacity: .55 }
+
+.marker { flex: none; width: .75rem; height: .75rem; fill: currentColor; vertical-align: -.03em }
+.stock { --series: var(--stock) }
+.lazy { --series: var(--lazy) }
+.split { --series: var(--split) }
+.marker { color: var(--series) }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+th { font-weight: inherit; text-align: left }
+caption { padding: .625rem var(--pad); text-align: left }
+.compare { table-layout: fixed; border-top: 1px solid var(--line) }
+.compare caption { border-top: 1px solid var(--line); background: color-mix(in oklab, var(--sunken) 45%, var(--surface)); color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere }
+.compare th:first-child { width: var(--gutter) }
+.compare :is(th, td) { padding: .4375rem var(--pad); vertical-align: top }
+.compare td { border-left: 1px solid var(--line) }
+.compare tbody + tbody { border-top: 1px solid var(--line) }
+.compare tbody tr:first-child > * { padding-top: .75rem }
+.compare tbody tr:last-child > * { padding-bottom: .75rem }
+.compare th small { display: block }
+.compare strong { font-weight: 600 }
+.compare td small { display: flex; flex-wrap: wrap; gap: 0 .75rem }
+.compare td small span:first-child:not(:only-child) { color: var(--ink) }
+.compare tbody:first-of-type strong { display: block; font-size: 1.5rem; font-weight: 640; line-height: 1.2; letter-spacing: -.015em; font-variant-numeric: normal }
+.none { color: var(--muted) }
+.bar { display: block; height: 4px; margin: .25rem 0 .1875rem }
+.fill { display: block; height: 100%; min-width: 1px; border-radius: 0 2px 2px 0; background: var(--series) }
+
+.strip .plot { position: relative; height: 3.5rem; border-bottom: 1px solid var(--line); cursor: crosshair; touch-action: pan-y }
+.strip svg { display: block; width: 100%; height: 100%; overflow: visible }
+.strip :is(line, polyline) { fill: none; vector-effect: non-scaling-stroke }
+.strip polyline { stroke: var(--series); stroke-width: 1.5; stroke-linejoin: round }
+.strip .budget { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4 }
+.strip .cursor { stroke: var(--ink); stroke-width: 1 }
+.strip .value { display: block; margin-top: .25rem; color: var(--muted); font-size: .8125rem }
+
+/* Recorded runs */
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem; margin-bottom: .75rem }
+.note { margin-bottom: 1rem; font-size: .875rem }
+.ranges { border-radius: 8px; background: var(--surface) }
+.ranges caption { padding: 0 0 .5rem; font-weight: 620 }
+.ranges :is(th, td) { padding: .4375rem .75rem; white-space: nowrap }
+.ranges :is(th, td):first-child { padding-left: var(--pad) }
+.ranges :is(th, td):last-child { padding-right: var(--pad) }
+.ranges thead th { color: var(--muted); font-size: .8125rem }
+.ranges thead th:is(.runs, .median, .p95, .min, .max), .number { text-align: right }
+.ranges .spread { width: 42% }
+.ranges tbody { border-top: 1px solid var(--line) }
+.ranges .group th { padding-top: .75rem; font-weight: 560; white-space: normal }
+.ranges .group small { display: block; font-weight: 400 }
+.ranges .scale { vertical-align: bottom; color: var(--muted); font-size: .75rem }
+.scale span:last-child { float: right }
+.ranges td.median { font-weight: 620 }
+.ranges tbody tr:last-child > * { padding-bottom: .75rem }
+.range { position: relative; display: block; height: 1.25rem; border-inline: 1px solid var(--line) }
+.range span { position: absolute; top: 50%; background: var(--series); translate: -50% -50% }
+.range .whisker { height: 2px; translate: 0 -50%; opacity: .55 }
+.range .point { width: 6px; height: 6px; border-radius: 50%; opacity: .28 }
+.range .p95 { width: 2px; height: .875rem }
+.range .median { width: .6875rem; height: .6875rem; outline: 2px solid var(--surface) }
+.range.stock .median { border-radius: 1px }
+.range.lazy .median { border-radius: 50% }
+.range.split .median { rotate: 45deg; width: .5625rem; height: .5625rem }
+.key { margin-top: .625rem; font-size: .8125rem }
+
+details { min-width: 0 }
+summary { width: fit-content; padding: .25rem 0; font-weight: 560; cursor: pointer }
+.scroll { margin-top: .5rem; max-height: 28rem; overflow: auto; border-radius: 8px; background: var(--surface) }
+.scroll > button { position: sticky; left: 0; margin: .75rem }
+.raw { font-size: .8125rem }
+.raw :is(th, td) { padding: .4375rem .75rem; border-bottom: 1px solid var(--line); white-space: nowrap }
+.raw thead th { position: sticky; top: 0; background: var(--surface); color: var(--muted) }
+
+@media (max-width: 60rem) {
+  .bays { grid-template-columns: 1fr }
+  .readout { flex-flow: row wrap; gap: .5rem 2rem; border-bottom: 1px solid var(--line) }
+  #gpu { grid-auto-flow: column; gap: 1.5rem }
+  .bay:first-child, .compare td:nth-child(2) { border-left: 0 }
+  .compare, .compare tbody, .compare caption { display: block }
+  .compare tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .compare thead tr { display: block }
+  .compare tbody th:first-child { grid-column: 1 / -1; width: auto; padding-bottom: 0; color: var(--muted); font-size: .8125rem }
+  .compare td { min-width: 0; padding-top: .125rem !important }
+  .compare th small { display: inline; margin-left: .5rem }
+  .own > fieldset { grid-template-columns: minmax(0, 1fr) }
+}
+
+@media (max-width: 40rem) {
+  :root { --pad: .625rem }
+  body { padding-top: 1.5rem }
+  .top { grid-template-columns: 1fr }
+  #controls, #setup { align-items: stretch }
+  #run, #stop { flex: 1 1 100% }
+  input[type=number] { width: 100% }
+  #gpu { grid-auto-flow: row; gap: .375rem }
+  .bay .reason { display: none }
+  .bay.off .reason { display: block }
+  .bay h3 { font-size: .875rem; line-height: 1.2 }
+  .bay h3 label { gap: .375rem; min-height: 2.5rem }
+  .stage p { padding: .375rem; font-size: .75rem }
+  .previous { padding: .375rem; gap: .5rem; overflow-wrap: anywhere }
+  .previous small { font-size: .75rem }
+  .compare tbody:first-of-type strong { font-size: 1rem }
+  .compare td { overflow-wrap: anywhere }
+  /* Each run becomes two lines: loader and spread, then the four figures. */
+  .ranges { display: block; font-size: .8125rem }
+  .ranges :is(caption, thead, tbody) { display: block }
+  .ranges tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: .25rem var(--pad) }
+  .ranges :is(th, td) { min-width: 0; padding: .125rem 0 !important; white-space: normal }
+  .ranges :is(th:first-child, .graphic, .scale) { grid-column: 1 / -1 }
+  .ranges tr:not(.group) > th:first-child { grid-column: 1 / 4 }
+  .ranges .spread, .ranges .group td:last-child { display: none }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+
+@media (forced-colors: active) {
+  .fill, .range span { forced-color-adjust: none }
+  .marker { forced-color-adjust: none }
+}

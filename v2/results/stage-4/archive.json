@@ -1,0 +1,40 @@
+{
+  "name": "lazy-gltf-loader",
+  "version": "2.0.0-experimental.0",
+  "sha256": "5b1ca11f1e4f1ae8fe33563cd92939a77f0e06bb7253caa0955192697202d022",
+  "bytes": 38382,
+  "esmBytes": 44386,
+  "files": [
+    "package/README.md",
+    "package/dist/experimental/clip-api.d.ts",
+    "package/dist/experimental/contract.d.ts",
+    "package/dist/index.d.ts",
+    "package/dist/index.js",
+    "package/migration.html",
+    "package/package.json",
+    "package/src/experimental/animation/index.ts",
+    "package/src/experimental/animation/tracks.ts",
+    "package/src/experimental/clip-api.ts",
+    "package/src/experimental/contract.ts",
+    "package/src/experimental/index.ts",
+    "package/src/experimental/lifecycle.ts",
+    "package/src/experimental/meshopt.ts",
+    "package/src/experimental/r187.ts",
+    "package/src/experimental/resources/index.ts",
+    "package/src/experimental/static/index.ts",
+    "package/src/index.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "runtimeExports": [
+    "SelectionError",
+    "createOpen"
+  ],
+  "peer": {
+    "three": "0.187.0"
+  }
+}

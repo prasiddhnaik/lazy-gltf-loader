@@ -1,0 +1,210 @@
+// Drives the installed package the way an application would. Nothing here knows the repository.
+import {
+  AnimationClip, AnimationMixer, Group, Loader, LoadingManager, Mesh, MeshStandardMaterial, REVISION, Scene, Texture,
+  type Object3D,
+} from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import {
+  createOpen, SelectionError, type AnimationSession, type ClipTiming, type Resource,
+} from 'lazy-gltf-loader'
+
+const passed: string[] = []
+const failed: string[] = []
+
+function check(name: string, actual: unknown, expected: unknown = true) {
+  const [a, b] = [actual, expected].map(value => JSON.stringify(value))
+  if (a === b) passed.push(name)
+  else failed.push(`${name}: expected ${b}, got ${a}`)
+}
+
+/** What a promise rejected with, in a comparable form. */
+async function failure(promise: Promise<unknown>) {
+  try {
+    await promise
+  } catch (error) {
+    if (error instanceof SelectionError) return [error.code, error.selector, error.ids]
+    return error instanceof Error ? error.name : String(error)
+  }
+  return 'resolved'
+}
+
+function disposals(...resources: Resource[]) {
+  const counts = resources.map(() => 0)
+  resources.forEach((resource, i) => resource.addEventListener('dispose', () => counts[i]++))
+  return counts
+}
+
+/** Application textures, so the check needs no image decoder. */
+class AppImages extends Loader<Texture> {
+  readonly texture = new Texture()
+  override load(_url: string, done: (texture: Texture) => void) { done(this.texture) }
+}
+
+const sections: [name: string, work: (base: string) => Promise<void>][] = [
+  ['rig', rig], ['vehicle', vehicle], ['retries', retries], ['selection', selection],
+]
+
+export async function run(base: string) {
+  for (const [name, work] of sections) {
+    try {
+      await work(base)
+    } catch (error) {
+      failed.push(`${name} stopped early: ${error instanceof Error ? error.stack : error}`)
+    }
+  }
+  return { passed, failed }
+}
+
+/** Files the server has seen below one folder, in order. */
+const requests = async (base: string, folder: string): Promise<string[]> =>
+  (await fetch(`${base}log/${folder}`)).json() as Promise<string[]>
+
+async function rig(base: string) {
+  const timings: ClipTiming[] = []
+  const session: AnimationSession = await createOpen(new GLTFLoader())(`${base}rig/rig-separate.gltf`, {
+    exclude: ['Face'], onClipBuilt: timing => timings.push(timing),
+  })
+  const app = new Scene()
+  app.add(session.scene)
+
+  check('the application and the package share Three.js r187', REVISION, '187')
+  check('the session scene is the application Group class', session.scene instanceof Group)
+  check('opening skips the optional node and the motion file',
+    [session.getNodeById(5) === undefined, await requests(base, 'rig')], [true, ['rig-separate.gltf', 'rig-mesh.bin']])
+  check('clip names are known before any clip loads', session.clipNames, ['bend', 'smile', 'wave'])
+  check('a clip for an absent node names its target', await failure(session.loadClip('smile')),
+    ['UNRESOLVED_TARGET', 'smile', [5]])
+
+  // Clip on an application mixer, against the same clip from the stock loader.
+  const bend = await session.loadClip('bend')
+  check('a clip is the application AnimationClip class', bend instanceof AnimationClip && bend.name === 'bend')
+  check('the clip fetches its motion file once', (await requests(base, 'rig')).slice(2), ['rig-motion.bin'])
+  check('onClipBuilt reports the clip index', timings.map(timing => timing.index), [0])
+  const tip = await session.loadNode('Tip')
+  const rest = tip.quaternion.toArray()
+  const mixer = new AnimationMixer(session.scene)
+  mixer.clipAction(bend).play()
+  mixer.setTime(0.6)
+  const stock = await new GLTFLoader().loadAsync(`${base}stock/rig-separate.gltf`)
+  const reference = new AnimationMixer(stock.scene)
+  reference.clipAction(AnimationClip.findByName(stock.animations, 'bend')!).play()
+  reference.setTime(0.6)
+  const stockTip = stock.scene.getObjectByName('Tip')!
+  check('playback moves the bone', tip.quaternion.toArray().join() !== rest.join())
+  check('the pose equals the stock loader', tip.quaternion.toArray(), stockTip.quaternion.toArray())
+
+  // Optional node, its morph clip, then detach and release.
+  const face = await session.loadNode('Face')
+  check('an optional node mounts in the scene', face.parent === session.scene && session.getNodeById(5) === face)
+  const [wave, smile, again] = await session.loadClips(['wave', 1, 'wave'])
+  check('loadClips keeps caller order and repeats', [wave.name, smile.name, wave === again], ['wave', 'smile', true])
+  const faces: Mesh[] = []
+  face.traverse(object => { if (object instanceof Mesh) faces.push(object) })
+  const weights = JSON.stringify(faces[0].morphTargetInfluences)
+  mixer.clipAction(smile).play()
+  mixer.setTime(0.6)
+  check('a morph clip drives the optional node', JSON.stringify(faces[0].morphTargetInfluences) !== weights)
+  check('stats count the three clips and one motion buffer', session.getClipStats(),
+    { clips: 3, pending: 0, buffers: 1, bytes: 368 })
+  mixer.stopAllAction()
+  mixer.uncacheRoot(session.scene)
+
+  const freed = disposals(faces[0].geometry)
+  session.detach('Face')
+  check('detach unmounts and retains resources', [face.parent, session.getNodeById(5) ?? null, freed[0]], [null, null, 0])
+  check('detach retires the clips that target the node', session.getClipStats().clips, 1)
+  check('remounting keeps identity', await session.loadNode('Face') === face)
+  session.release('Face')
+  check('release frees the node geometry', freed, [1])
+  const fresh = await session.loadNode('Face')
+  check('loading after release creates a new node', fresh !== face && fresh.parent === session.scene)
+  check('a clip loads again for the new node', await session.loadClip('smile') !== smile)
+
+  session.releaseClip('bend')
+  check('a released clip is rebuilt on request', await session.loadClip('bend') !== bend)
+
+  const body = await session.loadNode('Left') as Mesh
+  const end = disposals(body.geometry)
+  session.scene.removeFromParent()
+  session.dispose()
+  session.dispose()
+  check('dispose frees the initial scene once', end, [1])
+  check('a disposed session holds no clips', [session.clipNames, session.getClipStats()],
+    [[], { clips: 0, pending: 0, buffers: 0, bytes: 0 }])
+  check('a disposed session rejects nodes and clips',
+    [await failure(session.loadNode('Face')), await failure(session.loadClip('bend'))],
+    [['DISPOSED', 'Face', []], ['DISPOSED', 'bend', []]])
+}
+
+async function vehicle(base: string) {
+  const images = new AppImages()
+  const loader = new GLTFLoader(new LoadingManager().addHandler(/\.png$/, images))
+  const paint = new MeshStandardMaterial()
+  const session = await createOpen(loader)(`${base}vehicle/vehicle.gltf`, {
+    exclude: ['Interior'], external: [images.texture, paint],
+  })
+  const kept = disposals(images.texture, paint)
+
+  // Aborting one wait leaves the shared request to the other caller.
+  const controller = new AbortController()
+  const abandoned = failure(session.loadNode('Interior', { signal: controller.signal }))
+  const shared = session.loadNode('Interior')
+  controller.abort()
+  check('an aborted wait rejects with AbortError', await abandoned, 'AbortError')
+  const interior = await shared as Mesh
+  check('the other caller receives a nested node', interior.parent === await session.loadNode('Vehicle'))
+  check('optional files are fetched once, on demand', await requests(base, 'vehicle'),
+    ['vehicle.gltf', 'body.bin', 'interior.bin'])
+
+  const original = interior.material as MeshStandardMaterial
+  check('the model uses the application texture', original.map === images.texture)
+  const owned = disposals(original, interior.geometry)
+  interior.material = paint
+  session.release('Interior')
+  const pending = failure(session.loadNode('Interior'))
+  session.release('Interior')
+  check('release rejects a pending load', await pending, ['RELEASED', 'Interior', [2]])
+  session.dispose()
+  check('release frees what the session created', owned, [1, 1])
+  check('application assets survive release and dispose', kept, [0, 0])
+}
+
+async function retries(base: string) {
+  // The server answers the first request for each optional file in this folder with 503.
+  const manager = new LoadingManager().addHandler(/\.png$/, new AppImages())
+  const open = createOpen(new GLTFLoader(manager))
+  const car = await open(`${base}flaky/vehicle.gltf`, { exclude: ['Interior'] })
+  const first = await failure(car.loadNode('Interior'))
+  check('a failed node load rejects and mounts nothing', [first !== 'resolved', car.getNodeById(2) ?? null], [true, null])
+  const interior: Object3D = await car.loadNode('Interior')
+  check('the same session retries the node', interior.parent?.name, 'Vehicle')
+  car.dispose()
+
+  const robot = await open(`${base}flaky/rig-separate.gltf`, { exclude: [] })
+  check('a failed clip load rejects', await failure(robot.loadClip('bend')) !== 'resolved')
+  check('the same session retries the clip', (await robot.loadClip('bend')).name, 'bend')
+  check('each retry repeats only the failed file', await requests(base, 'flaky'),
+    ['vehicle.gltf', 'body.bin', 'interior.bin', 'interior.bin',
+      'rig-separate.gltf', 'rig-mesh.bin', 'rig-motion.bin', 'rig-motion.bin'])
+  robot.dispose()
+}
+
+async function selection(base: string) {
+  const open = createOpen(new GLTFLoader())
+  const names = `${base}names/names.gltf`
+  check('an unknown node is MISSING', await failure(open(names, { exclude: ['Nose'] })), ['MISSING', 'Nose', []])
+  check('a repeated name is AMBIGUOUS', await failure(open(names, { exclude: ['Arm'] })), ['AMBIGUOUS', 'Arm', [1, 2]])
+  check('nested exclusions are UNSUPPORTED', await failure(open(names, { exclude: ['Root', 'Arm_1'] })),
+    ['UNSUPPORTED', 'Arm_1', [0, 3]])
+  check('GLB is UNSUPPORTED', await failure(open(`${base}names/vehicle.glb`, { exclude: [] })), ['UNSUPPORTED', 'GLB', []])
+  const session = await open(names, { exclude: ['Arm_1'] })
+  check('an unknown clip is MISSING', await failure(session.loadClip('run')), ['MISSING', 'run', []])
+  let code: SelectionError['code'] | undefined
+  try {
+    session.detach('Root')
+  } catch (error) {
+    if (error instanceof SelectionError) code = error.code
+  }
+  check('a permanent node cannot be detached', code, 'UNSUPPORTED')
+  session.dispose()
+}

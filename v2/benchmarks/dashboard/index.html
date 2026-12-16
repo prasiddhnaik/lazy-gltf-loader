@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>glTF loader benchmark</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/engine.js"></script>
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#live">Skip to the live comparison</a>
+
+  <header class="top">
+    <h1>glTF loader benchmark</h1>
+    <p>Load one model three ways. See what the first view costs, and what the optional part costs when it’s needed.</p>
+    <nav aria-label="Sections">
+      <a href="#live">Live comparison</a>
+      <a href="#recorded">Recorded runs</a>
+      <a href="/motion">Animations</a>
+      <a href="/compression">Compression</a>
+    <a href="/endurance">Endurance</a></nav>
+  </header>
+
+  <main>
+    <section id="live" aria-labelledby="live-title">
+      <div class="head">
+        <h2 id="live-title">Live comparison</h2>
+        <p>Each loader runs separately. Built-in models bypass the HTTP cache. FPS and frame times cover activation and the next five frames.</p>
+      </div>
+      <p id="notice" class="notice" role="alert" hidden></p>
+
+      <form id="setup">
+        <fieldset id="controls">
+          <legend class="sr">Comparison setup</legend>
+          <label class="field grow">Model <select id="model"></select></label>
+          <label class="field">Trials per loader <input id="trials" type="number" min="1" max="20" value="3" required></label>
+          <button id="run" class="primary" type="submit">Run comparison</button>
+        </fieldset>
+        <button id="stop" type="button" hidden>Stop after this run</button>
+      </form>
+
+      <div id="own" class="own" hidden>
+        <fieldset id="own-fields">
+          <legend class="sr">Your own files</legend>
+          <div class="own-part">
+            <h3>Model</h3>
+            <p>A .gltf with its files, or a single .glb for stock only. Files stay on this device. Local byte counts include each selected file the loader requested once.</p>
+            <div id="drop" class="drop">
+              <p>Drop files or a folder here</p>
+              <div class="row">
+                <label class="button">Choose files <input id="pick-files" type="file" multiple accept=".gltf,.glb,.bin,.png,.jpg,.jpeg,.webp,.avif"></label>
+                <label class="button">Choose folder <input id="pick-folder" type="file" multiple webkitdirectory></label>
+              </div>
+            </div>
+            <p id="own-state" class="state" role="status"></p>
+            <label id="main-field" class="field" hidden>Main file <select id="main"></select></label>
+            <label class="field">Optional part
+              <select id="part" disabled></select>
+              <small>Lazy v2 skips this part at first, then loads it. Stock hides it and then shows it.</small>
+            </label>
+            <label class="check"><input id="swap" type="checkbox"> Hide the initial scene when the part appears</label>
+          </div>
+          <div class="own-part">
+            <h3>Separate GLBs <span>optional</span></h3>
+            <p>Two files you split by hand. They run as the third loader, with or without a model on the left.</p>
+            <label class="field">Base GLB <input id="base" type="file" accept=".glb"></label>
+            <label class="field">Detail GLB <input id="detail" type="file" accept=".glb"></label>
+            <p id="pair-state" class="state" role="status"></p>
+            <button id="clear-own" type="button">Clear all files</button>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="sheet">
+        <div class="bays">
+          <div class="readout">
+            <p id="status" role="status">Ready to run.</p>
+            <dl id="gpu">
+              <div><dt>GPU</dt><dd>Reported with the first trial</dd></div>
+            </dl>
+          </div>
+          <div id="bays" class="bay-row"></div>
+        </div>
+        <div id="comparison"></div>
+      </div>
+
+      <div class="after">
+        <div class="row">
+          <button id="live-json" type="button" disabled>Export trials as JSON</button>
+          <button id="live-csv" type="button" disabled>Export trials as CSV</button>
+          <button id="clear" type="button" disabled>Clear trials</button>
+        </div>
+        <details id="live-log" hidden>
+          <summary>Every live trial</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Every live trial"></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="recorded" aria-labelledby="recorded-title">
+      <div class="head">
+        <h2 id="recorded-title">Recorded runs</h2>
+        <p>Each group shares a model, renderer, network and HTTP cache state. Cold runs clear the HTTP cache. Driver and shader caches can stay warm.</p>
+      </div>
+      <form id="filters" class="filters" hidden></form>
+      <p id="metric-note" class="note" hidden></p>
+      <div id="ranges"><p class="empty">Loading recorded runs…</p></div>
+      <div class="after">
+        <div class="row">
+          <button id="recorded-json" type="button" disabled>Export matching runs as JSON</button>
+          <button id="recorded-csv" type="button" disabled>Export matching runs as CSV</button>
+        </div>
+        <details id="recorded-log" hidden>
+          <summary>Raw matching runs</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Raw matching runs"></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>p95 is the nearest-rank 95th percentile. With fewer than 20 samples, it equals the maximum. Memory figures are estimates. Counts are the objects the renderer reports.</p>
+  </footer>
+  <noscript><p class="notice">This page needs JavaScript to run and chart benchmarks.</p></noscript>
+</body>
+</html>

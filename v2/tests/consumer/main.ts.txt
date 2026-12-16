@@ -1,0 +1,21 @@
+// Entry of the clean consumer. Three expects two browser globals that Bun or Node lacks.
+import { DefaultLoadingManager } from 'three'
+
+declare const process: { argv: string[]; exitCode?: number }
+
+globalThis.ProgressEvent ??= Event as unknown as typeof ProgressEvent
+globalThis.self ??= globalThis as typeof self
+const base = process.argv[2]
+const { run } = await import('./app.js')
+const result = await run(base)
+
+// examples.ts is every v2 snippet of migration.html in reading order.
+DefaultLoadingManager.setURLModifier(url => new URL(url, base).href)
+try {
+  await import('./examples.js')
+  result.passed.push('every migration example runs in order')
+} catch (error) {
+  result.failed.push(`migration examples: ${error}`)
+}
+if (result.failed.length) process.exitCode = 1
+console.log(JSON.stringify(result))

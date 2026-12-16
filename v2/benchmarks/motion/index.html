@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation comparison · glTF loader benchmark</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/motion.css">
+<script type="module" src="/motion.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Animation comparison</h1>
+  <p>Compare the same pose in both loaders. Stock builds every clip at startup. Lazy v2 builds the clip you choose.</p>
+  <nav><a href="/">Scene benchmarks</a><a href="/compression">Compression</a><a href="#measurements">Measurements</a><a href="#recorded">Recorded runs</a></nav>
+</header>
+<main>
+  <div class="setup-row">
+    <label class="field grow">Model<select id="model"></select></label>
+    <button id="open">Reopen scenes</button>
+    <label class="button">Open local files<input type="file" multiple id="files" aria-label="Open local glTF and sidecars"></label>
+    <label class="field grow">Animation<select id="clip"></select></label>
+    <button class="primary" id="load">Load clip</button>
+    <button id="cancel" hidden>Cancel</button>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="screens">
+    <section class="stock"><h2>Stock GLTFLoader</h2><div id="stock"></div></section>
+    <section class="lazy"><h2>Lazy v2</h2><div id="lazy"></div></section>
+  </div>
+  <fieldset id="transport" disabled>
+    <legend class="sr">Linked playback</legend>
+    <button class="primary" id="play">Play</button><button id="reset">Restart</button>
+    <input type="range" aria-label="Playback time in seconds" id="time" min="0" max="1" step="any" value="0">
+    <output id="clock" for="time">0.00 / 0.00 s</output>
+    <select id="speed" aria-label="Playback speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    <button id="release">Release clip</button>
+  </fieldset>
+  <section id="measurements">
+    <div class="row"><h2>Live measurements</h2><button id="json">JSON</button><button id="csv">CSV</button></div>
+    <table><thead><tr><th>Stage</th><th>Stock</th><th>Lazy v2</th></tr></thead><tbody></tbody></table>
+    <p id="device"></p>
+    <p id="credits" hidden>Fox by PixelMannen, animated by tomkranis, converted by Asobo Studio and scurest. The library uses 32 speeds per source clip. BrainStem by Keith Hunter for Smith Micro Software. <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox">Fox credits</a> · <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BrainStem">BrainStem credits</a></p>
+    <p>Each loader runs separately. Built-in assets bypass the HTTP cache. Pick a single-scene .gltf with its buffers and images to compare local files. They stay on your device. Local sizes count unique files first read in each phase.</p>
+    <p>Transfer spans include request latency. Construction covers synchronous target resolution, accessor decoding and track and clip creation. First playback runs from selection through a GPU readback of the first animated pose. Small intervals can fall below the browser clock resolution. Use the controlled runs for performance conclusions.</p>
+  </section>
+  <section id="recorded" hidden>
+    <h2>Recorded runs on Apple M3</h2>
+    <p>20 samples per method and cache state in Brave with Metal. These loopback measurements cover the selected clip in each built-in fixture. <a href="/motion/report/index.html">Stage 3 report</a> · <a href="/motion/report/samples.csv" download>Stage 3 CSV</a> · <a href="/validation/report/index.html">Stage 3.5 report</a> · <a href="/validation/report/samples.csv" download>Stage 3.5 CSV</a>.</p>
+    <div class="history">
+      <label class="field grow">Model and clip<select id="fixture"></select></label>
+      <label class="field">HTTP cache<select id="cache"><option value="cold">Cold</option><option value="warm">Warm</option></select></label>
+      <label class="field">Statistic<select id="stat"><option value="median">Median</option><option value="p95">p95</option><option value="min">Minimum</option><option value="max">Maximum</option></select></label>
+    </div>
+    <table><thead><tr><th>Stage</th><th>Stock</th><th>Lazy v2</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+</body>
+</html>

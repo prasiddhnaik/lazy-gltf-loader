@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lazy vehicle first-frame investigation</title>
+<style>
+  :root { color-scheme: light dark; --ink:#182323; --muted:#526263; --line:#d6dede; --accent:#00665b; --bg:#fff; }
+  @media(prefers-color-scheme:dark){ :root{ --ink:#edf2f1; --muted:#b0bfbd; --line:#415150; --accent:#75d7bf; --bg:#161b1a } }
+  * { box-sizing:border-box }
+  body { margin: 3rem auto; max-width: 72rem; padding: 0 4%; font:16px/1.55 system-ui,sans-serif; color:var(--ink); background:var(--bg) }
+  h1 { font-size:clamp(1.7rem,4vw,2.55rem); line-height:1.15; margin:.5em 0 }
+  h2 { font-size:1.25rem; margin:2rem 0 .4rem }
+  p,li { max-width: 86ch; margin:.5rem 0 }
+  .meta, small, caption { color:var(--muted); font-size:.89rem }
+  .decision { border-left:4px solid var(--accent); padding-left:1rem; margin:1.2rem 0 }
+  code { font: .93em ui-monospace,monospace; overflow-wrap:anywhere }
+  .scroll { overflow-x:auto; margin:.7rem 0 }
+  table { border-collapse:collapse; width:100%; font-size:.88rem; font-variant-numeric:tabular-nums }
+  th,td { text-align:right; white-space:nowrap; padding:.48rem .65rem; border-bottom:1px solid var(--line) }
+  th:first-child,td:first-child,caption { text-align:left; padding-left:0 }
+  caption { margin-bottom:.45rem }
+  a, strong { color:var(--accent) }
+  h1,h2,p { text-wrap:pretty }
+  @media print { body{max-width:none;margin:0;padding:0;font-size:10pt} table{font-size:8pt} tr{break-inside:avoid} }
+</style></head><body>
+<p class="meta">Lazy GLTF Loader &nbsp;/&nbsp; Stage 2.5 &nbsp;/&nbsp; 15 December 2026</p>
+<h1>The 51.4% lazy slowdown did not reproduce</h1>
+<p class="decision"><strong>No lazy-loader bottleneck was found.</strong> With eager and lazy interleaved, the lazy cold first frame differed from eager by 1.8 (−2.7 to 4.8) ms per round at the median. The Stage 2 gap of 49.5 ms sat in the first draw, where both modes issue the same GL commands. Heavy CPU contention produced delays of that size in both modes. What slowed the machine during the Stage 2 run was not recorded and remains unknown.</p>
+
+<h2>What the earlier results show</h2>
+<div class="scroll"><table><caption>Committed batches, 10 runs per cell, run in blocks. First frame in ms as median (range).</caption><thead><tr><th>Batch</th><th>Cache</th><th>Eager</th><th>Lazy</th><th>Lazy vs eager</th><th>Draw difference</th><th>Before-draw difference</th></tr></thead><tbody>
+<tr><td>Stage 1</td><td>cold</td><td>108.3 (89.0–144.2)</td><td>95.6 (90.8–122.1)</td><td>−11.8%</td><td>−5.9</td><td>−3.8</td></tr>
+<tr><td>Stage 1</td><td>warm</td><td>89.0 (77.8–104.3)</td><td>95.8 (81.8–119.2)</td><td>+7.6%</td><td>4.4</td><td>4.1</td></tr>
+<tr><td>Stage 2</td><td>cold</td><td>96.3 (82.9–108.1)</td><td>145.8 (100.3–372.3)</td><td>+51.3%</td><td>52.9</td><td>−1.9</td></tr>
+<tr><td>Stage 2</td><td>warm</td><td>86.8 (80.1–169.1)</td><td>90.1 (82.7–132.1)</td><td>+3.8%</td><td>5.2</td><td>0.2</td></tr>
+</tbody></table></div>
+<p>By median, the Stage 2 excess is entirely in the draw. (The CSV gives 51.3%. The quoted 51.4% came from rounded medians.) The work before it, which is all that the lazy loader changes, was slightly shorter. Stage 1 ran the same comparison and lazy was faster. Stage 2 also ran each case as a block, so anything that slowed the machine for a few seconds was charged to one case. Its first two lazy cold runs took 102.9 and 100.3 ms, inside the eager range. The spikes came later, and the GLB block that followed was slow too.</p>
+
+<h2>Reproduction</h2>
+<div class="scroll"><table><caption>First frame in ms, 20 timed runs per cell, as median / p95 / min / max. The last two columns compare the modes within each round, by median difference and by count.</caption><thead><tr><th>Condition</th><th>Cache</th><th>Eager</th><th>Lazy</th><th>Lazy − eager (95% CI)</th><th>Lazy slower</th></tr></thead><tbody>
+<tr><td>Rotated: Original viewer</td><td>cold</td><td>73.2 / 88.7 / 64.9 / 102.6</td><td>74.2 / 84.9 / 65.4 / 93.8</td><td>1.8 (−2.7 to 4.8)</td><td>14/20</td></tr>
+<tr><td>Rotated: Original viewer</td><td>warm</td><td>70.3 / 83.2 / 60.8 / 106.4</td><td>65.5 / 86.0 / 61.5 / 90.1</td><td>−2.3 (−7.2 to 0.4)</td><td>7/20</td></tr>
+<tr><td>Rotated: Diagnostic bundle</td><td>cold</td><td>75.7 / 100.4 / 67.3 / 103.1</td><td>73.1 / 89.0 / 63.5 / 102.8</td><td>−2.2 (−6.7 to −0.2)</td><td>5/20</td></tr>
+<tr><td>Rotated: Diagnostic bundle</td><td>warm</td><td>77.1 / 87.3 / 62.1 / 88.3</td><td>77.0 / 86.3 / 70.3 / 88.2</td><td>0.1 (−1.6 to 1.8)</td><td>10/20</td></tr>
+<tr><td>Rotated: Original, Chromium trace</td><td>cold</td><td>74.7 / 103.3 / 66.3 / 106.9</td><td>75.8 / 94.8 / 64.2 / 102.0</td><td>−0.3 (−1.9 to 1.9)</td><td>8/20</td></tr>
+<tr><td>Rotated: Original, Chromium trace</td><td>warm</td><td>77.2 / 85.0 / 61.2 / 94.2</td><td>76.5 / 89.1 / 61.7 / 145.9</td><td>1.9 (−5.2 to 4.0)</td><td>12/20</td></tr>
+<tr><td>One spinner per core</td><td>cold</td><td>79.4 / 124.9 / 65.9 / 131.5</td><td>82.1 / 93.0 / 71.3 / 94.2</td><td>−0.8 (−5.8 to 7.2)</td><td>10/20</td></tr>
+<tr><td>Four spinners per core</td><td>cold</td><td>133.3 / 274.2 / 76.8 / 348.9</td><td>153.0 / 261.1 / 70.9 / 428.0</td><td>−4.2 (−23.6 to 22.0)</td><td>8/20</td></tr>
+</tbody></table></div>
+<p>Each round ran every cell once. Eager and lazy ran back to back, swapped order each round, and moved through every position. The interval includes zero in every comparison except the cold diagnostic bundle, where lazy was faster. The contention conditions ran afterwards as separate blocks, so compare modes within a row rather than between conditions.</p>
+
+<h2>Where the time goes</h2>
+<div class="scroll"><table><caption>Phases in sequence, ms as median / p95 / min / max. Each run adds up to its total. Medians need not.</caption><thead><tr><th>Phase</th><th>Eager cold</th><th>Lazy cold</th><th>Eager warm</th><th>Lazy warm</th></tr></thead><tbody>
+<tr><td>Load: open to glTF root attached</td><td>7.0 / 10.5 / 5.9 / 10.7</td><td>6.2 / 8.9 / 5.3 / 10.4</td><td>2.5 / 3.2 / 2.0 / 3.2</td><td>1.9 / 2.6 / 1.6 / 2.6</td></tr>
+<tr><td>Wait for the next animation frame</td><td>7.5 / 13.5 / 0.5 / 13.7</td><td>5.5 / 12.0 / 0.0 / 15.0</td><td>12.4 / 14.7 / 1.2 / 15.7</td><td>11.7 / 15.4 / 2.6 / 16.1</td></tr>
+<tr><td>Render call on the main thread</td><td>6.2 / 7.5 / 5.2 / 7.8</td><td>6.3 / 7.5 / 5.0 / 8.0</td><td>3.3 / 3.6 / 2.3 / 3.6</td><td>3.2 / 3.9 / 2.4 / 4.2</td></tr>
+<tr><td>One-pixel readback, waiting for the device</td><td>55.5 / 72.0 / 53.3 / 80.8</td><td>54.1 / 69.5 / 53.1 / 72.5</td><td>57.6 / 69.2 / 51.6 / 72.1</td><td>58.0 / 74.1 / 56.0 / 74.8</td></tr>
+<tr><td>Other work in the frame</td><td>0.2 / 0.4 / 0.1 / 0.5</td><td>0.2 / 0.5 / 0.0 / 0.5</td><td>0.1 / 0.3 / 0.0 / 0.3</td><td>0.1 / 0.2 / 0.0 / 0.2</td></tr>
+<tr><td><strong>Total</strong></td><td>76.1 / 100.9 / 67.5 / 103.5</td><td>73.5 / 89.5 / 63.8 / 103.3</td><td>77.2 / 87.4 / 62.2 / 88.3</td><td>77.0 / 86.5 / 70.3 / 88.2</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><caption>Work inside those phases, ms as median / p95 / min / max. The load rows overlap, so do not add them.</caption><thead><tr><th>Work</th><th>Eager cold</th><th>Lazy cold</th><th>Eager warm</th><th>Lazy warm</th></tr></thead><tbody>
+<tr><td>Load · network, union of requests</td><td>1.9 / 3.0 / 1.6 / 3.9</td><td>1.1 / 1.8 / 1.0 / 2.2</td><td>0.8 / 1.1 / 0.5 / 1.1</td><td>0.5 / 0.7 / 0.3 / 0.8</td></tr>
+<tr><td>Load · text decoding</td><td>0.0 / 0.2 / 0.0 / 0.2</td><td>0.0 / 0.1 / 0.0 / 0.1</td><td>0.0 / 0.0 / 0.0 / 0.1</td><td>0.0 / 0.0 / 0.0 / 0.1</td></tr>
+<tr><td>Load · JSON parse and stringify</td><td>0.1 / 0.2 / 0.0 / 0.2</td><td>0.1 / 0.1 / 0.0 / 0.1</td><td>0.1 / 0.1 / 0.0 / 0.1</td><td>0.1 / 0.1 / 0.0 / 0.2</td></tr>
+<tr><td>Load · GLTFLoader.parse, synchronous part</td><td>0.5 / 0.7 / 0.4 / 0.9</td><td>0.5 / 0.6 / 0.4 / 0.6</td><td>0.2 / 0.2 / 0.1 / 0.3</td><td>0.1 / 0.2 / 0.0 / 0.2</td></tr>
+<tr><td>Load · GLTFParser, loadScene start to finish</td><td>3.4 / 6.0 / 2.8 / 6.2</td><td>2.3 / 4.0 / 1.9 / 5.2</td><td>1.4 / 1.9 / 1.2 / 1.9</td><td>0.8 / 1.0 / 0.6 / 1.2</td></tr>
+<tr><td>Load · buffer views, accessors, geometry</td><td>2.1 / 4.6 / 1.9 / 4.8</td><td>1.4 / 3.2 / 1.1 / 4.0</td><td>1.0 / 1.2 / 0.8 / 1.6</td><td>0.6 / 0.8 / 0.5 / 0.9</td></tr>
+<tr><td>Load · image decoding</td><td>0.3 / 0.5 / 0.2 / 0.9</td><td>0.0 / 0.0 / 0.0 / 0.0</td><td>0.1 / 0.2 / 0.1 / 0.4</td><td>0.0 / 0.0 / 0.0 / 0.0</td></tr>
+<tr><td>Load · last mesh ready to root attached</td><td>0.2 / 0.3 / 0.1 / 0.3</td><td>0.4 / 0.5 / 0.3 / 0.5</td><td>0.1 / 0.1 / 0.0 / 0.2</td><td>0.1 / 0.2 / 0.0 / 0.2</td></tr>
+<tr><td>Render · GL shader and program calls</td><td>1.1 / 1.3 / 0.8 / 1.4</td><td>1.1 / 1.4 / 0.8 / 1.5</td><td>1.2 / 1.4 / 0.9 / 1.5</td><td>1.2 / 1.4 / 0.7 / 1.5</td></tr>
+<tr><td>Render · GL buffer and texture uploads</td><td>0.0 / 0.1 / 0.0 / 0.2</td><td>0.0 / 0.1 / 0.0 / 0.1</td><td>0.0 / 0.1 / 0.0 / 0.1</td><td>0.0 / 0.1 / 0.0 / 0.1</td></tr>
+<tr><td>Render · other GL calls</td><td>0.4 / 0.7 / 0.3 / 0.7</td><td>0.4 / 0.8 / 0.2 / 1.0</td><td>0.4 / 0.6 / 0.2 / 0.7</td><td>0.4 / 0.7 / 0.2 / 0.7</td></tr>
+<tr><td>Render · Three.js outside GL</td><td>4.7 / 5.4 / 3.9 / 6.0</td><td>4.8 / 5.2 / 3.8 / 5.7</td><td>1.6 / 1.9 / 0.9 / 2.2</td><td>1.5 / 2.2 / 1.2 / 2.2</td></tr>
+</tbody></table></div>
+<p>Lazy loading has one consistent effect here. Cold load took 0.8 ms less per round (95% CI 0.6 to 1.1), measured in the diagnostic bundle. That fits the two requests and the image decode it skips. Its extra JSON pass stayed near the 0.1 ms resolution of the browser clock.</p>
+<p>The readback takes about 55 ms of a 75 ms frame. It is not the cost of copying one pixel. It is where the main thread waits for everything queued for the first draw.</p>
+<div class="scroll"><table><caption>Chromium trace of the readback, ms as median / p95 / min / max.</caption><thead><tr><th>Measure</th><th>Eager cold</th><th>Lazy cold</th><th>Eager warm</th><th>Lazy warm</th></tr></thead><tbody>
+<tr><td>Renderer blocked in ReadPixels</td><td>54.4 / 71.3 / 52.3 / 73.3</td><td>54.7 / 70.1 / 51.7 / 73.2</td><td>57.4 / 72.6 / 53.8 / 75.7</td><td>57.1 / 75.5 / 53.1 / 123.8</td></tr>
+<tr><td>Renderer CPU while blocked</td><td>0.0 / 0.0 / 0.0 / 0.0</td><td>0.0 / 0.1 / 0.0 / 0.1</td><td>0.0 / 0.1 / 0.0 / 0.1</td><td>0.0 / 0.1 / 0.0 / 0.1</td></tr>
+<tr><td>GPU process in ContextVk::finishImpl</td><td>54.0 / 70.8 / 52.1 / 72.7</td><td>54.4 / 69.6 / 51.4 / 72.6</td><td>57.1 / 72.2 / 53.5 / 75.2</td><td>56.8 / 75.0 / 52.8 / 123.4</td></tr>
+<tr><td>GPU main-thread CPU while in it</td><td>0.0 / 0.0 / 0.0 / 0.0</td><td>0.0 / 0.0 / 0.0 / 0.1</td><td>0.0 / 0.1 / 0.0 / 0.1</td><td>0.0 / 0.1 / 0.0 / 0.1</td></tr>
+</tbody></table></div>
+<p>While waiting, both the renderer and the GPU process's main thread used almost no CPU. The GPU process as a whole used about 64 ms of CPU, so the work must run on its other threads. Those are presumably SwiftShader's workers, which this trace does not name. SwiftShader draws on the CPU, so "device" time here is CPU time in another process and is exposed to contention.</p>
+<div class="scroll"><table><caption>Original viewer, cold cache, median ms. GPU-process CPU covers all its threads from just before opening to the first frame.</caption><thead><tr><th>Condition</th><th>First draw, eager</th><th>First draw, lazy</th><th>Same draw one frame later, eager</th><th>Lazy</th><th>GPU-process CPU, eager</th><th>Lazy</th></tr></thead><tbody>
+<tr><td>Rotated</td><td>60.6</td><td>60.8</td><td>0.6</td><td>0.5</td><td>63.9</td><td>64.5</td></tr>
+<tr><td>One spinner per core</td><td>65.7</td><td>66.1</td><td>0.8</td><td>0.8</td><td>64.3</td><td>63.5</td></tr>
+<tr><td>Four spinners per core</td><td>121.5</td><td>134.6</td><td>3.0</td><td>1.0</td><td>67.4</td><td>65.3</td></tr>
+</tbody></table></div>
+<p>The same draw took about half a millisecond one frame later, so nearly all of the first draw is one-time work. Shader and pipeline compilation is the likely content, but this study did not split it from other first-use work. A warm HTTP cache does not avoid it.</p>
+<p>The first drawn frame issued one of two GL command lists, with 104 or 109 calls. The five extra calls set initial clear state, probably because no empty frame had been drawn yet. Both modes produced both lists.</p>
+
+<h2>Testing contention</h2>
+<p>One busy process per core was not enough to reach the Stage 2 numbers. Four per core were: medians rose to 133.3 ms eager and 153.0 ms lazy, with a maximum of 428.0 ms. GPU-process CPU time stayed near its normal level, so the same work waited longer for a core. The paired difference was −4.2 (−23.6 to 22.0) ms. The two medians still differ by 20 ms, which shows how easily a loaded machine creates a gap between equal cases.</p>
+<p>This shows that contention can cause the historical pattern. It does not prove that it did. An unrelated test job on the same machine started at 16:21:49 and was still using about one core at 16:36, so it overlapped the Stage 2 benchmark at 16:24–16:25. One core alone does not explain the spikes. It was no longer running when checked just before this study.</p>
+
+<h2>Observer effect</h2>
+<div class="scroll"><table><caption>Observer effect: instrumented minus original viewer, paired by round, median ms (95% CI).</caption><thead><tr><th>Instrument</th><th>Cache</th><th>Mode</th><th>First frame</th><th>Before draw</th><th>Draw</th></tr></thead><tbody>
+<tr><td>Diagnostic bundle</td><td>cold</td><td>eager</td><td>2.8 (−0.8 to 7.5)</td><td>1.0 (−1.6 to 3.8)</td><td>1.4 (−0.1 to 2.7)</td></tr>
+<tr><td>Diagnostic bundle</td><td>cold</td><td>lazy</td><td>−1.1 (−3.2 to 1.4)</td><td>−1.1 (−2.7 to 1.1)</td><td>−0.3 (−1.5 to 0.6)</td></tr>
+<tr><td>Diagnostic bundle</td><td>warm</td><td>eager</td><td>4.5 (−1.4 to 10.7)</td><td>3.9 (−1.1 to 9.3)</td><td>0.4 (−0.7 to 1.9)</td></tr>
+<tr><td>Diagnostic bundle</td><td>warm</td><td>lazy</td><td>8.6 (0.5 to 12.1)</td><td>6.2 (−0.3 to 10.2)</td><td>0.0 (−1.6 to 1.1)</td></tr>
+<tr><td>Chromium trace</td><td>cold</td><td>eager</td><td>3.6 (−1.6 to 6.2)</td><td>1.1 (−0.8 to 4.9)</td><td>0.5 (−0.3 to 2.0)</td></tr>
+<tr><td>Chromium trace</td><td>cold</td><td>lazy</td><td>0.5 (−2.4 to 7.2)</td><td>0.2 (−2.0 to 5.1)</td><td>0.4 (−1.5 to 1.4)</td></tr>
+<tr><td>Chromium trace</td><td>warm</td><td>eager</td><td>0.2 (−2.9 to 10.7)</td><td>−0.5 (−2.1 to 7.9)</td><td>0.1 (−1.0 to 1.2)</td></tr>
+<tr><td>Chromium trace</td><td>warm</td><td>lazy</td><td>2.3 (−1.4 to 9.6)</td><td>1.8 (−0.5 to 6.5)</td><td>−0.9 (−2.2 to 0.7)</td></tr>
+</tbody></table></div>
+<p>Draw time is unaffected within about 3 ms. The diagnostic bundle made the warm lazy first frame slower, mostly before the draw. A larger page moves the moment of opening relative to the animation frame, and that wait can change by up to 16.7 ms. Use the original-viewer rows for totals and the diagnostic rows for proportions. Reading GPU-process CPU time added a short pause between page load and opening in every cell, which Stage 2 did not have.</p>
+
+<h2>Run it</h2>
+<p>From <code>v2/</code>, after <code>bun install --frozen-lockfile</code>:</p>
+<p><code>bunx playwright test --config benchmarks/investigation/playwright.config.ts</code><br>
+<code>bun benchmarks/investigation/analyze.ts</code><br><code>bun test ./benchmarks/investigation/</code></p>
+<p>The default study rotates the viewer configurations. To repeat the optional CPU load experiments, prefix the first command with <code>LAB_CONTENTION=1</code>. These can occupy all cores. The integrated runner also bounds the lifetime of each helper process. Raw files are never overwritten. The analysis uses the newest file for each study, including previously saved contention runs if those are skipped. It rewrites <code>samples.csv</code> and <code>summary.json</code>. This page is a snapshot.</p>
+
+<h2>Method and limits</h2>
+<ul>
+<li>ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver). Chromium Headless Shell 160.0.8195.19, muted, darwin 25.6.0 Apple M3, on battery. The study recorded the power source only.</li>
+<li>The Stage 2 server and viewer ran unmodified. The diagnostic page loads the same viewer after installing observers. Nothing routes requests. Every cold asset had a nonzero transfer size and every warm asset had zero.</li>
+<li>Warm pages returned to an empty page between samples, so their render loops did not compete with other samples. Stage 2 reloaded one page directly.</li>
+<li>One pilot round of every cell is kept in the raw files, marked, and excluded. No timed run was excluded. p95 is the 19th of 20 values.</li>
+<li>The browser clock resolves 0.1 ms, so JSON and upload figures near that value only show that the work is small. Upload rows time the GL calls on the main thread. The device side of an upload falls inside the readback wait.</li>
+<li>This covers one small model with no initial texture, on a software renderer. It says nothing about hardware GPUs or larger assets.</li>
+<li>The machine was not idle. A median of 1.3 of 8 cores was busy just before each sample.</li>
+</ul>
+<h2>Recommendation</h2>
+<p>Do not change the loader in response to the 51.4% figure. Treat it as unexplained variation between runs, and interleave modes in later benchmarks. To speed up the first frame of this model on this renderer, look at the first draw, not at loading.</p>
+<p class="meta"><a href="results/samples.csv">320 timed samples</a> · <a href="results/summary.json">All summaries</a> · Raw runs: <a href="results/rotated-2026-12-16T00-40-28-103Z.json">rotated</a> · <a href="results/contended-2026-12-16T00-40-42-777Z.json">contended</a> · <a href="results/overloaded-2026-12-16T00-42-07-593Z.json">overloaded</a></p>
+</body></html>

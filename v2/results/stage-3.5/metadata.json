@@ -1,0 +1,228 @@
+{
+  "check": false,
+  "info": {
+    "devices": [
+      {
+        "vendorId": 4203,
+        "deviceId": 0,
+        "vendorString": "Google Inc. (Apple)",
+        "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Version 26.6.2 (Build 25G83))",
+        "driverVendor": "Apple",
+        "driverVersion": "26.6.2"
+      }
+    ],
+    "features": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "skia_graphite": "enabled_on",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    },
+    "version": "158.0.8127.108",
+    "executablePath": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+    "args": [
+      "--mute-audio",
+      "--enable-gpu",
+      "--disable-software-rasterizer",
+      "--use-angle=metal",
+      "--disk-cache-size=536870912"
+    ]
+  },
+  "started": "2026-12-16T17:42:57.465Z",
+  "power": {
+    "supply": "Now drawing from 'Battery Power'",
+    "percent": 32,
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "head": "eedd9a2f70079b8e2adc9f3d384e1975a8954833",
+  "rounds": [
+    {
+      "round": 0,
+      "time": "2026-12-16T17:42:57.507Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 32,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 1,
+      "time": "2026-12-16T17:43:01.997Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 32,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 2,
+      "time": "2026-12-16T17:43:19.932Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 31,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 3,
+      "time": "2026-12-16T17:43:25.578Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 31,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 4,
+      "time": "2026-12-16T17:43:28.971Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 31,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 5,
+      "time": "2026-12-16T17:43:32.424Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 31,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 6,
+      "time": "2026-12-16T17:43:35.910Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 31,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 7,
+      "time": "2026-12-16T17:43:43.314Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 31,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 8,
+      "time": "2026-12-16T17:43:47.683Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 31,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 9,
+      "time": "2026-12-16T17:43:54.193Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 31,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 10,
+      "time": "2026-12-16T17:44:02.757Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 31,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 11,
+      "time": "2026-12-16T17:44:07.128Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 31,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 12,
+      "time": "2026-12-16T17:44:14.743Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 31,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 13,
+      "time": "2026-12-16T17:44:19.430Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 31,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 14,
+      "time": "2026-12-16T17:44:23.075Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 30,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 15,
+      "time": "2026-12-16T17:44:38.110Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 30,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 16,
+      "time": "2026-12-16T17:44:43.785Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 30,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 17,
+      "time": "2026-12-16T17:44:50.387Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 30,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 18,
+      "time": "2026-12-16T17:44:54.883Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 30,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    },
+    {
+      "round": 19,
+      "time": "2026-12-16T17:45:00.688Z",
+      "power": {
+        "supply": "Now drawing from 'Battery Power'",
+        "percent": 30,
+        "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+      }
+    }
+  ]
+}

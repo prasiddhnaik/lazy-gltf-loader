@@ -4,6 +4,53 @@
 
 > 注: 适用于`THREE R129`，较老 THREE 版本可能需要从对应的 GLTFLoader 重新适配
 
+## v2 按需加载节点和动画（实验版）
+
+在仓库根目录运行 `bun run test`。需要 Bun、Node.js 和 tar。首次运行会安装
+`v2/` 中锁定的依赖和 Playwright 的 Chromium 无头浏览器，然后执行类型检查、
+模型验证、单元测试、浏览器测试、动画参考测试、压缩资源测试和独立应用安装验证。实验代码使用 Three.js r187，原有 r129 入口保持不变。
+详见[第一阶段的性能数据](v2/results/stage-1.html)和[第二阶段的生命周期与动画验证](v2/results/stage-2.html)。
+
+v2 的 ESM 入口位于 `v2/src/index.ts`。`detach` 暂时移除可选节点，重新加载会保留对象身份。
+`release` 移除可选节点，释放不再共享的资源。再次加载会创建新对象。
+这两个操作仅适用于 `exclude` 中的根节点。加载期间调用任一操作都会取消该节点的挂载。
+单独取消一个调用者的 `signal` 不影响正在等待同一节点的其他调用者。
+
+```ts
+const controller = new AbortController()
+const session = await createOpen(loader)(url, { exclude: ['Interior'] })
+scene.add(session.scene)
+await session.loadNode('Interior', { signal: controller.signal })
+session.detach('Interior')
+await session.loadNode('Interior')
+session.release('Interior')
+session.scene.removeFromParent()
+session.dispose()
+```
+
+`getNodeById(index)` 按 glTF 原始索引查询已挂载的节点，不会触发下载。使用 `loadClip` 或 `loadClips` 按需加载动画。
+请先挂载所有目标节点。释放节点后再次加载时，需重新获取动画片段。
+
+在 `v2` 目录执行 `bun run package:local` 生成本地安装包。参阅[迁移指南](v2/migration.html)和[第四阶段验证报告](v2/results/stage-4/index.html)。
+启动下方的本地服务后，访问 `/compression` 可以查看 Draco、Meshopt 和 KTX2 的分阶段请求与资源释放。
+
+## v2 压缩角色与稳定性验证
+
+在 `v2` 目录运行 `bun run hardening`，可执行完整的自动检查、压缩角色对比、循环释放和版本兼容性测试。
+首次运行会下载并校验指定版本的 Khronos Fox 和 BrainStem 文件。启动本地服务后，访问 `/endurance`
+切换场景并导出测试结果。参阅[第四阶段后续验证报告](v2/results/stage-4.5/index.html)。
+
+## v2 本地性能验证
+
+在仓库根目录执行 `bun run test` 后，进入 `v2` 目录运行 `bun run dashboard`，
+打开终端显示的本机地址。第一次运行会下载并校验固定版本的 Khronos 示例文件。
+选择内置模型，或用 “Your own files…” 导入 glTF 和对应的二进制、贴图文件。
+也可以单独导入两个手动拆分的 GLB。自选文件保留在浏览器本地。
+
+“Live comparison” 比较当前浏览器中的加载方式，不控制缓存或网速。
+“Recorded runs” 展示独立测量的冷缓存和热缓存结果，可筛选并导出 JSON 或 CSV。
+参见[性能验证报告、原始数据和复现方法](v2/results/stage-2.5/index.html)。
+
 ## DEMO
 
 [DEMO 地址](https://deepkolos.github.io/lazy-gltf-loader/examples/index.html)

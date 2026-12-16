@@ -1,0 +1,7 @@
+{
+  "status": "skipped",
+  "version": "Included with Safari 26.6.2 (21624.5.1.11.3)",
+  "reason": "Error: 500 Could not create a session: You must enable 'Allow remote automation' in the Developer section of Safari Settings to control Safari via WebDriver.",
+  "sha256": "fe0b6545f936f3b6a2e2f5908e5ea2a4350e7fc08bcd480d6100b856f046dc75",
+  "results": []
+}

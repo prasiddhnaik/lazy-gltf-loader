@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compression and release · glTF loader</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/compression.css">
+<script type="module" src="/compression.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Compression and release</h1>
+  <p>Load the interior, detach it, then release it. Follow the requests and GPU resource counts at each step.</p>
+  <nav><a href="/">Scene benchmarks</a><a href="/motion">Animations</a><a href="/migration">Migration guide</a><a href="/endurance">Endurance</a></nav>
+</header>
+<main>
+  <div class="actions">
+    <label class="field">Vehicle encoding
+      <select id="model">
+        <option value="combined">Draco + Meshopt + KTX2</option>
+        <option value="draco">Draco geometry</option>
+        <option value="meshopt">Meshopt geometry</option>
+        <option value="ktx2">KTX2 texture</option>
+      </select>
+    </label>
+    <button id="load" class="primary" disabled>Load interior</button>
+    <button id="detach" disabled>Detach</button>
+    <button id="release" disabled>Release</button>
+    <button id="reset" disabled>Reopen scene</button>
+    <button id="export" disabled>Export JSON</button>
+  </div>
+  <p id="status" role="status">Opening the vehicle…</p>
+  <div class="workspace">
+    <section class="view">
+      <canvas aria-label="Vehicle geometry and optional checkerboard interior"></canvas>
+      <div><small>Drag to orbit · Scroll to zoom</small><button id="camera">Reset view</button></div>
+    </section>
+    <section class="trace">
+      <h2>Session activity</h2>
+      <dl>
+        <div><dt>Model transfer</dt><dd id="modelBytes">—</dd></div>
+        <div><dt>Decoder transfer</dt><dd id="decoderBytes">—</dd></div>
+        <div><dt>Geometries</dt><dd id="geometries">—</dd></div>
+        <div><dt>Textures</dt><dd id="textures">—</dd></div>
+      </dl>
+      <h3>Requests by action</h3>
+      <div id="requests" tabindex="0"></div>
+    </section>
+  </div>
+  <p id="device"></p>
+  <p class="note">Detach keeps the decoded resources for remount. Release frees resources once their last owner leaves. The application reuses its decoders across scenes. Meshopt is included in the page bundle. Other decoder files appear when requested.</p>
+  <p class="note">Model requests bypass HTTP caching. Transfers include HTTP overhead. Counts include renderer-owned resources and do not measure GPU bytes. <a href="/compression/report/index.html">Read the release assessment</a>.</p>
+</main>
+</body></html>

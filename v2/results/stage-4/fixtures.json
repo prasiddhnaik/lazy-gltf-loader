@@ -1,0 +1,391 @@
+{
+  "manifest": {
+    "source": "/fixtures/vehicle/vehicle.gltf",
+    "encoders": {
+      "draco3dgltf": "1.5.9",
+      "meshoptimizer": "1.1.1",
+      "@gpu-tex-enc/basis": "1.16.4"
+    },
+    "variants": {
+      "draco": {
+        "url": "/extensions/fixtures/draco/vehicle.gltf",
+        "extensions": [
+          "KHR_draco_mesh_compression"
+        ],
+        "resources": [
+          {
+            "uri": "geometry/body.drc",
+            "encoding": "KHR_draco_mesh_compression",
+            "branch": "Body",
+            "rawBytes": 840,
+            "bytes": 212,
+            "sha256": "c5276941431c611f9d65322a93dea3eab92d69e4b6e8e5fac259b05f7019d10e"
+          },
+          {
+            "uri": "branches/interior/interior.drc",
+            "encoding": "KHR_draco_mesh_compression",
+            "branch": "Interior",
+            "rawBytes": 840,
+            "bytes": 212,
+            "sha256": "4c45797596d1802d0ba82f438ff6b4ca9b3e471f4172be6ed100e1920af4ffc5"
+          },
+          {
+            "uri": "branches/interior/textures/interior.png",
+            "encoding": "none",
+            "branch": "Interior",
+            "rawBytes": 220,
+            "bytes": 220,
+            "sha256": "0da597ed50de5d29daa59bec4b2f57aee992668484e3fd96bbae14d248b5891d"
+          }
+        ]
+      },
+      "meshopt": {
+        "url": "/extensions/fixtures/meshopt/vehicle.gltf",
+        "extensions": [
+          "EXT_meshopt_compression"
+        ],
+        "resources": [
+          {
+            "uri": "geometry/body.bin",
+            "encoding": "none",
+            "branch": "Body",
+            "rawBytes": 840,
+            "bytes": 840,
+            "sha256": "ce520e7b0461bc888bb12cf49cb6748f21710b1f912a0eb82377e74ad8f2507e"
+          },
+          {
+            "uri": "branches/interior/interior.bin",
+            "encoding": "EXT_meshopt_compression",
+            "branch": "Interior",
+            "rawBytes": 840,
+            "bytes": 340,
+            "sha256": "d4904803eb56cb00f54f485255206b712265b6f5fcc7cab7942f66d752a3c3ab"
+          },
+          {
+            "uri": "branches/interior/textures/interior.png",
+            "encoding": "none",
+            "branch": "Interior",
+            "rawBytes": 220,
+            "bytes": 220,
+            "sha256": "0da597ed50de5d29daa59bec4b2f57aee992668484e3fd96bbae14d248b5891d"
+          }
+        ]
+      },
+      "ktx2": {
+        "url": "/extensions/fixtures/ktx2/vehicle.gltf",
+        "extensions": [
+          "KHR_texture_basisu"
+        ],
+        "resources": [
+          {
+            "uri": "geometry/body.bin",
+            "encoding": "none",
+            "branch": "Body",
+            "rawBytes": 840,
+            "bytes": 840,
+            "sha256": "ce520e7b0461bc888bb12cf49cb6748f21710b1f912a0eb82377e74ad8f2507e"
+          },
+          {
+            "uri": "branches/interior/interior.bin",
+            "encoding": "none",
+            "branch": "Interior",
+            "rawBytes": 840,
+            "bytes": 840,
+            "sha256": "a1b13878101dc2f938def5095122f74a5dea2a8e3a973bfe2f1a6c86e6084297"
+          },
+          {
+            "uri": "branches/interior/textures/interior.ktx2",
+            "encoding": "KHR_texture_basisu ETC1S",
+            "branch": "Interior",
+            "rawBytes": 16384,
+            "bytes": 757,
+            "sha256": "1a4e5216ec63d72305e2f0e0194db62c74c28bf3bf52b57f6f261d6bcea27711"
+          }
+        ]
+      },
+      "combined": {
+        "url": "/extensions/fixtures/combined/vehicle.gltf",
+        "extensions": [
+          "KHR_draco_mesh_compression",
+          "EXT_meshopt_compression",
+          "KHR_texture_basisu"
+        ],
+        "resources": [
+          {
+            "uri": "geometry/body.bin",
+            "encoding": "EXT_meshopt_compression",
+            "branch": "Body",
+            "rawBytes": 840,
+            "bytes": 340,
+            "sha256": "4892a91fe70eb24246fd75b4d626c733128fad2887e03d9e89ad1398862699f2"
+          },
+          {
+            "uri": "branches/interior/interior.drc",
+            "encoding": "KHR_draco_mesh_compression",
+            "branch": "Interior",
+            "rawBytes": 840,
+            "bytes": 212,
+            "sha256": "4c45797596d1802d0ba82f438ff6b4ca9b3e471f4172be6ed100e1920af4ffc5"
+          },
+          {
+            "uri": "branches/interior/seat/seat.bin",
+            "encoding": "EXT_meshopt_compression",
+            "branch": "Interior",
+            "rawBytes": 840,
+            "bytes": 340,
+            "sha256": "d4904803eb56cb00f54f485255206b712265b6f5fcc7cab7942f66d752a3c3ab"
+          },
+          {
+            "uri": "branches/interior/textures/interior.ktx2",
+            "encoding": "KHR_texture_basisu UASTC",
+            "branch": "Interior",
+            "rawBytes": 16384,
+            "bytes": 607,
+            "sha256": "e68c88ae38aab487324853544779598965a4c33ec32ec129965dbb4f894bcaf7"
+          }
+        ]
+      }
+    }
+  },
+  "validator": "2.0.0-dev.3.10",
+  "issues": {
+    "/extensions/fixtures/combined/vehicle.gltf": {
+      "numErrors": 0,
+      "numWarnings": 2,
+      "numInfos": 8,
+      "numHints": 0,
+      "messages": [
+        {
+          "code": "UNSUPPORTED_EXTENSION",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'KHR_draco_mesh_compression'.",
+          "severity": 2,
+          "pointer": "/extensionsUsed/0"
+        },
+        {
+          "code": "UNSUPPORTED_EXTENSION",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.",
+          "severity": 2,
+          "pointer": "/extensionsUsed/1"
+        },
+        {
+          "code": "UNSUPPORTED_EXTENSION",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'KHR_texture_basisu'.",
+          "severity": 2,
+          "pointer": "/extensionsUsed/2"
+        },
+        {
+          "code": "VALUE_NOT_IN_LIST",
+          "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+          "severity": 1,
+          "pointer": "/images/0/mimeType"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/buffers/0"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/buffers/3"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/bufferViews/4"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/images/0"
+        },
+        {
+          "code": "IMAGE_UNRECOGNIZED_FORMAT",
+          "message": "Image format not recognized.",
+          "severity": 1,
+          "pointer": "/images/0"
+        }
+      ],
+      "truncated": false
+    },
+    "/extensions/fixtures/draco/vehicle.gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 4,
+      "numHints": 0,
+      "messages": [
+        {
+          "code": "UNSUPPORTED_EXTENSION",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'KHR_draco_mesh_compression'.",
+          "severity": 2,
+          "pointer": "/extensionsUsed/0"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/bufferViews/0"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/bufferViews/1"
+        }
+      ],
+      "truncated": false
+    },
+    "/extensions/fixtures/ktx2/vehicle.gltf": {
+      "numErrors": 0,
+      "numWarnings": 2,
+      "numInfos": 3,
+      "numHints": 0,
+      "messages": [
+        {
+          "code": "UNSUPPORTED_EXTENSION",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'KHR_texture_basisu'.",
+          "severity": 2,
+          "pointer": "/extensionsUsed/0"
+        },
+        {
+          "code": "VALUE_NOT_IN_LIST",
+          "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+          "severity": 1,
+          "pointer": "/images/0/mimeType"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/images/0"
+        },
+        {
+          "code": "IMAGE_UNRECOGNIZED_FORMAT",
+          "message": "Image format not recognized.",
+          "severity": 1,
+          "pointer": "/images/0"
+        }
+      ],
+      "truncated": false
+    },
+    "/extensions/fixtures/meshopt/vehicle.gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 3,
+      "numHints": 0,
+      "messages": [
+        {
+          "code": "UNSUPPORTED_EXTENSION",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.",
+          "severity": 2,
+          "pointer": "/extensionsUsed/0"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/buffers/1"
+        }
+      ],
+      "truncated": false
+    }
+  },
+  "files": {
+    "/extensions/fixtures/combined/vehicle.gltf": {
+      "bytes": 8172,
+      "sha256": "e392936f5bc81fff75df87a29fa29ba8ca82327e2bad18dbbc8afc1f70626cb3"
+    },
+    "/extensions/fixtures/combined/geometry/body.bin": {
+      "bytes": 340,
+      "sha256": "4892a91fe70eb24246fd75b4d626c733128fad2887e03d9e89ad1398862699f2"
+    },
+    "/extensions/fixtures/combined/branches/interior/interior.drc": {
+      "bytes": 212,
+      "sha256": "4c45797596d1802d0ba82f438ff6b4ca9b3e471f4172be6ed100e1920af4ffc5"
+    },
+    "/extensions/fixtures/combined/branches/interior/seat/seat.bin": {
+      "bytes": 340,
+      "sha256": "d4904803eb56cb00f54f485255206b712265b6f5fcc7cab7942f66d752a3c3ab"
+    },
+    "/extensions/fixtures/combined/branches/interior/textures/interior.ktx2": {
+      "bytes": 607,
+      "sha256": "e68c88ae38aab487324853544779598965a4c33ec32ec129965dbb4f894bcaf7"
+    },
+    "/extensions/fixtures/draco/vehicle.gltf": {
+      "bytes": 4881,
+      "sha256": "449f5d07e465ded5f34dcfbec3a17b27e7595e36789a900754f2ea1499541399"
+    },
+    "/extensions/fixtures/draco/geometry/body.drc": {
+      "bytes": 212,
+      "sha256": "c5276941431c611f9d65322a93dea3eab92d69e4b6e8e5fac259b05f7019d10e"
+    },
+    "/extensions/fixtures/draco/branches/interior/interior.drc": {
+      "bytes": 212,
+      "sha256": "4c45797596d1802d0ba82f438ff6b4ca9b3e471f4172be6ed100e1920af4ffc5"
+    },
+    "/extensions/fixtures/draco/branches/interior/textures/interior.png": {
+      "bytes": 220,
+      "sha256": "0da597ed50de5d29daa59bec4b2f57aee992668484e3fd96bbae14d248b5891d"
+    },
+    "/extensions/fixtures/ktx2/vehicle.gltf": {
+      "bytes": 4997,
+      "sha256": "6aeda4959410302e43d7ab91121bbe364eb36e1172ee186b09a531f7052ba873"
+    },
+    "/extensions/fixtures/ktx2/geometry/body.bin": {
+      "bytes": 840,
+      "sha256": "ce520e7b0461bc888bb12cf49cb6748f21710b1f912a0eb82377e74ad8f2507e"
+    },
+    "/extensions/fixtures/ktx2/branches/interior/interior.bin": {
+      "bytes": 840,
+      "sha256": "a1b13878101dc2f938def5095122f74a5dea2a8e3a973bfe2f1a6c86e6084297"
+    },
+    "/extensions/fixtures/ktx2/branches/interior/textures/interior.ktx2": {
+      "bytes": 757,
+      "sha256": "1a4e5216ec63d72305e2f0e0194db62c74c28bf3bf52b57f6f261d6bcea27711"
+    },
+    "/extensions/fixtures/meshopt/vehicle.gltf": {
+      "bytes": 6027,
+      "sha256": "c269656cdf1fc2fb34bad19829cfc0be9cbc90e543552d0bcd68d133ccde6c83"
+    },
+    "/extensions/fixtures/meshopt/geometry/body.bin": {
+      "bytes": 840,
+      "sha256": "ce520e7b0461bc888bb12cf49cb6748f21710b1f912a0eb82377e74ad8f2507e"
+    },
+    "/extensions/fixtures/meshopt/branches/interior/interior.bin": {
+      "bytes": 340,
+      "sha256": "d4904803eb56cb00f54f485255206b712265b6f5fcc7cab7942f66d752a3c3ab"
+    },
+    "/extensions/fixtures/meshopt/branches/interior/textures/interior.png": {
+      "bytes": 220,
+      "sha256": "0da597ed50de5d29daa59bec4b2f57aee992668484e3fd96bbae14d248b5891d"
+    }
+  }
+}

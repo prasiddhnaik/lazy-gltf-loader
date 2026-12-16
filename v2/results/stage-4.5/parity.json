@@ -1,0 +1,2008 @@
+{
+  "chrome": {
+    "sha256": "fe0b6545f936f3b6a2e2f5908e5ea2a4350e7fc08bcd480d6100b856f046dc75",
+    "target": "chrome",
+    "browser": "160.0.8195.19",
+    "info": {
+      "devices": [
+        {
+          "vendorId": 4203,
+          "deviceId": 0,
+          "vendorString": "Google Inc. (Apple)",
+          "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Version 26.6.2 (Build 25G83))",
+          "driverVendor": "Apple",
+          "driverVersion": "26.6.2"
+        }
+      ],
+      "features": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      },
+      "version": "160.0.8195.19",
+      "args": [
+        "--mute-audio",
+        "--enable-gpu",
+        "--disable-software-rasterizer",
+        "--use-angle=metal"
+      ]
+    },
+    "source": {
+      "fox": {
+        "accessors": 71,
+        "byteExact": 71,
+        "indexedTriangles": 0,
+        "rotatedTriangles": 0
+      },
+      "brainstem": {
+        "accessors": 372,
+        "byteExact": 313,
+        "indexedTriangles": 61666,
+        "rotatedTriangles": 20789
+      }
+    },
+    "parity": [
+      {
+        "label": "fox/fox",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+        "requests": 32,
+        "startup": [
+          "/characters/fox/fox.gltf"
+        ],
+        "eager": [
+          "/characters/fox/fox.gltf",
+          "/characters/fox/mesh.bin",
+          "/characters/fox/run.bin",
+          "/characters/fox/survey.bin",
+          "/characters/fox/texture.ktx2",
+          "/characters/fox/walk.bin"
+        ],
+        "tracks": [
+          {
+            "channels": 21,
+            "keyframes": 1743,
+            "name": "Survey"
+          },
+          {
+            "channels": 21,
+            "keyframes": 378,
+            "name": "Walk"
+          },
+          {
+            "channels": 21,
+            "keyframes": 525,
+            "name": "Run"
+          }
+        ],
+        "totals": {
+          "poses": 46,
+          "vertexComparisons": 158976,
+          "maxNodeDelta": 0,
+          "maxVertexDelta": 0,
+          "minMovement": 0.06673598690902403,
+          "lazyStockPixels": 0,
+          "surfacePixels": 0,
+          "originalPixels": {
+            "different": 3202,
+            "max": 27,
+            "mean": 0.24283629100407159
+          },
+          "minCovered": 13017
+        },
+        "control": {
+          "nodes": 0.004535751132509702,
+          "vertices": 0.0052088963058780635,
+          "count": 1728
+        },
+        "memory": {
+          "loaded": {
+            "geometries": 3,
+            "textures": 7
+          },
+          "released": {
+            "geometries": 2,
+            "textures": 5
+          }
+        },
+        "texture": {
+          "compressed": true,
+          "format": 37808,
+          "width": 1024,
+          "mipmaps": 11
+        },
+        "cycles": 3
+      },
+      {
+        "label": "brainstem/Body",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+        "requests": 17,
+        "startup": [
+          "/characters/brainstem/brainstem.gltf"
+        ],
+        "eager": [
+          "/characters/brainstem/brainstem.gltf",
+          "/characters/brainstem/mesh.bin",
+          "/characters/brainstem/motion.bin"
+        ],
+        "tracks": [
+          {
+            "channels": 57,
+            "keyframes": 74613,
+            "name": "animation_0"
+          }
+        ],
+        "totals": {
+          "poses": 14,
+          "vertexComparisons": 956452,
+          "maxNodeDelta": 0,
+          "maxVertexDelta": 0,
+          "minMovement": 0.2377436487067738,
+          "lazyStockPixels": 0,
+          "surfacePixels": 0,
+          "originalPixels": {
+            "different": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "minCovered": 15814
+        },
+        "control": {
+          "nodes": 0.00009568712293223092,
+          "vertices": 0.000016972680446591948,
+          "count": 34159
+        },
+        "memory": {
+          "loaded": {
+            "geometries": 177,
+            "textures": 4
+          },
+          "released": {
+            "geometries": 118,
+            "textures": 3
+          }
+        },
+        "texture": null,
+        "cycles": 3
+      },
+      {
+        "label": "brainstem/BrainStem",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+        "requests": 17,
+        "startup": [
+          "/characters/brainstem/brainstem.gltf"
+        ],
+        "eager": [
+          "/characters/brainstem/brainstem.gltf",
+          "/characters/brainstem/mesh.bin",
+          "/characters/brainstem/motion.bin"
+        ],
+        "tracks": [
+          {
+            "channels": 57,
+            "keyframes": 74613,
+            "name": "animation_0"
+          }
+        ],
+        "totals": {
+          "poses": 14,
+          "vertexComparisons": 956452,
+          "maxNodeDelta": 0,
+          "maxVertexDelta": 0,
+          "minMovement": 0.2377436487067738,
+          "lazyStockPixels": 0,
+          "surfacePixels": 0,
+          "originalPixels": {
+            "different": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "minCovered": 15814
+        },
+        "control": {
+          "nodes": 0.00009568712293223092,
+          "vertices": 0.000016972680446591948,
+          "count": 34159
+        },
+        "memory": {
+          "loaded": {
+            "geometries": 177,
+            "textures": 4
+          },
+          "released": {
+            "geometries": 118,
+            "textures": 3
+          }
+        },
+        "texture": null,
+        "cycles": 3
+      }
+    ],
+    "shared": {
+      "bodies": [
+        30,
+        29
+      ],
+      "joints": 18,
+      "disposals": 1,
+      "swaps": 10,
+      "survivingVertices": 13611,
+      "movedCoordinates": 40833
+    },
+    "requests": [
+      {
+        "path": "/characters/fox/fox.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/fox.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/validation/Fox/Fox.gltf",
+        "status": 200
+      },
+      {
+        "path": "/validation/Fox/Fox.bin",
+        "status": 200
+      },
+      {
+        "path": "/validation/Fox/Texture.png",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem0.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem0.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      }
+    ]
+  },
+  "brave": {
+    "sha256": "fe0b6545f936f3b6a2e2f5908e5ea2a4350e7fc08bcd480d6100b856f046dc75",
+    "target": "brave",
+    "browser": "158.0.8127.108",
+    "info": {
+      "devices": [
+        {
+          "vendorId": 4203,
+          "deviceId": 0,
+          "vendorString": "Google Inc. (Apple)",
+          "deviceString": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Version 26.6.2 (Build 25G83))",
+          "driverVendor": "Apple",
+          "driverVersion": "26.6.2"
+        }
+      ],
+      "features": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      },
+      "version": "158.0.8127.108",
+      "args": [
+        "--mute-audio",
+        "--enable-gpu",
+        "--disable-software-rasterizer",
+        "--use-angle=metal"
+      ]
+    },
+    "source": {
+      "fox": {
+        "accessors": 71,
+        "byteExact": 71,
+        "indexedTriangles": 0,
+        "rotatedTriangles": 0
+      },
+      "brainstem": {
+        "accessors": 372,
+        "byteExact": 313,
+        "indexedTriangles": 61666,
+        "rotatedTriangles": 20789
+      }
+    },
+    "parity": [
+      {
+        "label": "fox/fox",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+        "requests": 32,
+        "startup": [
+          "/characters/fox/fox.gltf"
+        ],
+        "eager": [
+          "/characters/fox/fox.gltf",
+          "/characters/fox/mesh.bin",
+          "/characters/fox/run.bin",
+          "/characters/fox/survey.bin",
+          "/characters/fox/texture.ktx2",
+          "/characters/fox/walk.bin"
+        ],
+        "tracks": [
+          {
+            "channels": 21,
+            "keyframes": 1743,
+            "name": "Survey"
+          },
+          {
+            "channels": 21,
+            "keyframes": 378,
+            "name": "Walk"
+          },
+          {
+            "channels": 21,
+            "keyframes": 525,
+            "name": "Run"
+          }
+        ],
+        "totals": {
+          "poses": 46,
+          "vertexComparisons": 158976,
+          "maxNodeDelta": 0,
+          "maxVertexDelta": 0,
+          "minMovement": 0.06673598690902403,
+          "lazyStockPixels": 0,
+          "surfacePixels": 0,
+          "originalPixels": {
+            "different": 3202,
+            "max": 27,
+            "mean": 0.24283629100407159
+          },
+          "minCovered": 13017
+        },
+        "control": {
+          "nodes": 0.004535751132509702,
+          "vertices": 0.0052088963058780635,
+          "count": 1728
+        },
+        "memory": {
+          "loaded": {
+            "geometries": 3,
+            "textures": 7
+          },
+          "released": {
+            "geometries": 2,
+            "textures": 5
+          }
+        },
+        "texture": {
+          "compressed": true,
+          "format": 37808,
+          "width": 1024,
+          "mipmaps": 11
+        },
+        "cycles": 3
+      },
+      {
+        "label": "brainstem/Body",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+        "requests": 17,
+        "startup": [
+          "/characters/brainstem/brainstem.gltf"
+        ],
+        "eager": [
+          "/characters/brainstem/brainstem.gltf",
+          "/characters/brainstem/mesh.bin",
+          "/characters/brainstem/motion.bin"
+        ],
+        "tracks": [
+          {
+            "channels": 57,
+            "keyframes": 74613,
+            "name": "animation_0"
+          }
+        ],
+        "totals": {
+          "poses": 14,
+          "vertexComparisons": 956452,
+          "maxNodeDelta": 0,
+          "maxVertexDelta": 0,
+          "minMovement": 0.2377436487067738,
+          "lazyStockPixels": 0,
+          "surfacePixels": 0,
+          "originalPixels": {
+            "different": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "minCovered": 15814
+        },
+        "control": {
+          "nodes": 0.00009568712293223092,
+          "vertices": 0.000016972680446591948,
+          "count": 34159
+        },
+        "memory": {
+          "loaded": {
+            "geometries": 177,
+            "textures": 4
+          },
+          "released": {
+            "geometries": 118,
+            "textures": 3
+          }
+        },
+        "texture": null,
+        "cycles": 3
+      },
+      {
+        "label": "brainstem/BrainStem",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+        "requests": 17,
+        "startup": [
+          "/characters/brainstem/brainstem.gltf"
+        ],
+        "eager": [
+          "/characters/brainstem/brainstem.gltf",
+          "/characters/brainstem/mesh.bin",
+          "/characters/brainstem/motion.bin"
+        ],
+        "tracks": [
+          {
+            "channels": 57,
+            "keyframes": 74613,
+            "name": "animation_0"
+          }
+        ],
+        "totals": {
+          "poses": 14,
+          "vertexComparisons": 956452,
+          "maxNodeDelta": 0,
+          "maxVertexDelta": 0,
+          "minMovement": 0.2377436487067738,
+          "lazyStockPixels": 0,
+          "surfacePixels": 0,
+          "originalPixels": {
+            "different": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "minCovered": 15814
+        },
+        "control": {
+          "nodes": 0.00009568712293223092,
+          "vertices": 0.000016972680446591948,
+          "count": 34159
+        },
+        "memory": {
+          "loaded": {
+            "geometries": 177,
+            "textures": 4
+          },
+          "released": {
+            "geometries": 118,
+            "textures": 3
+          }
+        },
+        "texture": null,
+        "cycles": 3
+      }
+    ],
+    "shared": {
+      "bodies": [
+        30,
+        29
+      ],
+      "joints": 18,
+      "disposals": 1,
+      "swaps": 10,
+      "survivingVertices": 13611,
+      "movedCoordinates": 40833
+    },
+    "requests": [
+      {
+        "path": "/characters/fox/fox.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/fox.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/validation/Fox/Fox.gltf",
+        "status": 200
+      },
+      {
+        "path": "/validation/Fox/Fox.bin",
+        "status": 200
+      },
+      {
+        "path": "/validation/Fox/Texture.png",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem0.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem0.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      }
+    ]
+  },
+  "software": {
+    "sha256": "fe0b6545f936f3b6a2e2f5908e5ea2a4350e7fc08bcd480d6100b856f046dc75",
+    "target": "software",
+    "browser": "160.0.8195.19",
+    "info": null,
+    "source": {
+      "fox": {
+        "accessors": 71,
+        "byteExact": 71,
+        "indexedTriangles": 0,
+        "rotatedTriangles": 0
+      },
+      "brainstem": {
+        "accessors": 372,
+        "byteExact": 313,
+        "indexedTriangles": 61666,
+        "rotatedTriangles": 20789
+      }
+    },
+    "parity": [
+      {
+        "label": "fox/fox",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "requests": 32,
+        "startup": [
+          "/characters/fox/fox.gltf"
+        ],
+        "eager": [
+          "/characters/fox/fox.gltf",
+          "/characters/fox/mesh.bin",
+          "/characters/fox/run.bin",
+          "/characters/fox/survey.bin",
+          "/characters/fox/texture.ktx2",
+          "/characters/fox/walk.bin"
+        ],
+        "tracks": [
+          {
+            "channels": 21,
+            "keyframes": 1743,
+            "name": "Survey"
+          },
+          {
+            "channels": 21,
+            "keyframes": 378,
+            "name": "Walk"
+          },
+          {
+            "channels": 21,
+            "keyframes": 525,
+            "name": "Run"
+          }
+        ],
+        "totals": {
+          "poses": 46,
+          "vertexComparisons": 158976,
+          "maxNodeDelta": 0,
+          "maxVertexDelta": 0,
+          "minMovement": 0.06673598690902403,
+          "lazyStockPixels": 0,
+          "surfacePixels": 0,
+          "originalPixels": {
+            "different": 3095,
+            "max": 28,
+            "mean": 0.23895759717314488
+          },
+          "minCovered": 13018
+        },
+        "control": {
+          "nodes": 0.004535751132509702,
+          "vertices": 0.0052088963058780635,
+          "count": 1728
+        },
+        "memory": {
+          "loaded": {
+            "geometries": 3,
+            "textures": 7
+          },
+          "released": {
+            "geometries": 2,
+            "textures": 5
+          }
+        },
+        "texture": {
+          "compressed": true,
+          "format": 37808,
+          "width": 1024,
+          "mipmaps": 11
+        },
+        "cycles": 3
+      },
+      {
+        "label": "brainstem/Body",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "requests": 17,
+        "startup": [
+          "/characters/brainstem/brainstem.gltf"
+        ],
+        "eager": [
+          "/characters/brainstem/brainstem.gltf",
+          "/characters/brainstem/mesh.bin",
+          "/characters/brainstem/motion.bin"
+        ],
+        "tracks": [
+          {
+            "channels": 57,
+            "keyframes": 74613,
+            "name": "animation_0"
+          }
+        ],
+        "totals": {
+          "poses": 14,
+          "vertexComparisons": 956452,
+          "maxNodeDelta": 0,
+          "maxVertexDelta": 0,
+          "minMovement": 0.2377436487067738,
+          "lazyStockPixels": 0,
+          "surfacePixels": 0,
+          "originalPixels": {
+            "different": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "minCovered": 15813
+        },
+        "control": {
+          "nodes": 0.00009568712293223092,
+          "vertices": 0.000016972680446591948,
+          "count": 34159
+        },
+        "memory": {
+          "loaded": {
+            "geometries": 177,
+            "textures": 4
+          },
+          "released": {
+            "geometries": 118,
+            "textures": 3
+          }
+        },
+        "texture": null,
+        "cycles": 3
+      },
+      {
+        "label": "brainstem/BrainStem",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "requests": 17,
+        "startup": [
+          "/characters/brainstem/brainstem.gltf"
+        ],
+        "eager": [
+          "/characters/brainstem/brainstem.gltf",
+          "/characters/brainstem/mesh.bin",
+          "/characters/brainstem/motion.bin"
+        ],
+        "tracks": [
+          {
+            "channels": 57,
+            "keyframes": 74613,
+            "name": "animation_0"
+          }
+        ],
+        "totals": {
+          "poses": 14,
+          "vertexComparisons": 956452,
+          "maxNodeDelta": 0,
+          "maxVertexDelta": 0,
+          "minMovement": 0.2377436487067738,
+          "lazyStockPixels": 0,
+          "surfacePixels": 0,
+          "originalPixels": {
+            "different": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "minCovered": 15813
+        },
+        "control": {
+          "nodes": 0.00009568712293223092,
+          "vertices": 0.000016972680446591948,
+          "count": 34159
+        },
+        "memory": {
+          "loaded": {
+            "geometries": 177,
+            "textures": 4
+          },
+          "released": {
+            "geometries": 118,
+            "textures": 3
+          }
+        },
+        "texture": null,
+        "cycles": 3
+      }
+    ],
+    "shared": {
+      "bodies": [
+        30,
+        29
+      ],
+      "joints": 18,
+      "disposals": 1,
+      "swaps": 10,
+      "survivingVertices": 13611,
+      "movedCoordinates": 40833
+    },
+    "requests": [
+      {
+        "path": "/characters/fox/fox.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/fox.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/validation/Fox/Fox.gltf",
+        "status": 200
+      },
+      {
+        "path": "/validation/Fox/Fox.bin",
+        "status": 200
+      },
+      {
+        "path": "/validation/Fox/Texture.png",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem0.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem0.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      }
+    ]
+  },
+  "webkit": {
+    "sha256": "fe0b6545f936f3b6a2e2f5908e5ea2a4350e7fc08bcd480d6100b856f046dc75",
+    "target": "webkit",
+    "browser": "27.2",
+    "info": null,
+    "source": {
+      "fox": {
+        "accessors": 71,
+        "byteExact": 71,
+        "indexedTriangles": 0,
+        "rotatedTriangles": 0
+      },
+      "brainstem": {
+        "accessors": 372,
+        "byteExact": 313,
+        "indexedTriangles": 61666,
+        "rotatedTriangles": 20789
+      }
+    },
+    "parity": [
+      {
+        "label": "fox/fox",
+        "gpu": "Apple GPU",
+        "requests": 32,
+        "startup": [
+          "/characters/fox/fox.gltf"
+        ],
+        "eager": [
+          "/characters/fox/fox.gltf",
+          "/characters/fox/mesh.bin",
+          "/characters/fox/run.bin",
+          "/characters/fox/survey.bin",
+          "/characters/fox/texture.ktx2",
+          "/characters/fox/walk.bin"
+        ],
+        "tracks": [
+          {
+            "channels": 21,
+            "keyframes": 1743,
+            "name": "Survey"
+          },
+          {
+            "channels": 21,
+            "keyframes": 378,
+            "name": "Walk"
+          },
+          {
+            "channels": 21,
+            "keyframes": 525,
+            "name": "Run"
+          }
+        ],
+        "totals": {
+          "poses": 46,
+          "vertexComparisons": 158976,
+          "maxNodeDelta": 0,
+          "maxVertexDelta": 0,
+          "minMovement": 0.06673598690902403,
+          "lazyStockPixels": 0,
+          "surfacePixels": 0,
+          "originalPixels": {
+            "different": 3202,
+            "max": 27,
+            "mean": 0.24283629100407159
+          },
+          "minCovered": 13017
+        },
+        "control": {
+          "nodes": 0.004535751132509702,
+          "vertices": 0.0052088963058780635,
+          "count": 1728
+        },
+        "memory": {
+          "loaded": {
+            "geometries": 3,
+            "textures": 7
+          },
+          "released": {
+            "geometries": 2,
+            "textures": 5
+          }
+        },
+        "texture": {
+          "compressed": true,
+          "format": 37808,
+          "width": 1024,
+          "mipmaps": 11
+        },
+        "cycles": 3
+      },
+      {
+        "label": "brainstem/Body",
+        "gpu": "Apple GPU",
+        "requests": 17,
+        "startup": [
+          "/characters/brainstem/brainstem.gltf"
+        ],
+        "eager": [
+          "/characters/brainstem/brainstem.gltf",
+          "/characters/brainstem/mesh.bin",
+          "/characters/brainstem/motion.bin"
+        ],
+        "tracks": [
+          {
+            "channels": 57,
+            "keyframes": 74613,
+            "name": "animation_0"
+          }
+        ],
+        "totals": {
+          "poses": 14,
+          "vertexComparisons": 956452,
+          "maxNodeDelta": 0,
+          "maxVertexDelta": 0,
+          "minMovement": 0.2377436487067738,
+          "lazyStockPixels": 0,
+          "surfacePixels": 0,
+          "originalPixels": {
+            "different": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "minCovered": 15814
+        },
+        "control": {
+          "nodes": 0.00009568712293223092,
+          "vertices": 0.000016972680446591948,
+          "count": 34159
+        },
+        "memory": {
+          "loaded": {
+            "geometries": 177,
+            "textures": 4
+          },
+          "released": {
+            "geometries": 118,
+            "textures": 3
+          }
+        },
+        "texture": null,
+        "cycles": 3
+      },
+      {
+        "label": "brainstem/BrainStem",
+        "gpu": "Apple GPU",
+        "requests": 17,
+        "startup": [
+          "/characters/brainstem/brainstem.gltf"
+        ],
+        "eager": [
+          "/characters/brainstem/brainstem.gltf",
+          "/characters/brainstem/mesh.bin",
+          "/characters/brainstem/motion.bin"
+        ],
+        "tracks": [
+          {
+            "channels": 57,
+            "keyframes": 74613,
+            "name": "animation_0"
+          }
+        ],
+        "totals": {
+          "poses": 14,
+          "vertexComparisons": 956452,
+          "maxNodeDelta": 0,
+          "maxVertexDelta": 0,
+          "minMovement": 0.2377436487067738,
+          "lazyStockPixels": 0,
+          "surfacePixels": 0,
+          "originalPixels": {
+            "different": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "minCovered": 15814
+        },
+        "control": {
+          "nodes": 0.00009568712293223092,
+          "vertices": 0.000016972680446591948,
+          "count": 34159
+        },
+        "memory": {
+          "loaded": {
+            "geometries": 177,
+            "textures": 4
+          },
+          "released": {
+            "geometries": 118,
+            "textures": 3
+          }
+        },
+        "texture": null,
+        "cycles": 3
+      }
+    ],
+    "shared": {
+      "bodies": [
+        30,
+        29
+      ],
+      "joints": 18,
+      "disposals": 1,
+      "swaps": 10,
+      "survivingVertices": 13611,
+      "movedCoordinates": 40833
+    },
+    "requests": [
+      {
+        "path": "/characters/fox/fox.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/fox.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/validation/Fox/Fox.gltf",
+        "status": 200
+      },
+      {
+        "path": "/validation/Fox/Fox.bin",
+        "status": 200
+      },
+      {
+        "path": "/validation/Fox/Texture.png",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/texture.ktx2",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/survey.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/walk.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/fox/run.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem0.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 503
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/validation/BrainStem/BrainStem0.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/brainstem.gltf",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/mesh.bin",
+        "status": 200
+      },
+      {
+        "path": "/characters/brainstem/motion.bin",
+        "status": 200
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+"asset": {"version":"2.0","generator":"loader-animation fixture"},
+"scene": 0,
+"scenes": [{"nodes":[0]}],
+"nodes": [{"name":"Root","children":[1,2,3,4]},{"name":"Arm"},{"name":"Arm"},{"name":"Arm_1"},{},{"name":"Elsewhere"}],
+"animations": [{"name":"duplicates","samplers":[{"input":0,"output":1},{"input":0,"output":2},{"input":0,"output":3},{"input":0,"output":4}],"channels":[{"sampler":0,"target":{"node":1,"path":"translation"}},{"sampler":1,"target":{"node":2,"path":"translation"}},{"sampler":3,"target":{"node":4,"path":"translation"}}]},{"name":"targetless","samplers":[{"input":0,"output":1},{"input":0,"output":2},{"input":0,"output":3},{"input":0,"output":4}],"channels":[{"sampler":0,"target":{"node":1,"path":"translation"}},{"sampler":1,"target":{"path":"translation"}}]},{"name":"outside","samplers":[{"input":0,"output":1},{"input":0,"output":2},{"input":0,"output":3},{"input":0,"output":4}],"channels":[{"sampler":0,"target":{"node":1,"path":"translation"}},{"sampler":1,"target":{"node":5,"path":"translation"}}]},{"name":"collision","samplers":[{"input":0,"output":1},{"input":0,"output":2},{"input":0,"output":3},{"input":0,"output":4}],"channels":[{"sampler":0,"target":{"node":1,"path":"translation"}},{"sampler":1,"target":{"node":2,"path":"translation"}},{"sampler":2,"target":{"node":3,"path":"translation"}},{"sampler":3,"target":{"node":4,"path":"translation"}}]}],
+"accessors": [{"bufferView":0,"componentType":5126,"count":3,"type":"SCALAR","min":[0],"max":[1.25]},{"bufferView":1,"componentType":5126,"count":3,"type":"VEC3"},{"bufferView":2,"componentType":5126,"count":3,"type":"VEC3"},{"bufferView":3,"componentType":5126,"count":3,"type":"VEC3"},{"bufferView":4,"componentType":5126,"count":3,"type":"VEC3"}],
+"bufferViews": [{"buffer":0,"byteOffset":0,"byteLength":12},{"buffer":0,"byteOffset":12,"byteLength":36},{"buffer":0,"byteOffset":48,"byteLength":36},{"buffer":0,"byteOffset":84,"byteLength":36},{"buffer":0,"byteOffset":120,"byteLength":36}],
+"buffers": [{"uri":"names.bin","byteLength":156}]
+}
