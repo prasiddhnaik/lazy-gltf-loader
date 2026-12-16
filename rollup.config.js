@@ -1,33 +1,21 @@
-import json from '@rollup/plugin-json';
-import commonjs from '@rollup/plugin-commonjs';
-import resolve from '@rollup/plugin-node-resolve';
-import { terser } from 'rollup-plugin-terser';
-import pkg from './package.json';
+const { nodeResolve } = require('@rollup/plugin-node-resolve')
+const terser = require('@rollup/plugin-terser')
+const pkg = require('./package.json')
 
-const plugins = [json(), resolve(), commonjs({ ignoreDynamicRequires: true })];
-
-export default [
+// Applications supply Three. Only the standalone demo bundles its own copy.
+module.exports = [
   {
     input: 'src/LazyGLTFLoader.js',
+    external: ['three'],
     output: [
-      {
-        name: 'LazyGLTFLoader',
-        file: pkg.browser,
-        format: 'umd',
-        globals: { three: 'THREE' },
-      },
-      { file: pkg.main, format: 'cjs', exports: 'auto' },
+      { file: pkg.browser, format: 'umd', name: 'LazyGLTFLoader', globals: { three: 'THREE' } },
+      { file: pkg.main, format: 'cjs' },
       { file: pkg.module, format: 'es' },
     ],
-    plugins,
-    external: ['three'],
   },
   {
     input: 'examples/main.js',
+    plugins: [nodeResolve(), terser({ maxWorkers: 1, format: { comments: false } })],
     output: { file: 'examples/main.min.js', format: 'iife' },
-    plugins: [
-      ...plugins,
-      terser({ output: { comments: false } })
-    ],
   },
-];
+]

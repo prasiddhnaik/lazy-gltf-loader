@@ -8,7 +8,7 @@
 
 ![Three stages of loading Fox. Open reads the rig, loadNode adds the textured fox, and loadClip supplies the Run animation.](docs/fox-loading.webp)
 
-The diagram starts with the 24 joints that `open()` reads from `fox.gltf`. `loadNode('fox')` adds the mesh and texture. `loadClip('Run')` fetches just **6,976 bytes** of motion data. Walk and Survey stay on the server.
+The diagram starts with the 24 joints that `open()` reads from `fox.gltf`. `loadNode('fox')` adds the mesh and texture. `loadClip('Run')` fetches just **6,976 bytes** of motion data. Walk and Survey stay on the server. [Watch the loading sequence](demo.gif).
 
 ## Try the demo
 
@@ -124,10 +124,20 @@ Open the HTML reports locally after cloning, or use the dashboard’s report lin
 
 ## Legacy v1
 
-This fork builds on [DeepKolos’s Lazy GLTF Loader](https://github.com/deepkolos/lazy-gltf-loader). The root package, [examples](examples) and [type declarations](types/lazy-gltf-loader.d.ts) retain the original Three.js r129 API. See the [original Chinese guide and Blender notes](https://github.com/prasiddhnaik/lazy-gltf-loader/blob/7f5c7b12427b8271d2d6847e31a0a70a2868b709/README.md) and [v1 changelog](CHANGELOG.md).
+This fork builds on [DeepKolos’s Lazy GLTF Loader](https://github.com/deepkolos/lazy-gltf-loader). The root package, [examples](examples) and [type declarations](types/lazy-gltf-loader.d.ts) retain the Three.js r129 API. This fork fixes retry and cleanup behavior in its local v1 build. Older measurements describe the original version. See the [changelog](CHANGELOG.md) and [original guide and Blender notes](https://github.com/prasiddhnaik/lazy-gltf-loader/blob/7f5c7b12427b8271d2d6847e31a0a70a2868b709/README.md).
+
+Run the legacy demo from the repository root with Bun, Node.js 22.13 or later and pnpm 11. The root lockfile is separate from v2’s Bun lockfile.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run check:legacy
+pnpm run example
+```
+
+Open the printed address to load objects individually, switch between sets or compare texture sharing. The server binds to loopback and serves only the demo files. Use `pnpm run test` from the root to run the browser regressions alongside the v2 tests.
 
 ## Credits
 
 v2 is maintained by [Prasiddh Naik](https://github.com/prasiddhnaik).
 
-The illustration uses [Fox](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Fox) by [PixelMannen](https://opengameart.org/content/fox-and-shiba), [tomkranis](https://sketchfab.com/3d-models/low-poly-fox-by-pixelmannen-animated-371dea88d7e04a76af5763f2a36866bc), [Asobo Studio and scurest](https://github.com/KhronosGroup/glTF-Sample-Models/pull/150#issuecomment-406300118), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We split and compressed the model, rendered two poses and added the joint diagram.
+The illustration and animation use [Fox](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Fox) by [PixelMannen](https://opengameart.org/content/fox-and-shiba), [tomkranis](https://sketchfab.com/3d-models/low-poly-fox-by-pixelmannen-animated-371dea88d7e04a76af5763f2a36866bc), [Asobo Studio and scurest](https://github.com/KhronosGroup/glTF-Sample-Models/pull/150#issuecomment-406300118), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We split and compressed the model, rendered the poses and running animation, and added the joint diagram.

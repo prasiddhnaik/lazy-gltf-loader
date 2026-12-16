@@ -1,162 +1,179 @@
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
-import { LazyGLTFLoader } from '../dist/lazy-gltf-loader.esm.js';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { GLTFGPUCompressedTexture } from 'gltf-gpu-compressed-texture';
+import { LazyGLTFLoader } from '../src/LazyGLTFLoader.js';
 
-const $btnLoadAnother = document.getElementById('btnLoadAnother');
-const $btnSwitchColor = document.getElementById('btnSwitchColor');
-const $btnLoadPart = document.getElementById('btnLoadPart');
+const pouches = './gltf-tc/banzi2/banzi2.gltf';
+const set = './banzi+bag/banzi+bag.gltf';
+const first = 'FENDI_PAIZI';
+const second = 'FENDI_PAIZI.001';
 
-console.log('THREE', THREE.REVISION);
-console.log(
-  'GLTFLoader的超集，不影响原有功能，比如注册GLTF扩展：gltf-gpu-compressed-texture',
-);
+// Each view owns its camera and controls. Static views only draw on change.
+function view(panel) {
+  const canvas = panel.querySelector('canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene();
+  const light = new THREE.DirectionalLight(0xffffff, 1.1);
+  light.position.set(2, 3, 4);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb8cbde, 1.25), light);
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+  camera.position.z = 1;
+  const controls = new OrbitControls(camera, canvas);
+  controls.enablePan = false;
+  const draw = () => renderer.render(scene, camera);
+  controls.addEventListener('change', draw);
 
-const { innerWidth: w, innerHeight: h } = window;
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-const camera = new THREE.PerspectiveCamera(75, w / h, 0.1, 100);
-const scene = new THREE.Scene();
-const clock = new THREE.Clock();
-const gltfLoader = new LazyGLTFLoader();
-const mixer = new THREE.AnimationMixer(scene);
-const controls = new OrbitControls(camera, renderer.domElement);
+  function resize() {
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    camera.aspect = canvas.clientWidth / canvas.clientHeight;
+    camera.updateProjectionMatrix();
+    draw();
+  }
+  new ResizeObserver(resize).observe(canvas);
+  resize();
 
-camera.position.z = 2;
-controls.enableDamping = true;
-renderer.setPixelRatio(devicePixelRatio);
-renderer.setSize(w, h);
-renderer.outputEncoding = THREE.sRGBEncoding;
-scene.add(new THREE.AmbientLight(0xffffff, 1));
-scene.add(new THREE.DirectionalLight(0xffffff, 1));
-
-gltfLoader.register(parser => {
-  return new GLTFGPUCompressedTexture({
-    parser,
-    renderer,
-    CompressedTexture: THREE.CompressedTexture,
-  });
-});
-
-// include test case
-gltfLoader
-  .loadAsync('./gltf-tc/banzi2/banzi2.gltf', { include: ['FENDI_PAIZI'] })
-  .then(gltf => {
-    console.log(gltf);
-    gltf.scene.position.x = -0.11 - 0.35;
-
-    scene.add(gltf.scene);
-    playAnimation(gltf, 'an1_FENDI_PAIZI.000');
-
-    $btnLoadAnother.disabled = false;
-    once($btnLoadAnother, 'click', async () => {
-      const mesh = await gltf.parser.lazyNode('FENDI_PAIZI.001');
-      mesh.position.y = 0.22;
-      playAnimation(gltf, 'an1_FENDI_PAIZI.001');
-      $btnLoadAnother.disabled = true;
-    });
-  });
-
-// exclude test case
-gltfLoader
-  .loadAsync('./gltf-tc/banzi2/banzi2.gltf', { exclude: ['FENDI_PAIZI'] })
-  .then(gltf => {
-    console.log(gltf);
-    gltf.scene.position.x = 0.11 - 0.35;
-
-    scene.add(gltf.scene);
-    playAnimation(gltf, 'an1_FENDI_PAIZI.001');
-
-    $btnLoadAnother.disabled = false;
-    once($btnLoadAnother, 'click', async () => {
-      const mesh = await gltf.parser.lazyNode('FENDI_PAIZI');
-      mesh.position.x = 0.22;
-      playAnimation(gltf, 'an1_FENDI_PAIZI.000');
-      $btnLoadAnother.disabled = true;
-    });
-  });
-
-gltfLoader
-  .loadAsync('./banzi+bag/banzi+bag.gltf', {
-    include: ['FENDI_PAIZI', 'close-brown'],
-  })
-  .then(gltf => {
-    console.log(gltf);
-    scene.add(gltf.scene);
-    gltf.scene.position.x = 0.1;
-
-    let flag = false;
-    $btnSwitchColor.disabled = false;
-    on($btnSwitchColor, 'click', async () => {
-      const [[banziGreenNode, closeRedNode], [banziBlueNode, closeBrownNode]] =
-        await Promise.all([
-          gltf.parser.lazyNodes(['FENDI_PAIZI.001', 'close-red']),
-          gltf.parser.lazyNodes(['FENDI_PAIZI', 'close-brown']), // 初始化已加载的节点会被resolve
-        ]);
-
-      banziBlueNode.visible = flag;
-      banziGreenNode.visible = !flag;
-      closeBrownNode.visible = flag;
-      closeRedNode.visible = !flag;
-      flag = !flag;
-    });
-  });
-
-// childOfNodes
-gltfLoader
-  .loadAsync('./banzi+bag/banzi+bag.gltf', {
-    childOfNodes: ['Group', 'Group.001'],
-  })
-  .then(gltf => {
-    console.log(gltf);
-    scene.add(gltf.scene);
-    gltf.scene.position.y = 0.3;
-
-    $btnLoadPart.disabled = false;
-    once($btnLoadPart, 'click', async () => {
-      const mesh = await gltf.parser.lazyNode('FENDI_PAIZI');
-      mesh.position.x = 0.22;
-
-      $btnLoadPart.innerText = '加载另一部分';
-
-      once($btnLoadPart, 'click', async () => {
-        $btnLoadPart.disabled = true;
-        const mesh = await gltf.parser.lazyNode('close-brown');
-        mesh.position.x = 0.22;
-      });
-    });
-  });
-
-const render = () => {
-  mixer?.update(clock.getDelta());
-  controls.update();
-  renderer.render(scene, camera);
-  requestAnimationFrame(render);
-};
-
-document.body.append(renderer.domElement);
-render();
-
-window.onresize = () => {
-  renderer.setSize(innerWidth, innerHeight);
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-};
-
-// utils
-function playAnimation(gltf, name) {
-  gltf.parser.lazyAnimation(name).then(animation => {
-    mixer.clipAction(animation, gltf.scene).play();
-  });
+  function frame(x, y, distance) {
+    controls.target.set(x, y, 0);
+    camera.position.set(x, y, distance);
+    controls.update();
+    draw();
+  }
+  return { scene, renderer, draw, frame };
 }
 
-function once(el, evt, cb) {
-  const _cb = e => {
-    cb(e);
-    el.removeEventListener(evt, _cb);
+function compressed(loader, renderer) {
+  return loader.register(parser => new GLTFGPUCompressedTexture({
+    parser, renderer, CompressedTexture: THREE.CompressedTexture,
+  }));
+}
+
+async function pairs({ scene, renderer, draw, frame }, output, button) {
+  const loader = compressed(new LazyGLTFLoader(), renderer);
+  const models = await Promise.all([
+    loader.loadAsync(pouches, { include: [first] }),
+    loader.loadAsync(pouches, { exclude: [first] }),
+  ]);
+  const mixers = models.map((model, i) => {
+    model.scene.position.x = i ? 0.116 : -0.116;
+    scene.add(model.scene);
+    return new THREE.AnimationMixer(model.scene);
+  });
+  function animation(i, variant) {
+    return models[i].parser.lazyAnimation('an1_FENDI_PAIZI.00' + variant);
+  }
+  const clips = await Promise.all([animation(0, 0), animation(1, 1)]);
+  clips.forEach((clip, i) => mixers[i].clipAction(clip).play());
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.1);
+    for (const mixer of mixers) mixer.update(dt);
+    draw();
+  });
+  frame(0.05, 0.01, 1.1);
+  output.textContent = '2 of 4 pouches loaded';
+  return async () => {
+    const added = await Promise.all([
+      models[0].parser.lazyNode(second, false),
+      models[1].parser.lazyNode(first, false),
+    ]);
+    const extra = await Promise.all([animation(0, 1), animation(1, 0)]);
+    // Place the second row outside the animated nodes' local transforms.
+    added.forEach((node, i) => {
+      const row = new THREE.Group();
+      row.position.y = 0.25;
+      row.add(node);
+      models[i].scene.add(row);
+      mixers[i].clipAction(extra[i]).play();
+    });
+    frame(0.05, 0.135, 1.35);
+    output.textContent = '4 of 4 pouches loaded';
+    button.textContent = 'Both pairs loaded';
+    return true;
   };
-  el.addEventListener(evt, _cb);
 }
 
-function on(el, evt, cb) {
-  el.addEventListener(evt, cb);
+async function variants({ scene, frame }, output) {
+  const original = [first, 'close-brown'];
+  const alternate = [second, 'close-red'];
+  const model = await new LazyGLTFLoader().loadAsync(set, { include: original });
+  scene.add(model.scene);
+  frame(0.19, 0, 0.96);
+  output.textContent = 'Blue pouch · Gold bag';
+  let swapped = false;
+  return async () => {
+    const [a, b] = await Promise.all([original, alternate].map(names => model.parser.lazyNodes(names)));
+    swapped = !swapped;
+    for (const object of a) object.visible = !swapped;
+    for (const object of b) object.visible = swapped;
+    output.textContent = swapped ? 'Green pouch · Red bag' : 'Blue pouch · Gold bag';
+  };
 }
+
+async function parts({ scene, frame }, output, button) {
+  const model = await new LazyGLTFLoader().loadAsync(set, { childOfNodes: ['Group', 'Group.001'] });
+  scene.add(model.scene);
+  output.textContent = '0 of 2 parts loaded';
+  let step = 0;
+  return async () => {
+    await model.parser.lazyNode([first, 'close-brown'][step]);
+    step++;
+    document.querySelector('#parts span').hidden = true;
+    frame(step === 1 ? 0 : 0.19, 0, step === 1 ? 0.58 : 0.96);
+    output.textContent = step + ' of 2 parts loaded';
+    button.textContent = step === 1 ? 'Load bag' : 'Set complete';
+    return step === 2;
+  };
+}
+
+function textureCount(Loader) {
+  return async ({ scene, renderer, frame }, output) => {
+    const model = await compressed(new Loader(), renderer).loadAsync(pouches);
+    const textures = await model.parser.getDependencies('texture');
+    for (const node of model.scene.children) {
+      node.position.x = node.userData.name === first ? -0.12 : 0.12;
+    }
+    scene.add(model.scene);
+    frame(0, 0, 0.9);
+    output.textContent = textures.length + ' entries · ' + new Set(textures).size + ' distinct textures';
+  };
+}
+
+async function connect(id, setup) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const output = panel.querySelector('output');
+  const button = panel.querySelector('button');
+  function report(error) {
+    output.classList.add('error');
+    output.textContent = error.message || 'Loading failed. Refresh to try again.';
+  }
+  try {
+    const stage = view(panel);
+    const next = await setup(stage, output, button);
+    if (!next) return;
+    button.disabled = false;
+    button.onclick = async () => {
+      button.disabled = true;
+      output.classList.remove('error');
+      output.textContent = 'Loading…';
+      try {
+        button.disabled = !!(await next());
+        stage.draw();
+      } catch (error) {
+        report(error);
+        button.disabled = false;
+      }
+    };
+  } catch (error) {
+    report(error);
+  }
+}
+
+connect('pair', pairs);
+connect('style', variants);
+connect('parts', parts);
+connect('stock', textureCount(GLTFLoader));
+connect('patched', textureCount(LazyGLTFLoader));

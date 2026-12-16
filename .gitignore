@@ -1,3 +1,13 @@
-node_modules
-src-115
+node_modules/
+.pnpm-store/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+coverage/
+playwright-report/
+test-results/
+*.tgz
+src-115/
 examples/index-115.html

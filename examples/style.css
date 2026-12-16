@@ -1,0 +1,27 @@
+:root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; color: #ecf5f7; background: #0b151d }
+* { box-sizing: border-box }
+body { margin: auto; padding: 0 clamp(16px, 4vw, 48px); max-width: 1280px }
+a { color: #86e3cb; text-underline-offset: .2em }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; border-bottom: 1px solid #293944; padding: 22px 0 }
+header, footer, output { color: #a7c0c9; font-size: .9rem }
+.brand { font-weight: 700; letter-spacing: -.015em; text-decoration: none; color: white; font-size: 1rem }
+header a:last-child { margin-left: auto }
+h1,h2,p { margin: 0 }
+h1 { margin: 1em 0 .25em; font-size: clamp(2rem,4.4vw,3.5rem); line-height: 1.1; letter-spacing: -.022em }
+p { color: #b4c8cf; max-width: 74ch }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,306px),1fr)); gap: 18px; margin-top: 32px }
+article { display: flex; flex-direction: column; border: 1px solid #2d424d; border-radius: 15px; overflow: hidden; background: #11212a }
+.view { position: relative; background: radial-gradient(ellipse at 50% 48%, #345869, #142936); border-bottom: 1px solid #2d424d }
+.view canvas { width: 100%; height: clamp(235px,23vw,320px); display: block }
+.view span { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; text-align: center; color: #cee3e7; pointer-events: none }
+.panel { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: clamp(16px,2vw,24px) }
+code { color: #86e3cb; font: 14px ui-monospace, monospace }
+h2 { font-size: 1.35rem; letter-spacing: -.022em }
+output { margin-top: auto; padding-top: 12px; overflow-wrap: anywhere }
+output.error { color: #ffbcaa }
+button { margin-top: 4px; padding: 12px; border: 0; font: inherit; font-weight: 650; cursor: pointer; border-radius: 8px; color: #091f21; background: #8be4cd }
+button:hover:enabled { background: #b6f7e5 }
+button:disabled { background: #243c45; color: #aec6cb; cursor: default }
+:focus-visible { outline: 3px solid #f8c077; outline-offset: 3px }
+footer { padding: 28px 0 }
+@media(max-width: 600px) {header a:last-child { margin-left: 0; width: 100% } .grid { margin-top: 22px }}

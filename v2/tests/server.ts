@@ -1,3 +1,4 @@
+import { exampleFile } from '../../examples/server'
 import { extensionFile } from './extension-files'
 import { join } from 'node:path'
 
@@ -52,9 +53,11 @@ export const server = Bun.serve({
     }
     const script = scripts.get(path)
     if (script) return new Response(Bun.file(script))
-    const match = /^\/(examples\/banzi2|fixtures\/vehicle)\/([\w.-]+\.(?:gltf|glb|bin|jpg|png))$/.exec(path)
+    const demo = exampleFile(path)
+    if (demo && await demo.exists()) return new Response(demo, { headers: assets })
+    const match = /^\/fixtures\/vehicle\/[\w.-]+\.(?:gltf|glb|bin|jpg|png)$/.test(path)
     if (match) {
-      const file = Bun.file(join(match[1].startsWith('examples') ? '..' : 'tests', match[1], match[2]))
+      const file = Bun.file(join('tests', path))
       if (await file.exists()) return new Response(file, { headers: assets })
     }
     return new Response('Not found', { status: 404 })

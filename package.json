@@ -1,18 +1,19 @@
 {
   "name": "lazy-gltf-loader",
   "version": "1.0.2",
-  "description": "一个能让 GLTF 局部懒加载的 Loader",
+  "description": "Load selected glTF nodes and animations on demand in Three.js r129 (legacy v1)",
   "main": "dist/lazy-gltf-loader.cjs.js",
   "module": "dist/lazy-gltf-loader.esm.js",
   "browser": "dist/lazy-gltf-loader.umd.js",
   "miniprogram": "dist/lazy-gltf-loader.cjs.js",
   "scripts": {
-    "example": "http-server .",
+    "example": "bun examples/server.ts",
     "build": "rollup -c",
     "dev": "rollup -c -w",
-    "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s -r 0",
     "cli": "gltf-tc -i ./examples/banzi2 ./examples/gltf-tc",
-    "prepublish": "npm run build",
+    "prepack": "pnpm run build",
+    "typecheck": "tsc --ignoreConfig --noEmit --strict --module NodeNext --target es2022 --types three examples/types.test.ts",
+    "check:legacy": "pnpm run typecheck && pnpm run build && node examples/exports.test.cjs",
     "test": "cd v2 && bun install --frozen-lockfile && bun run playwright install chromium --only-shell && bun run test"
   },
   "types": "types/lazy-gltf-loader.d.ts",
@@ -25,18 +26,19 @@
   "author": "DeepKolos<deepkolos@qq.com>",
   "license": "MIT",
   "dependencies": {
-    "@types/three": "^0.129.1",
-    "gltf-gpu-compressed-texture": "^1.0.1",
-    "three": "^0.129.0"
+    "@types/three": "0.129.2",
+    "three": "0.129.0"
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^19.0.0",
-    "@rollup/plugin-json": "^4.1.0",
-    "@rollup/plugin-node-resolve": "^13.0.0",
-    "@rollup/plugin-sucrase": "^3.1.0",
-    "@types/three": "^0.129.1",
-    "http-server": "^0.12.3",
-    "rollup": "^2.35.1",
-    "rollup-plugin-terser": "^7.0.2"
+    "@rollup/plugin-node-resolve": "16.1.0",
+    "@rollup/plugin-terser": "1.1.0",
+    "gltf-gpu-compressed-texture": "1.1.0",
+    "rollup": "4.71.1",
+    "typescript": "6.0.3"
+  },
+  "packageManager": "pnpm@11.6.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prasiddhnaik/lazy-gltf-loader.git"
   }
 }

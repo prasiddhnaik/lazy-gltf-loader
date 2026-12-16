@@ -380,7 +380,7 @@ class GLTFLoader extends Loader {
 
 function GLTFRegistry() {
 
-	let objects = {};
+	let objects = Object.create( null );
 
 	return	{
 
@@ -394,6 +394,18 @@ function GLTFRegistry() {
 
 			objects[ key ] = object;
 
+			// Keep successful dependencies and in-flight sharing. A failed
+			// promise must not poison a later attempt or evict its replacement.
+			if ( object && typeof object.catch === 'function' ) {
+
+				object.catch( () => {
+
+					if ( objects[ key ] === object ) delete objects[ key ];
+
+				} );
+
+			}
+
 		},
 
 		remove: function ( key ) {
@@ -404,7 +416,7 @@ function GLTFRegistry() {
 
 		removeAll: function () {
 
-			objects = {};
+			objects = Object.create( null );
 
 		}
 
@@ -1988,7 +2000,8 @@ export class GLTFParser {
 		this.textureCache = {};
 
 		// Track node names, to ensure no duplicates
-		this.nodeNamesUsed = {};
+		this.nodeNamesUsed = Object.create( null );
+		this.reservedNodeNames = new Map();
 
 		// Use an ImageBitmapLoader if imageBitmaps are supported. Moves much of the
 		// expensive work of uploading a texture to the GPU off the main thread.
@@ -2074,7 +2087,7 @@ export class GLTFParser {
 
 			assignExtrasToUserData( result, json );
 
-			Promise.all( parser._invokeAll( function ( ext ) {
+			return Promise.all( parser._invokeAll( function ( ext ) {
 
 				return ext.afterRoot && ext.afterRoot( result );
 
@@ -2612,7 +2625,7 @@ export class GLTFParser {
 
 		const promise = Promise.resolve( sourceURI ).then( function ( sourceURI ) {
 
-			return new Promise( function ( resolve, reject ) {
+			const image = new Promise( function ( resolve, reject ) {
 
 				let onLoad = resolve;
 
@@ -2633,15 +2646,9 @@ export class GLTFParser {
 
 			} );
 
+			return isObjectURL ? image.finally( () => URL.revokeObjectURL( sourceURI ) ) : image;
+
 		} ).then( function ( texture ) {
-
-			// Clean up resources and configure Texture.
-
-			if ( isObjectURL === true ) {
-
-				URL.revokeObjectURL( sourceURI );
-
-			}
 
 			texture.flipY = false;
 
@@ -2668,6 +2675,11 @@ export class GLTFParser {
 		} );
 
 		this.textureCache[ cacheKey ] = promise;
+		promise.catch( () => {
+
+			if ( this.textureCache[ cacheKey ] === promise ) delete this.textureCache[ cacheKey ];
+
+		} );
 
 		return promise;
 
@@ -3088,7 +3100,13 @@ export class GLTFParser {
 				}
 
 				// Cache this geometry
-				cache[ cacheKey ] = { primitive: primitive, promise: geometryPromise };
+				const entry = { primitive: primitive, promise: geometryPromise };
+				cache[ cacheKey ] = entry;
+				geometryPromise.catch( () => {
+
+					if ( cache[ cacheKey ] === entry ) delete cache[ cacheKey ];
+
+				} );
 
 				pending.push( geometryPromise );
 
@@ -3516,8 +3534,15 @@ export class GLTFParser {
 
 		const nodeDef = json.nodes[ nodeIndex ];
 
-		// reserve node's name before its dependencies, so the root has the intended name.
-		const nodeName = nodeDef.name ? parser.createUniqueName( nodeDef.name ) : '';
+		// A failed dependency can re-enter loadNode. Reserve just once per
+		// source ID, otherwise a retry changes the name used by animations.
+		if ( nodeDef.name && ! parser.reservedNodeNames.has( nodeIndex ) ) {
+
+			parser.reservedNodeNames.set( nodeIndex, parser.createUniqueName( nodeDef.name ) );
+
+		}
+
+		const nodeName = parser.reservedNodeNames.get( nodeIndex );
 
 		return ( function () {
 

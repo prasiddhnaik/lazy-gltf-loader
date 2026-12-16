@@ -2,7 +2,7 @@
 	typeof exports === 'object' && typeof module !== 'undefined' ? factory(exports, require('three')) :
 	typeof define === 'function' && define.amd ? define(['exports', 'three'], factory) :
 	(global = typeof globalThis !== 'undefined' ? globalThis : global || self, factory(global.LazyGLTFLoader = {}, global.THREE));
-}(this, (function (exports, three) { 'use strict';
+})(this, (function (exports, three) { 'use strict';
 
 	class GLTFLoader extends three.Loader {
 
@@ -171,7 +171,7 @@
 
 		register( callback ) {
 
-			if ( this.pluginCallbacks.indexOf( callback ) === - 1 ) {
+			if ( this.pluginCallbacks.indexOf( callback ) === -1 ) {
 
 				this.pluginCallbacks.push( callback );
 
@@ -183,7 +183,7 @@
 
 		unregister( callback ) {
 
-			if ( this.pluginCallbacks.indexOf( callback ) !== - 1 ) {
+			if ( this.pluginCallbacks.indexOf( callback ) !== -1 ) {
 
 				this.pluginCallbacks.splice( this.pluginCallbacks.indexOf( callback ), 1 );
 
@@ -321,7 +321,7 @@
 
 	function GLTFRegistry() {
 
-		let objects = {};
+		let objects = Object.create( null );
 
 		return	{
 
@@ -335,6 +335,18 @@
 
 				objects[ key ] = object;
 
+				// Keep successful dependencies and in-flight sharing. A failed
+				// promise must not poison a later attempt or evict its replacement.
+				if ( object && typeof object.catch === 'function' ) {
+
+					object.catch( () => {
+
+						if ( objects[ key ] === object ) delete objects[ key ];
+
+					} );
+
+				}
+
 			},
 
 			remove: function ( key ) {
@@ -345,7 +357,7 @@
 
 			removeAll: function () {
 
-				objects = {};
+				objects = Object.create( null );
 
 			}
 
@@ -434,7 +446,7 @@
 
 				case 'directional':
 					lightNode = new three.DirectionalLight( color );
-					lightNode.target.position.set( 0, 0, - 1 );
+					lightNode.target.position.set( 0, 0, -1 );
 					lightNode.add( lightNode.target );
 					break;
 
@@ -452,7 +464,7 @@
 					lightDef.spot.outerConeAngle = lightDef.spot.outerConeAngle !== undefined ? lightDef.spot.outerConeAngle : Math.PI / 4.0;
 					lightNode.angle = lightDef.spot.outerConeAngle;
 					lightNode.penumbra = 1.0 - lightDef.spot.innerConeAngle / lightDef.spot.outerConeAngle;
-					lightNode.target.position.set( 0, 0, - 1 );
+					lightNode.target.position.set( 0, 0, -1 );
 					lightNode.add( lightNode.target );
 					break;
 
@@ -1517,7 +1529,7 @@
 		const offset1 = i1 * stride3;
 		const offset0 = offset1 - stride3;
 
-		const s2 = - 2 * ppp + 3 * pp;
+		const s2 = -2 * ppp + 3 * pp;
 		const s3 = ppp - pp;
 		const s0 = 1 - s2;
 		const s1 = s3 - pp + p;
@@ -1546,26 +1558,13 @@
 	/* CONSTANTS */
 
 	const WEBGL_CONSTANTS = {
-		FLOAT: 5126,
-		//FLOAT_MAT2: 35674,
-		FLOAT_MAT3: 35675,
-		FLOAT_MAT4: 35676,
-		FLOAT_VEC2: 35664,
-		FLOAT_VEC3: 35665,
-		FLOAT_VEC4: 35666,
-		LINEAR: 9729,
-		REPEAT: 10497,
-		SAMPLER_2D: 35678,
 		POINTS: 0,
 		LINES: 1,
 		LINE_LOOP: 2,
 		LINE_STRIP: 3,
 		TRIANGLES: 4,
 		TRIANGLE_STRIP: 5,
-		TRIANGLE_FAN: 6,
-		UNSIGNED_BYTE: 5121,
-		UNSIGNED_SHORT: 5123
-	};
+		TRIANGLE_FAN: 6};
 
 	const WEBGL_COMPONENT_TYPES = {
 		5120: Int8Array,
@@ -1929,7 +1928,8 @@
 			this.textureCache = {};
 
 			// Track node names, to ensure no duplicates
-			this.nodeNamesUsed = {};
+			this.nodeNamesUsed = Object.create( null );
+			this.reservedNodeNames = new Map();
 
 			// Use an ImageBitmapLoader if imageBitmaps are supported. Moves much of the
 			// expensive work of uploading a texture to the GPU off the main thread.
@@ -2015,7 +2015,7 @@
 
 				assignExtrasToUserData( result, json );
 
-				Promise.all( parser._invokeAll( function ( ext ) {
+				return Promise.all( parser._invokeAll( function ( ext ) {
 
 					return ext.afterRoot && ext.afterRoot( result );
 
@@ -2553,7 +2553,7 @@
 
 			const promise = Promise.resolve( sourceURI ).then( function ( sourceURI ) {
 
-				return new Promise( function ( resolve, reject ) {
+				const image = new Promise( function ( resolve, reject ) {
 
 					let onLoad = resolve;
 
@@ -2574,15 +2574,9 @@
 
 				} );
 
+				return isObjectURL ? image.finally( () => URL.revokeObjectURL( sourceURI ) ) : image;
+
 			} ).then( function ( texture ) {
-
-				// Clean up resources and configure Texture.
-
-				if ( isObjectURL === true ) {
-
-					URL.revokeObjectURL( sourceURI );
-
-				}
 
 				texture.flipY = false;
 
@@ -2609,6 +2603,11 @@
 			} );
 
 			this.textureCache[ cacheKey ] = promise;
+			promise.catch( () => {
+
+				if ( this.textureCache[ cacheKey ] === promise ) delete this.textureCache[ cacheKey ];
+
+			} );
 
 			return promise;
 
@@ -2742,8 +2741,8 @@
 						cachedMaterial.vertexTangents = true;
 
 						// https://github.com/mrdoob/three.js/issues/11438#issuecomment-507003995
-						if ( cachedMaterial.normalScale ) cachedMaterial.normalScale.y *= - 1;
-						if ( cachedMaterial.clearcoatNormalScale ) cachedMaterial.clearcoatNormalScale.y *= - 1;
+						if ( cachedMaterial.normalScale ) cachedMaterial.normalScale.y *= -1;
+						if ( cachedMaterial.clearcoatNormalScale ) cachedMaterial.clearcoatNormalScale.y *= -1;
 
 					}
 
@@ -2886,7 +2885,7 @@
 				pending.push( parser.assignTexture( materialParams, 'normalMap', materialDef.normalTexture ) );
 
 				// https://github.com/mrdoob/three.js/issues/11438#issuecomment-507003995
-				materialParams.normalScale = new three.Vector2( 1, - 1 );
+				materialParams.normalScale = new three.Vector2( 1, -1 );
 
 				if ( materialDef.normalTexture.scale !== undefined ) {
 
@@ -3029,7 +3028,13 @@
 					}
 
 					// Cache this geometry
-					cache[ cacheKey ] = { primitive: primitive, promise: geometryPromise };
+					const entry = { primitive: primitive, promise: geometryPromise };
+					cache[ cacheKey ] = entry;
+					geometryPromise.catch( () => {
+
+						if ( cache[ cacheKey ] === entry ) delete cache[ cacheKey ];
+
+					} );
 
 					pending.push( geometryPromise );
 
@@ -3457,8 +3462,15 @@
 
 			const nodeDef = json.nodes[ nodeIndex ];
 
-			// reserve node's name before its dependencies, so the root has the intended name.
-			const nodeName = nodeDef.name ? parser.createUniqueName( nodeDef.name ) : '';
+			// A failed dependency can re-enter loadNode. Reserve just once per
+			// source ID, otherwise a retry changes the name used by animations.
+			if ( nodeDef.name && ! parser.reservedNodeNames.has( nodeIndex ) ) {
+
+				parser.reservedNodeNames.set( nodeIndex, parser.createUniqueName( nodeDef.name ) );
+
+			}
+
+			const nodeName = parser.reservedNodeNames.get( nodeIndex );
 
 			return ( function () {
 
@@ -3605,7 +3617,7 @@
 
 			for ( let i = 0, il = nodeIds.length; i < il; i ++ ) {
 
-				pending.push( buildNodeHierachy$1( nodeIds[ i ], scene, json, parser ) );
+				pending.push( buildNodeHierachy( nodeIds[ i ], scene, json, parser ) );
 
 			}
 
@@ -3619,7 +3631,7 @@
 
 	}
 
-	function buildNodeHierachy$1( nodeId, parentObject, json, parser ) {
+	function buildNodeHierachy( nodeId, parentObject, json, parser ) {
 
 		const nodeDef = json.nodes[ nodeId ];
 
@@ -3703,7 +3715,7 @@
 				for ( let i = 0, il = children.length; i < il; i ++ ) {
 
 					const child = children[ i ];
-					pending.push( buildNodeHierachy$1( child, node, json, parser ) );
+					pending.push( buildNodeHierachy( child, node, json, parser ) );
 
 				}
 
@@ -3994,135 +4006,70 @@
 	  constructor(json, options) {
 	    super(json, options);
 
-	    this.lazyCfg = options.parserCfg || {};
-	    this.lazyCfg.include = this.lazyCfg.include || [];
-	    this.lazyCfg.exclude = this.lazyCfg.exclude || [];
-	    this.lazyCfg.childOfNodes = this.lazyCfg.childOfNodes || [];
+	    const { include, exclude, childOfNodes } = options.parserCfg || {};
+	    this.lazyCfg = {
+	      include: include || [],
+	      exclude: exclude || [],
+	      childOfNodes: childOfNodes || [],
+	    };
+	    this.lazyLoadFns = new Map();
+	    this.lazyGLTFAnimations = [];
+	    this.nameIndexes = new Map();
+	    this.disposed = false;
 	  }
 
 	  splitAnimationByParent(parentNodeName) {
-	    // helper
-	    const gltf = this.json;
-	    const self = this;
-	    this.cacheisChildOfCache = this.cacheisChildOfCache || {};
-	    const { cacheisChildOfCache } = this;
+	    const { nodes, animations = [] } = this.json;
+	    const root = this.getIndexOf(parentNodeName);
+	    if (root === undefined) return [];
 
-	    function traverse(startNodeIndex, cb) {
-	      const nodeDef = gltf.nodes[startNodeIndex];
-	      const breakTraverse = cb(nodeDef, startNodeIndex);
-
-	      if (nodeDef.children && !breakTraverse) {
-	        for (let i = 0; i < nodeDef.children.length; i++) {
-	          const breakTraverse = traverse(nodeDef.children[i], cb);
-	          if (breakTraverse) return true;
-	        }
-	      }
-	      return breakTraverse;
+	    const subtree = new Set([root]);
+	    for (const id of subtree) {
+	      for (const child of nodes[id].children || []) subtree.add(child);
 	    }
 
-	    function isChildOf(childNodeIndex, parentNodeName) {
-	      const cacheKey = parentNodeName + childNodeIndex;
-	      if (cacheisChildOfCache[cacheKey] !== undefined)
-	        return cacheisChildOfCache[cacheKey];
-
-	      const parentIndex = self.getIndexOf(parentNodeName);
-
-	      let isChild = false;
-	      traverse(parentIndex, (node, nodeIndex) => {
-	        if (nodeIndex === childNodeIndex) {
-	          cacheisChildOfCache[cacheKey] = true;
-	          isChild = true;
-	          return true;
-	        }
-	      });
-
-	      return isChild;
-	    }
-
-	    // main
-	    const newAnimations = [];
-	    gltf.animations &&
-	      gltf.animations.forEach(animation => {
-	        const matchIndexes = animation.channels
-	          .map((channel, index) => {
-	            if (isChildOf(channel.target.node, parentNodeName)) return index;
-	          })
-	          .filter(i => i !== undefined);
-
-	        const newChannels = matchIndexes.map(i => animation.channels[i]);
-	        // const newSamplers = matchIndexes.map(i => animation.samplers[i]);
-	        const newName = animation.name + '-' + parentNodeName;
-	        newAnimations.push({
-	          name: newName,
-	          samplers: animation.samplers,
-	          channels: newChannels,
-	        });
-	      });
-	    return newAnimations;
+	    return animations.map(animation => ({
+	      ...animation,
+	      name: animation.name + '-' + parentNodeName,
+	      channels: animation.channels.filter(({ target }) => subtree.has(target.node)),
+	    }));
 	  }
 
 	  generateLazyAnimation() {
-	    const gltf = this.json;
-	    const lazyNodeNames = [];
+	    const { nodes = [], scenes = [], animations } = this.json;
+	    if (!animations?.length) return;
 
-	    [...this.lazyCfg.include, ...this.lazyCfg.exclude].forEach(nodeName => {
-	      const nodeIndex = this.getIndexOf(nodeName);
-	      gltf.nodes.forEach(nodeDef => {
-	        if (nodeDef.children && nodeDef.children.includes(nodeIndex)) {
-	          lazyNodeNames.push(nodeDef.name);
-	          nodeDef.children.forEach(nodeIndex => {
-	            const nodeDef = gltf.nodes[nodeIndex];
-	            lazyNodeNames.push(nodeDef.name);
-	          });
-	        }
-	      });
-	    });
-
-	    this.lazyCfg.childOfNodes.forEach(parentNodeName => {
-	      // 找节点
-	      const nodeIndex = this.getIndexOf(parentNodeName);
-	      if (nodeIndex !== undefined) {
-	        const nodeDef = gltf.nodes[nodeIndex];
-	        if (nodeDef.children) {
-	          nodeDef.children.forEach(nodeIndex => {
-	            const nodeDef = gltf.nodes[nodeIndex];
-	            lazyNodeNames.push(nodeDef.name);
-	          });
-	        }
-	      }
-
-	      // 找场景
-	      const sceneIndex = this.getIndexOf(parentNodeName, 'scenes');
-	      if (sceneIndex !== undefined) {
-	        const sceneDef = gltf.scenes[sceneIndex];
-	        if (sceneDef.nodes) {
-	          sceneDef.nodes.forEach(nodeIndex => {
-	            const nodeDef = gltf.nodes[nodeIndex];
-	            lazyNodeNames.push(nodeDef.name);
-	          });
-	        }
-	      }
-	    });
-
-	    const newAnimations = [];
-	    lazyNodeNames.forEach(parentNodeName => {
-	      newAnimations.push(...this.splitAnimationByParent(parentNodeName));
-	    });
-	    gltf.animations && gltf.animations.push(...newAnimations);
-	  }
-
-	  getIndexOf(nodeName, type = 'nodes') {
-	    this.cacheNodeIndex = this.cacheNodeIndex || {};
-	    const cacheNodeIndex = this.cacheNodeIndex;
-
-	    if (cacheNodeIndex[nodeName] !== undefined) return cacheNodeIndex[nodeName];
-
-	    for (let i = 0; i < this.json[type].length; i++) {
-	      if (nodeName == this.json[type][i].name) {
-	        cacheNodeIndex[nodeName] === i;
-	        return i;
+	    const { include, exclude, childOfNodes } = this.lazyCfg;
+	    const selected = new Set([...include, ...exclude]);
+	    const variants = new Set();
+	    for (const parent of nodes) {
+	      const children = parent.children || [];
+	      const match = children.some(id => selected.has(nodes[id].name));
+	      if (match) variants.add(parent.name);
+	      if (match || childOfNodes.includes(parent.name)) {
+	        for (const id of children) variants.add(nodes[id].name);
 	      }
 	    }
+	    for (const scene of scenes) {
+	      if (!childOfNodes.includes(scene.name)) continue;
+	      for (const id of scene.nodes || []) variants.add(nodes[id].name);
+	    }
+	    const extra = [];
+	    for (const name of variants) {
+	      if (name !== undefined) extra.push(...this.splitAnimationByParent(name));
+	    }
+	    animations.push(...extra);
+	  }
+
+	  getIndexOf(name, type = 'nodes') {
+	    if (!this.nameIndexes.has(type)) {
+	      const index = new Map();
+	      (this.json[type] || []).forEach((def, id) => {
+	        if (def.name !== undefined && !index.has(def.name)) index.set(def.name, id);
+	      });
+	      this.nameIndexes.set(type, index);
+	    }
+	    return this.nameIndexes.get(type).get(name);
 	  }
 
 	  generateSceneName() {
@@ -4144,8 +4091,6 @@
 
 	    // Clear the loader cache
 	    this.cache.removeAll();
-	    this.lazyLoadFns = new Map();
-	    this.lazyGLTFAnimations = [];
 
 	    this.generateSceneName();
 	    this.generateLazyAnimation();
@@ -4181,7 +4126,7 @@
 
 	        assignExtrasToUserData(result, json);
 
-	        Promise.all(
+	        return Promise.all(
 	          parser._invokeAll(function (ext) {
 	            return ext.afterRoot && ext.afterRoot(result);
 	          }),
@@ -4224,45 +4169,35 @@
 	    return action ? action.parent : null;
 	  }
 
-	  lazyNode(name, autoMount = true) {
+	  async lazyNode(name, autoMount = true) {
 	    const action = this.lazyLoadFns.get(name);
-	    return action
-	      ? action.load().then(node => {
-	          autoMount && action.parent.add(node);
-	          return node;
-	        })
-	      : Promise.reject('no exist');
+	    if (!action) throw new Error('Unknown lazy node: ' + name);
+	    const node = await action.load();
+	    if (this.disposed) throw new Error('Parser disposed');
+	    if (autoMount && node.parent !== action.parent) action.parent.add(node);
+	    return node;
 	  }
 
-	  lazyNodes(names, autoMount = true) {
-	    return Promise.all(names.map(name => this.lazyNode(name, false))).then(
-	      nodes => {
-	        autoMount &&
-	          nodes.forEach((node, i) => {
-	            const action = this.lazyLoadFns.get(names[i]);
-	            action.parent.add(node);
-	          });
-	        return nodes;
-	      },
-	    );
-	  }
-
-	  lazyAnimation(name) {
-	    /** @type {Array<any>} */
-	    const animations = this.json.animations;
-	    const loaded = this.lazyGLTFAnimations.find(i => i.name === name);
-
-	    if (loaded) return Promise.resolve(loaded);
-
-	    const index = animations.findIndex(i => i.name === name);
-
-	    if (index > -1)
-	      return this.loadAnimation(index).then(animation => {
-	        this.lazyGLTFAnimations.push(animation);
-	        return animation;
+	  async lazyNodes(names, autoMount = true) {
+	    const nodes = await Promise.all(names.map(name => this.lazyNode(name, false)));
+	    if (this.disposed) throw new Error('Parser disposed');
+	    if (autoMount) {
+	      nodes.forEach((node, i) => {
+	        const parent = this.lazyLoadFns.get(names[i]).parent;
+	        if (node.parent !== parent) parent.add(node);
 	      });
+	    }
+	    return nodes;
+	  }
 
-	    return Promise.reject('animation none found');
+	  async lazyAnimation(name) {
+	    if (this.disposed) throw new Error('Parser disposed');
+	    const index = this.getIndexOf(name, 'animations');
+	    if (index === undefined) throw new Error('Unknown animation: ' + name);
+	    const clip = await this.getDependency('animation', index);
+	    if (this.disposed) throw new Error('Parser disposed');
+	    if (!this.lazyGLTFAnimations.includes(clip)) this.lazyGLTFAnimations.push(clip);
+	    return clip;
 	  }
 
 	  lazyAnimations(names) {
@@ -4270,14 +4205,14 @@
 	  }
 
 	  dispose() {
+	    this.disposed = true;
 	    this.lazyLoadFns.clear();
 	    this.lazyGLTFAnimations.length = 0;
-	    this.cacheNodeIndex = null;
-	    this.cacheisChildOfCache = null;
+	    this.nameIndexes.clear();
 	  }
 	}
 
-	function buildNodeHierachy(nodeId, parentObject, json, parser, lazy) {
+	function buildNodeHierarchy(nodeId, parentObject, json, parser, lazy) {
 	  const nodeDef = json.nodes[nodeId];
 
 	  return parser
@@ -4338,8 +4273,7 @@
 	        });
 	    })
 	    .then(function (node) {
-	      // build node hierachy
-	      !lazy && parentObject.add(node);
+	      if (!lazy && node.parent !== parentObject) parentObject.add(node);
 
 	      const pending = [];
 
@@ -4366,13 +4300,9 @@
 	    const included = include.includes(childDef.name);
 	    const excluded = exclude.includes(childDef.name);
 
-	    if (
-	      !oneOfChildOfNodes &&
-	      ((!includeMatched && !excludeMatched) ||
-	        (includeMatched && included) ||
-	        (excludeMatched && !excluded))
-	    ) {
-	      const promise = buildNodeHierachy(childNodeId, parent, json, parser);
+	    // Include is a sibling allowlist and takes precedence over exclude.
+	    if (!oneOfChildOfNodes && (includeMatched ? included : !excluded)) {
+	      const promise = buildNodeHierarchy(childNodeId, parent, json, parser);
 	      pending.push(promise);
 
 	      if (includeMatched || excludeMatched)
@@ -4381,9 +4311,10 @@
 	      const action = {
 	        parent,
 	        load() {
-	          action.promise =
-	            action.promise ||
-	            buildNodeHierachy(childNodeId, parent, json, parser, true);
+	          if (!action.promise) {
+	            action.promise = buildNodeHierarchy(childNodeId, parent, json, parser, true);
+	            action.promise.catch(() => { action.promise = undefined; });
+	          }
 	          return action.promise;
 	        },
 	      };
@@ -4395,6 +4326,4 @@
 	exports.LazyGLTFLoader = LazyGLTFLoader;
 	exports.LazyGLTFParser = LazyGLTFParser;
 
-	Object.defineProperty(exports, '__esModule', { value: true });
-
-})));
+}));

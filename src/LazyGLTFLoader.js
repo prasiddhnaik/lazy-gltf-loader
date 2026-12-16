@@ -16,135 +16,70 @@ export class LazyGLTFParser extends GLTFParser {
   constructor(json, options) {
     super(json, options);
 
-    this.lazyCfg = options.parserCfg || {};
-    this.lazyCfg.include = this.lazyCfg.include || [];
-    this.lazyCfg.exclude = this.lazyCfg.exclude || [];
-    this.lazyCfg.childOfNodes = this.lazyCfg.childOfNodes || [];
+    const { include, exclude, childOfNodes } = options.parserCfg || {};
+    this.lazyCfg = {
+      include: include || [],
+      exclude: exclude || [],
+      childOfNodes: childOfNodes || [],
+    };
+    this.lazyLoadFns = new Map();
+    this.lazyGLTFAnimations = [];
+    this.nameIndexes = new Map();
+    this.disposed = false;
   }
 
   splitAnimationByParent(parentNodeName) {
-    // helper
-    const gltf = this.json;
-    const self = this;
-    this.cacheisChildOfCache = this.cacheisChildOfCache || {};
-    const { cacheisChildOfCache } = this;
+    const { nodes, animations = [] } = this.json;
+    const root = this.getIndexOf(parentNodeName);
+    if (root === undefined) return [];
 
-    function traverse(startNodeIndex, cb) {
-      const nodeDef = gltf.nodes[startNodeIndex];
-      const breakTraverse = cb(nodeDef, startNodeIndex);
-
-      if (nodeDef.children && !breakTraverse) {
-        for (let i = 0; i < nodeDef.children.length; i++) {
-          const breakTraverse = traverse(nodeDef.children[i], cb);
-          if (breakTraverse) return true;
-        }
-      }
-      return breakTraverse;
+    const subtree = new Set([root]);
+    for (const id of subtree) {
+      for (const child of nodes[id].children || []) subtree.add(child);
     }
 
-    function isChildOf(childNodeIndex, parentNodeName) {
-      const cacheKey = parentNodeName + childNodeIndex;
-      if (cacheisChildOfCache[cacheKey] !== undefined)
-        return cacheisChildOfCache[cacheKey];
-
-      const parentIndex = self.getIndexOf(parentNodeName);
-
-      let isChild = false;
-      traverse(parentIndex, (node, nodeIndex) => {
-        if (nodeIndex === childNodeIndex) {
-          cacheisChildOfCache[cacheKey] = true;
-          isChild = true;
-          return true;
-        }
-      });
-
-      return isChild;
-    }
-
-    // main
-    const newAnimations = [];
-    gltf.animations &&
-      gltf.animations.forEach(animation => {
-        const matchIndexes = animation.channels
-          .map((channel, index) => {
-            if (isChildOf(channel.target.node, parentNodeName)) return index;
-          })
-          .filter(i => i !== undefined);
-
-        const newChannels = matchIndexes.map(i => animation.channels[i]);
-        // const newSamplers = matchIndexes.map(i => animation.samplers[i]);
-        const newName = animation.name + '-' + parentNodeName;
-        newAnimations.push({
-          name: newName,
-          samplers: animation.samplers,
-          channels: newChannels,
-        });
-      });
-    return newAnimations;
+    return animations.map(animation => ({
+      ...animation,
+      name: animation.name + '-' + parentNodeName,
+      channels: animation.channels.filter(({ target }) => subtree.has(target.node)),
+    }));
   }
 
   generateLazyAnimation() {
-    const gltf = this.json;
-    const lazyNodeNames = [];
+    const { nodes = [], scenes = [], animations } = this.json;
+    if (!animations?.length) return;
 
-    [...this.lazyCfg.include, ...this.lazyCfg.exclude].forEach(nodeName => {
-      const nodeIndex = this.getIndexOf(nodeName);
-      gltf.nodes.forEach(nodeDef => {
-        if (nodeDef.children && nodeDef.children.includes(nodeIndex)) {
-          lazyNodeNames.push(nodeDef.name);
-          nodeDef.children.forEach(nodeIndex => {
-            const nodeDef = gltf.nodes[nodeIndex];
-            lazyNodeNames.push(nodeDef.name);
-          });
-        }
-      });
-    });
-
-    this.lazyCfg.childOfNodes.forEach(parentNodeName => {
-      // 找节点
-      const nodeIndex = this.getIndexOf(parentNodeName);
-      if (nodeIndex !== undefined) {
-        const nodeDef = gltf.nodes[nodeIndex];
-        if (nodeDef.children) {
-          nodeDef.children.forEach(nodeIndex => {
-            const nodeDef = gltf.nodes[nodeIndex];
-            lazyNodeNames.push(nodeDef.name);
-          });
-        }
-      }
-
-      // 找场景
-      const sceneIndex = this.getIndexOf(parentNodeName, 'scenes');
-      if (sceneIndex !== undefined) {
-        const sceneDef = gltf.scenes[sceneIndex];
-        if (sceneDef.nodes) {
-          sceneDef.nodes.forEach(nodeIndex => {
-            const nodeDef = gltf.nodes[nodeIndex];
-            lazyNodeNames.push(nodeDef.name);
-          });
-        }
-      }
-    });
-
-    const newAnimations = [];
-    lazyNodeNames.forEach(parentNodeName => {
-      newAnimations.push(...this.splitAnimationByParent(parentNodeName));
-    });
-    gltf.animations && gltf.animations.push(...newAnimations);
-  }
-
-  getIndexOf(nodeName, type = 'nodes') {
-    this.cacheNodeIndex = this.cacheNodeIndex || {};
-    const cacheNodeIndex = this.cacheNodeIndex;
-
-    if (cacheNodeIndex[nodeName] !== undefined) return cacheNodeIndex[nodeName];
-
-    for (let i = 0; i < this.json[type].length; i++) {
-      if (nodeName == this.json[type][i].name) {
-        cacheNodeIndex[nodeName] === i;
-        return i;
+    const { include, exclude, childOfNodes } = this.lazyCfg;
+    const selected = new Set([...include, ...exclude]);
+    const variants = new Set();
+    for (const parent of nodes) {
+      const children = parent.children || [];
+      const match = children.some(id => selected.has(nodes[id].name));
+      if (match) variants.add(parent.name);
+      if (match || childOfNodes.includes(parent.name)) {
+        for (const id of children) variants.add(nodes[id].name);
       }
     }
+    for (const scene of scenes) {
+      if (!childOfNodes.includes(scene.name)) continue;
+      for (const id of scene.nodes || []) variants.add(nodes[id].name);
+    }
+    const extra = [];
+    for (const name of variants) {
+      if (name !== undefined) extra.push(...this.splitAnimationByParent(name));
+    }
+    animations.push(...extra);
+  }
+
+  getIndexOf(name, type = 'nodes') {
+    if (!this.nameIndexes.has(type)) {
+      const index = new Map();
+      (this.json[type] || []).forEach((def, id) => {
+        if (def.name !== undefined && !index.has(def.name)) index.set(def.name, id);
+      });
+      this.nameIndexes.set(type, index);
+    }
+    return this.nameIndexes.get(type).get(name);
   }
 
   generateSceneName() {
@@ -166,8 +101,6 @@ export class LazyGLTFParser extends GLTFParser {
 
     // Clear the loader cache
     this.cache.removeAll();
-    this.lazyLoadFns = new Map();
-    this.lazyGLTFAnimations = [];
 
     this.generateSceneName();
     this.generateLazyAnimation();
@@ -203,7 +136,7 @@ export class LazyGLTFParser extends GLTFParser {
 
         assignExtrasToUserData(result, json);
 
-        Promise.all(
+        return Promise.all(
           parser._invokeAll(function (ext) {
             return ext.afterRoot && ext.afterRoot(result);
           }),
@@ -246,45 +179,35 @@ export class LazyGLTFParser extends GLTFParser {
     return action ? action.parent : null;
   }
 
-  lazyNode(name, autoMount = true) {
+  async lazyNode(name, autoMount = true) {
     const action = this.lazyLoadFns.get(name);
-    return action
-      ? action.load().then(node => {
-          autoMount && action.parent.add(node);
-          return node;
-        })
-      : Promise.reject('no exist');
+    if (!action) throw new Error('Unknown lazy node: ' + name);
+    const node = await action.load();
+    if (this.disposed) throw new Error('Parser disposed');
+    if (autoMount && node.parent !== action.parent) action.parent.add(node);
+    return node;
   }
 
-  lazyNodes(names, autoMount = true) {
-    return Promise.all(names.map(name => this.lazyNode(name, false))).then(
-      nodes => {
-        autoMount &&
-          nodes.forEach((node, i) => {
-            const action = this.lazyLoadFns.get(names[i]);
-            action.parent.add(node);
-          });
-        return nodes;
-      },
-    );
-  }
-
-  lazyAnimation(name) {
-    /** @type {Array<any>} */
-    const animations = this.json.animations;
-    const loaded = this.lazyGLTFAnimations.find(i => i.name === name);
-
-    if (loaded) return Promise.resolve(loaded);
-
-    const index = animations.findIndex(i => i.name === name);
-
-    if (index > -1)
-      return this.loadAnimation(index).then(animation => {
-        this.lazyGLTFAnimations.push(animation);
-        return animation;
+  async lazyNodes(names, autoMount = true) {
+    const nodes = await Promise.all(names.map(name => this.lazyNode(name, false)));
+    if (this.disposed) throw new Error('Parser disposed');
+    if (autoMount) {
+      nodes.forEach((node, i) => {
+        const parent = this.lazyLoadFns.get(names[i]).parent;
+        if (node.parent !== parent) parent.add(node);
       });
+    }
+    return nodes;
+  }
 
-    return Promise.reject('animation none found');
+  async lazyAnimation(name) {
+    if (this.disposed) throw new Error('Parser disposed');
+    const index = this.getIndexOf(name, 'animations');
+    if (index === undefined) throw new Error('Unknown animation: ' + name);
+    const clip = await this.getDependency('animation', index);
+    if (this.disposed) throw new Error('Parser disposed');
+    if (!this.lazyGLTFAnimations.includes(clip)) this.lazyGLTFAnimations.push(clip);
+    return clip;
   }
 
   lazyAnimations(names) {
@@ -292,14 +215,14 @@ export class LazyGLTFParser extends GLTFParser {
   }
 
   dispose() {
+    this.disposed = true;
     this.lazyLoadFns.clear();
     this.lazyGLTFAnimations.length = 0;
-    this.cacheNodeIndex = null;
-    this.cacheisChildOfCache = null;
+    this.nameIndexes.clear();
   }
 }
 
-function buildNodeHierachy(nodeId, parentObject, json, parser, lazy) {
+function buildNodeHierarchy(nodeId, parentObject, json, parser, lazy) {
   const nodeDef = json.nodes[nodeId];
 
   return parser
@@ -360,8 +283,7 @@ function buildNodeHierachy(nodeId, parentObject, json, parser, lazy) {
         });
     })
     .then(function (node) {
-      // build node hierachy
-      !lazy && parentObject.add(node);
+      if (!lazy && node.parent !== parentObject) parentObject.add(node);
 
       const pending = [];
 
@@ -388,13 +310,9 @@ function buildNodeChild(pending, children, parent, json, parser, parentDef) {
     const included = include.includes(childDef.name);
     const excluded = exclude.includes(childDef.name);
 
-    if (
-      !oneOfChildOfNodes &&
-      ((!includeMatched && !excludeMatched) ||
-        (includeMatched && included) ||
-        (excludeMatched && !excluded))
-    ) {
-      const promise = buildNodeHierachy(childNodeId, parent, json, parser);
+    // Include is a sibling allowlist and takes precedence over exclude.
+    if (!oneOfChildOfNodes && (includeMatched ? included : !excluded)) {
+      const promise = buildNodeHierarchy(childNodeId, parent, json, parser);
       pending.push(promise);
 
       if (includeMatched || excludeMatched)
@@ -403,9 +321,10 @@ function buildNodeChild(pending, children, parent, json, parser, parentDef) {
       const action = {
         parent,
         load() {
-          action.promise =
-            action.promise ||
-            buildNodeHierachy(childNodeId, parent, json, parser, true);
+          if (!action.promise) {
+            action.promise = buildNodeHierarchy(childNodeId, parent, json, parser, true);
+            action.promise.catch(() => { action.promise = undefined; });
+          }
           return action.promise;
         },
       };

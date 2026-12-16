@@ -1,110 +1,51 @@
-import type {
-  GLTFParser,
-  GLTFLoader,
-} from 'three/examples/jsm/loaders/GLTFLoader';
-import type { AnimationClip, Group, Camera, Object3D } from 'three';
+import type { AnimationClip, Object3D } from 'three'
+import type { GLTF as ThreeGLTF, GLTFLoader, GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
-export interface GLTF {
-  animations: AnimationClip[];
-  scene: Group;
-  scenes: Group[];
-  cameras: Camera[];
-  asset: {
-    copyright?: string;
-    generator?: string;
-    version?: string;
-    minVersion?: string;
-    extensions?: any;
-    extras?: any;
-  };
-  parser: LazyGLTFParser;
-  userData: any;
+/** Options for v1 (Three.js r129). Names refer to the source glTF document. */
+export interface LazyCfg {
+  onProgress?: (event: ProgressEvent) => void
+  /** Load these subtrees first, deferring their siblings. Takes precedence over exclude. */
+  include?: readonly string[]
+  /** Defer these subtrees while loading their siblings. */
+  exclude?: readonly string[]
+  /** Defer all immediate children of the named nodes or scenes. */
+  childOfNodes?: readonly string[]
 }
 
-/**
- * include和exclude规则：
- * ```
- *        node0
- *      /    |    \
- * node1   node2  node3
- *
- * include: ['node1']: 加载node1极其子树
- * exclude: ['node1']: 加载node0子节点除了node1之外的节点极其子树
- * childOfNodes: ['node0']: node0下子节点全部懒加载
- *
- * 如果命中了include则不再命中exclude
- *
- * lazyNode取值这是命中了include或者exclude节点以及相邻节点，也就是node0所有子节点
- * ```
- */
-interface LazyCfg {
-  onProgress?: (event: ProgressEvent) => void;
-  include?: Array<string>;
-  exclude?: Array<string>;
-  childOfNodes?: Array<string>;
+export interface GLTF extends ThreeGLTF {
+  parser: LazyGLTFParser
 }
+
+type Progress = (event: ProgressEvent) => void
+type OnError = (event: ErrorEvent) => void
 
 export class LazyGLTFLoader extends GLTFLoader {
-  load(
-    url: string,
-    onLoad: (gltf: GLTF) => void,
-    cfg?: LazyCfg | ((event: ProgressEvent) => void),
-    onError?: (event: ErrorEvent) => void,
-  ): void;
-  loadAsync(
-    url: string,
-    cfg?: LazyCfg | ((event: ProgressEvent) => void),
-  ): Promise<GLTF>;
-
+  load(url: string, onLoad: (gltf: GLTF) => void, options?: LazyCfg | Progress, onError?: OnError): void
+  loadAsync(url: string, options?: LazyCfg | Progress): Promise<GLTF>
   parse(
     data: ArrayBuffer | string,
     path: string,
     onLoad: (gltf: GLTF) => void,
-    onError?: (event: ErrorEvent) => void,
-    Parser?: GLTFParser,
-    cfg: { include?: Array<string>; exclude?: Array<string> },
-  ): void;
+    onError?: OnError,
+    parser?: typeof GLTFParser,
+    options?: LazyCfg,
+  ): void
+  setDRACOLoader(loader: Parameters<GLTFLoader['setDRACOLoader']>[0]): this
+  setKTX2Loader(loader: Parameters<GLTFLoader['setKTX2Loader']>[0]): this
+  setMeshoptDecoder(decoder: Parameters<GLTFLoader['setMeshoptDecoder']>[0]): this
+  register(plugin: Parameters<GLTFLoader['register']>[0]): this
+  unregister(plugin: Parameters<GLTFLoader['unregister']>[0]): this
 }
 
 export class LazyGLTFParser extends GLTFParser {
-  /**
-   * 获取对应父节点（仅仅支持可lazyNode的节点）
-   * @param name
-   */
-  getLazyNodeParent(name: string): Object3D;
-
-  /**
-   * 下载对应节点（包含子节点），下载完成后挂载到对应父节点\
-   * 支持的范围是include或者exclude命中的节点以及相邻节点，也就是其父节点的所有子节点
-   * @param name
-   * @param autoMount
-   */
-  lazyNode(name: string, autoMount?: boolean): Promise<Object3D>;
-
-  /**
-   * 批量下载对应节点（包含子节点），均下载完成后批量挂载到对应父节点
-   * @param names
-   * @param autoMount
-   */
-  lazyNodes(
-    names: Array<string>,
-    autoMount?: boolean,
-  ): Promise<Array<Object3D>>;
-
-  /**
-   * 加载动画（所有动画均按需加载）
-   * @param name
-   */
-  lazyAnimation(name: string): Promise<AnimationClip>;
-
-  /**
-   * 批量加载动画
-   * @param name
-   */
-  lazyAnimations(name: string): Promise<Array<AnimationClip>>;
-
-  /**
-   * 销毁
-   */
-  dispose(): void;
+  /** Only selectable nodes have a registered parent. */
+  getLazyNodeParent(name: string): Object3D | null
+  /** Load a subtree. By default the parser attaches it to its original parent. */
+  lazyNode(name: string, autoMount?: boolean): Promise<Object3D>
+  /** Return nodes in the supplied order and mount them once all have loaded. */
+  lazyNodes(names: readonly string[], autoMount?: boolean): Promise<Object3D[]>
+  lazyAnimation(name: string): Promise<AnimationClip>
+  lazyAnimations(names: readonly string[]): Promise<AnimationClip[]>
+  /** Prevent pending mounts. The application still owns its renderer and resources. */
+  dispose(): void
 }

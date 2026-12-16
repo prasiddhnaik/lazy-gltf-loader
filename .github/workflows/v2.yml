@@ -1,4 +1,4 @@
-name: Experimental loader
+name: Loader checks
 on:
   push:
   pull_request:
@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   verify:
-    name: Three r187 / ${{ matrix.os }}
+    name: Three r129 and r187 / ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -26,6 +26,10 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.14
+      - name: Build the r129 entry points and check public types
+        run: |
+          bunx pnpm@11.6.0 install --frozen-lockfile
+          bunx pnpm@11.6.0 run check:legacy
       - name: Install Chromium system libraries
         if: runner.os == 'Linux'
         working-directory: v2
