@@ -1,12 +1,13 @@
 import { expect, test } from 'bun:test'
 
 // Isolate the Three.js module mock and the once-per-page flag from the rest of the suite.
-test.each([185, 186, 187, 188])('opening twice with Three.js r%i', async revision => {
+test.each(['185', '186', '187', '188', '188dev'])('opening twice with Three.js r%s', async label => {
+  const revision = parseInt(label, 10)
   const script = `
     import { mock } from 'bun:test'
     import * as three from 'three'
     const original = { ...three }
-    mock.module('three', () => ({ ...original, REVISION: String(${revision}) }))
+    mock.module('three', () => ({ ...original, REVISION: '${label}' }))
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js')
     const { createOpen, SelectionError } = await import('./src/index.ts')
     const warnings = [], errors = []
@@ -38,7 +39,7 @@ test.each([185, 186, 187, 188])('opening twice with Three.js r%i', async revisio
     for (const error of result.errors) {
       expect(error.code).toBe('UNSUPPORTED')
       expect(error.message).toContain('r187')
-      expect(error.message).toContain('r' + revision)
+      expect(error.message).toContain('r' + label)
     }
   } else {
     expect(result.errors).toEqual([])
@@ -47,7 +48,7 @@ test.each([185, 186, 187, 188])('opening twice with Three.js r%i', async revisio
   expect(result.warnings).toHaveLength(revision > 187 ? 1 : 0)
   if (revision > 187) {
     expect(result.warnings[0]).toContain('r187')
-    expect(result.warnings[0]).toContain('r' + revision)
+    expect(result.warnings[0]).toContain('r' + label)
     expect(result.warnings[0]).toContain('https://github.com/prasiddhnaik/lazy-gltf-loader/issues')
   }
 })

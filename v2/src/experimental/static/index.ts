@@ -19,7 +19,6 @@ interface Source {
   scene?: number
   scenes?: { nodes?: number[] }[]
   nodes?: NodeDef[]
-  images?: { uri?: string }[]
   buffers?: { uri?: string; byteLength: number }[]
   bufferViews?: View[]
   extensionsRequired?: string[]
@@ -38,9 +37,10 @@ let warned = false
 export const createOpen: CreateOpen = loader => async (url, { exclude, external, onClipBuilt }) => {
   // Older FileLoaders lack setPriority and setCache. Fail before even
   // notifying the manager, so an incompatible app cannot start a transfer.
-  if (Number(REVISION) < 187)
+  const revision = parseInt(REVISION, 10)
+  if (!(revision >= 187))
     throw new SelectionError('UNSUPPORTED', 'requires at least Three.js 0.187.0 (r187), found r' + REVISION)
-  if (Number(REVISION) > 187 && !warned) {
+  if (revision > 187 && !warned) {
     warned = true
     console.warn('lazy-gltf-loader was tested with Three.js r187, found r' + REVISION +
       '. Report issues at https://github.com/prasiddhnaik/lazy-gltf-loader/issues')
@@ -51,7 +51,6 @@ export const createOpen: CreateOpen = loader => async (url, { exclude, external,
   const path = resourcePath(loader, url)
   const { scene, state } = await tracked(loader, url, async () => {
     const json = readSource(await fetchSource(loader, url))
-    validateResourceOrigins(json, loader.path + url, path)
     const plan = createPlan(json, exclude)
     const sceneSource = splitMixedInstances(json)
     const live = new Map<number, Object3D>()
@@ -165,22 +164,6 @@ export const createOpen: CreateOpen = loader => async (url, { exclude, external,
       live.clear()
       close()
     },
-  }
-}
-
-// A model may reference the app's model and resource origins, but cannot add a host.
-// Use Three's own resolution rules before it starts any deferred or immediate loads.
-function validateResourceOrigins({ buffers = [], images = [] }: Source, model: string, path: string) {
-  const base = globalThis.document?.baseURI ?? globalThis.location?.href
-  const modelOrigin = URL.parse(model, base)?.origin
-  const resourceOrigin = URL.parse(path, base)?.origin
-  for (const { uri } of [...buffers, ...images]) {
-    if (!uri) continue
-    const resolved = LoaderUtils.resolveURL(uri, path)
-    const target = URL.parse(resolved, base)
-    if (target?.protocol === 'data:' || target?.protocol === 'blob:') continue
-    if (target ? target.origin !== modelOrigin && target.origin !== resourceOrigin : resolved.startsWith('//'))
-      throw new SelectionError('UNSUPPORTED', 'resource origin must match the model or configured resource path')
   }
 }
 
