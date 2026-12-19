@@ -21,9 +21,9 @@ test('only a typed, early and actionable refusal is accepted', () => {
 })
 
 test('the bypass changes one gate and refuses to guess', () => {
-  const js = 'const a = 1;\nif (Number(REVISION2) < 187)\n  throw e;\nload();'
+  const js = 'const a = 1;\nif (!(revision2 >= 187))\n  throw e;\nload();'
   expect(bypassGate(js)).toEqual({
-    js: 'const a = 1;\nif (false)\n  throw e;\nload();', before: 'if (Number(REVISION2) < 187)', after: 'if (false)', required: '187',
+    js: 'const a = 1;\nif (false)\n  throw e;\nload();', before: 'if (!(revision2 >= 187))', after: 'if (false)', required: '187',
   })
   expect(() => bypassGate('load()')).toThrow('found 0')
   expect(() => bypassGate(js + js)).toThrow('found 2')

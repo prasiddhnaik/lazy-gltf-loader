@@ -27,7 +27,7 @@ export function judge({ revision, outcome, error, requests }: Attempt, required:
   return names(required) && names(revision) ? 'refused' : 'refused without guidance'
 }
 
-const gate = /if \(Number\((REVISION\d*)\) < (\d+)\)/g
+const gate = /if \(!\((revision\d*) >= (\d+)\)\)/g
 
 /** Disable the revision check and nothing else. Throws rather than guess. */
 export function bypassGate(js: string) {
