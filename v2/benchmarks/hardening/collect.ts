@@ -1,9 +1,9 @@
+import { archivePath } from '../../scripts/archive'
 // Bundle a new run in output only. Never overwrite checked-in results.
 // Supply the five run files explicitly so partial reruns cannot inherit
 // earlier checkpoints. Heap snapshots only contribute aggregate statistics.
 import assert from 'node:assert/strict'
 import {gzipSync} from 'node:zlib'
-import manifest from '../../package.json'
 import type {CharacterManifest} from '../characters/contract'
 import {fixtures} from './catalog'
 import type {} from './driver'
@@ -27,7 +27,7 @@ type Run = {
 const files=process.argv.slice(2)
 assert.equal(files.length,5,'Pass Chrome, Brave, WebKit, software and Chrome --heap JSON paths')
 const archive=await Bun.file('output/stage4/archive.json').json()
-assert.equal(archive.sha256,Bun.SHA256.hash(await Bun.file('output/lazy-gltf-loader-'+manifest.version+'.tgz').bytes(),'hex'))
+assert.equal(archive.sha256,Bun.SHA256.hash(await Bun.file(archivePath).bytes(),'hex'))
 const output='output/hardening/verified-'+Date.now()+'/'
 const models:CharacterManifest=await Bun.file('output/characters/manifest.json').json()
 const runs: Record<string,Run>={}

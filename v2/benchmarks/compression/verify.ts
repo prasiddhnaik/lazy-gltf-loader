@@ -1,10 +1,10 @@
+import { archivePath } from '../../scripts/archive'
 // Serial hardware and WebKit checks after the root test has built the package.
 // Use a distinct folder for each run, so a failed retest cannot inherit evidence.
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 import { gzipSync } from 'node:zlib'
-import manifest from '../../package.json'
 
 const target = process.argv[2]
 assert(['chrome','brave','webkit'].includes(target), 'Choose chrome, brave or webkit')
@@ -14,7 +14,7 @@ const env = {...process.env}
 if (target === 'chrome') env.LAB_BROWSER = chromium.executablePath()
 else delete env.LAB_BROWSER
 const archive = await Bun.file('output/stage4/archive.json').json()
-const bytes = await Bun.file('output/lazy-gltf-loader-' + manifest.version + '.tgz').bytes()
+const bytes = await Bun.file(archivePath).bytes()
 assert.equal(archive.sha256, Bun.SHA256.hash(bytes,'hex'), 'Run bun run package:check first')
 
 async function check(name: string, ...args:string[]) {

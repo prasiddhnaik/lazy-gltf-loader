@@ -1,13 +1,13 @@
 // Installs one packed archive beside three 0.185.0, 0.186.0 and 0.187.0 and records what really happens.
 // From v2, after bun run package:local:
-//   bun tests/compatibility/check.ts output/lazy-gltf-loader-<version>.tgz
+//   bun tests/compatibility/check.ts output/prasiddhnaik-lazy-gltf-loader-<version>.tgz
 //
-// Checks decide the exit code. They use the archive exactly as packed. A revision inside the package's peer
-// range must work. Any other revision must be refused with a typed error before the first network request.
+// The packed archive must open on r187 and refuse r185 and r186 before the first request.
 // Observations never decide anything and are never called a pass. They come from the stock loader, and from
 // throwaway copies of the package without its revision gate. They are no evidence of support.
 //
 // Every run keeps its applications, logs and raw results in output/compatibility/runs/. Nothing is deleted.
+import { archivePath } from '../../scripts/archive'
 import { chromium, type Browser } from '@playwright/test'
 import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readdir, realpath, rename, writeFile } from 'node:fs/promises'
@@ -20,8 +20,7 @@ import { adapterNeeds, bypassGate, differences, judge, type Attempt, type Failur
 const versions = ['0.185.0', '0.186.0', '0.187.0']
 const typescript = '6.0.3'
 
-const [tarArgument] = process.argv.slice(2)
-if (!tarArgument) throw new Error('Usage: bun tests/compatibility/check.ts <package.tgz>')
+const tarArgument = process.argv[2] ?? archivePath
 const tar = await realpath(resolve(tarArgument)), tarBytes = await Bun.file(tar).bytes()
 const tests = await realpath(join(import.meta.dir, '..')), v2 = dirname(tests)
 const output = join(v2, 'output/compatibility')
@@ -91,10 +90,9 @@ const packed = join(unpacked, 'package'), packedDigests = await digests(packed)
 const manifest = await Bun.file(join(packed, 'package.json')).json()
 const builtCode = await Bun.file(join(packed, 'dist/index.js')).text()
 const peer: string = manifest.peerDependencies.three
-const supported = versions.filter(version => Bun.semver.satisfies(version, peer))
-// Without a supported revision the exploratory lanes would have no working control.
-if (!supported.length) throw new Error(`The peer range ${peer} covers none of ${versions.join(', ')}`)
-const reference = supported.at(-1)!
+const reference = '0.187.0'
+for (const version of versions)
+  check(revisionOf(version), 'peer range matches the tested minimum', Bun.semver.satisfies(version, peer), version === reference)
 const bypass = bypassGate(builtCode), needs = adapterNeeds(builtCode)
 for (const [kind, names] of Object.entries(needs)) if (!names.length) throw new Error(`Found no ${kind} members in the built adapter`)
 // The archive also ships its sources. They must name the same parser members, or the list above is incomplete.
@@ -340,7 +338,7 @@ const internals: Record<string, Record<string, Record<string, string | null>>> =
 let chromiumVersion = ''
 
 for (const version of versions) {
-  const revision = revisionOf(version), inRange = supported.includes(version), required = revisionOf(reference)
+  const revision = revisionOf(version), inRange = version === reference, required = revisionOf(reference)
   const lane = 'untouched archive'
   const { app, installed, install } = await consumer(version, 'untouched')
   /** Inside the peer range a result is a requirement. Outside it, the same result is only information. */
@@ -480,7 +478,7 @@ for (const version of versions) {
   const other = version === reference ? v2 : join(root, 'r' + revision, 'untouched')
   const loaderUrl = Bun.pathToFileURL(join(other, 'node_modules/three/examples/jsm/loaders/GLTFLoader.js'))
   const script = `
-    import { createOpen, SelectionError } from 'lazy-gltf-loader'
+    import { createOpen, SelectionError } from '@prasiddhnaik/lazy-gltf-loader'
     import { GLTFLoader } from ${JSON.stringify(loaderUrl.href)}
     const loader = new GLTFLoader()
     let starts = 0, requests = 0
@@ -521,7 +519,7 @@ const report = {
   schema: 1, createdAt: new Date().toISOString(), run: relative(v2, root),
   archive: { path: relative(v2, tar), name: manifest.name, version: manifest.version, sha256: sha256(tarBytes), peer },
   environment: { platform: `${process.platform}-${process.arch}`, bun: Bun.version, node: (await must('node', [node, '--version'], root)).stdout.trim(), chromium: chromiumVersion, launchRetries, typescript },
-  criterion: 'Outside the peer range, open() must reject with SelectionError UNSUPPORTED that names the required and the found revision, before any network request.',
+  criterion: 'On r187 open() must work. On r185 and r186 open() must reject with SelectionError UNSUPPORTED that names the required and the found revision, before any network request.',
   gateBypass: { before: bypass.before, after: bypass.after },
   result: failures.length ? 'failed' : 'passed', checks: { passed, total: checks.length, failures },
   revisions: summaries,

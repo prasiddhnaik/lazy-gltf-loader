@@ -1,15 +1,15 @@
 // Must not compile. The check compares every diagnostic with the code at the end of its line.
 import { Group, Mesh, TextureLoader } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { createOpen, SelectionError, type AnimationSession } from 'lazy-gltf-loader'
-import { LazyGLTFLoader } from 'lazy-gltf-loader' // TS2305
-import type { ClipContext } from 'lazy-gltf-loader' // TS2305
-import type { ClipStore } from 'lazy-gltf-loader' // TS2305
-import type { CreateClips } from 'lazy-gltf-loader' // TS2305
-import whole from 'lazy-gltf-loader' // TS1192
-import 'lazy-gltf-loader/dist/index.js' // TS2882
-import type { ClipAPI } from 'lazy-gltf-loader/dist/experimental/clip-api.js' // TS2307
-import { createOpen as source } from 'lazy-gltf-loader/src/index.ts' // TS2307
+import { createOpen, SelectionError, type AnimationSession } from '@prasiddhnaik/lazy-gltf-loader'
+import { LazyGLTFLoader } from '@prasiddhnaik/lazy-gltf-loader' // TS2305
+import type { ClipContext } from '@prasiddhnaik/lazy-gltf-loader' // TS2305
+import type { ClipStore } from '@prasiddhnaik/lazy-gltf-loader' // TS2305
+import type { CreateClips } from '@prasiddhnaik/lazy-gltf-loader' // TS2305
+import whole from '@prasiddhnaik/lazy-gltf-loader' // TS1192
+import '@prasiddhnaik/lazy-gltf-loader/dist/index.js' // TS2882
+import type { ClipAPI } from '@prasiddhnaik/lazy-gltf-loader/dist/experimental/clip-api.js' // TS2307
+import { createOpen as source } from '@prasiddhnaik/lazy-gltf-loader/src/index.ts' // TS2307
 
 declare const session: AnimationSession
 declare const error: SelectionError

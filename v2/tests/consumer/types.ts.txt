@@ -2,11 +2,11 @@
 // An unresolved three import would turn these members into any, which Equal rejects.
 import type { AnimationClip, BufferGeometry, Group, Material, Object3D, Texture } from 'three'
 import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { createOpen, SelectionError } from 'lazy-gltf-loader'
+import { createOpen, SelectionError } from '@prasiddhnaik/lazy-gltf-loader'
 import type {
   AnimationSession, ClipAPI, ClipOptions, ClipSelector, ClipStats, ClipTiming, CreateOpen, Open, OpenOptions, Resource,
   StaticSession,
-} from 'lazy-gltf-loader'
+} from '@prasiddhnaik/lazy-gltf-loader'
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false
 type Expect<T extends true> = T

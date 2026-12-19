@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "lazy-gltf-loader",
+      "name": "@prasiddhnaik/lazy-gltf-loader",
       "devDependencies": {
         "@gltf-transform/core": "4.5.1",
         "@gltf-transform/extensions": "4.5.1",
@@ -20,7 +20,7 @@
         "typescript": "6.0.3",
       },
       "peerDependencies": {
-        "three": "0.187.0",
+        "three": ">=0.187.0",
       },
     },
   },

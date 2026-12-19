@@ -15,7 +15,7 @@ export interface Attempt {
   requests: string[]
 }
 
-/** Only `refused` satisfies the release criterion for a revision outside the peer range. */
+/** Only `refused` satisfies the release criterion for a revision below r187. */
 export type Verdict = 'opened' | 'refused' | 'refused late' | 'refused without guidance' | 'crashed'
 
 export function judge({ revision, outcome, error, requests }: Attempt, required: string): Verdict {
@@ -27,7 +27,7 @@ export function judge({ revision, outcome, error, requests }: Attempt, required:
   return names(required) && names(revision) ? 'refused' : 'refused without guidance'
 }
 
-const gate = /if \((REVISION\d*) !== "(\d+)"\)/g
+const gate = /if \(Number\((REVISION\d*)\) < (\d+)\)/g
 
 /** Disable the revision check and nothing else. Throws rather than guess. */
 export function bypassGate(js: string) {

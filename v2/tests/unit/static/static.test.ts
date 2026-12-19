@@ -98,6 +98,21 @@ function makeLoader() {
 }
 const open = (exclude: string[], loader = makeLoader()) => createOpen(loader)(url, { exclude })
 
+test.each(['buffers', 'images'] as const)('rejects foreign %s before loading model resources', async field => {
+  document = { ...car, [field]: [{ uri: 'https://other.invalid/resource' }] }
+  const error = await failure(open([]))
+  expect(error.code).toBe('UNSUPPORTED')
+  expect(error.message).toContain('resource origin')
+  expect(files()).toEqual(['car.gltf'])
+})
+
+test('accepts absolute buffer URLs on the model origin', async () => {
+  document = { ...car, buffers: car.buffers.map(buffer => ({ ...buffer, uri: origin + '/models/' + buffer.uri })) }
+  const session = await open(['Interior.001'])
+  session.dispose()
+  expect(files()).toEqual(['car.gltf', 'body.bin'])
+})
+
 function gate(file: string) {
   const { promise, resolve } = Promise.withResolvers<void>()
   gates.set(file, promise)

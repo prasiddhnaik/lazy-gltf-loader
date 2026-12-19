@@ -1,10 +1,10 @@
+import { archivePath } from '../../scripts/archive'
 import { serve } from '../lab/server'
 import assert from 'node:assert/strict'
-import pkg from '../../package.json'
 
 // Replace only the public entry. The host provides all Three and decoder imports.
 export async function packedClient(entry: string) {
-  const bytes = await Bun.file('output/lazy-gltf-loader-' + pkg.version + '.tgz').bytes()
+  const bytes = await Bun.file(archivePath).bytes()
   const files = await new Bun.Archive(bytes).files()
   const esm = await files.get('package/dist/index.js')!.text()
   assert.equal(esm,await Bun.file('dist/index.js').text(),'Stale archive')

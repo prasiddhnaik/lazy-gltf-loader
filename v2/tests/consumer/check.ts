@@ -1,19 +1,19 @@
 // Installs the packed tar into a new application outside the repository and uses it from there.
-// From v2: bun tests/consumer/check.ts output/lazy-gltf-loader-2.0.0-experimental.1.tgz
+// From v2: bun tests/consumer/check.ts output/prasiddhnaik-lazy-gltf-loader-2.0.0-experimental.2.tgz
 // The application and its logs stay on disk. The last line says where.
+import { archivePath } from '../../scripts/archive'
 import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, readdir, realpath, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 
-const [tarArgument] = process.argv.slice(2)
-if (!tarArgument) throw new Error('Usage: bun tests/consumer/check.ts <package.tgz>')
+const tarArgument = process.argv[2] ?? archivePath
 const tar = await realpath(resolve(tarArgument))
 const repository = await realpath(join(import.meta.dir, '../../..'))
 const fixtures = join(repository, 'v2/tests')
 const root = await realpath(await mkdtemp(join(tmpdir(), 'lazy-gltf-consumer-')))
 const app = join(root, 'app'), packed = join(root, 'packed'), logs = join(root, 'logs')
-const installed = join(app, 'node_modules/lazy-gltf-loader')
+const installed = join(app, 'node_modules/@prasiddhnaik/lazy-gltf-loader')
 const inside = (parent: string, path: string) => path === parent || path.startsWith(parent + sep)
 
 let passed = 0
@@ -85,7 +85,7 @@ await must('reinstall', [process.execPath, 'install', '--frozen-lockfile'])
 
 const { name, version, peerDependencies, dependencies } = await Bun.file(join(installed, 'package.json')).json()
 check('the package is the expected build', { name, version, peerDependencies, dependencies },
-  { name: 'lazy-gltf-loader', version: '2.0.0-experimental.1', peerDependencies: { three: '0.187.0' }, dependencies: undefined })
+  { name: '@prasiddhnaik/lazy-gltf-loader', version: '2.0.0-experimental.2', peerDependencies: { three: '>=0.187.0' }, dependencies: undefined })
 // Bun can reuse an older copy of a tar with the same path.
 check('installed files equal the tar', await digests(installed), await digests(join(packed, 'package')))
 const threes: string[] = []
@@ -165,15 +165,15 @@ function serve() {
   })
 }
 const probe = `const at = s => { try { return import.meta.resolve(s) } catch (e) { return e.code } }
-console.log(JSON.stringify({ bun: !!process.versions.bun, deep: at('lazy-gltf-loader/dist/index.js'),
-  three: at('three'), package: at('lazy-gltf-loader') }))`
+console.log(JSON.stringify({ bun: !!process.versions.bun, deep: at('@prasiddhnaik/lazy-gltf-loader/dist/index.js'),
+  three: at('three'), package: at('@prasiddhnaik/lazy-gltf-loader') }))`
 const resolved = JSON.parse(await must('node-resolve', [node, '--input-type=module', '-e', probe]))
 check('Node.js resolves one entry and no deep path', resolved, {
   bun: false, deep: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
   three: Bun.pathToFileURL(join(app, 'node_modules/three/build/three.module.js')).href,
   package: Bun.pathToFileURL(join(installed, 'dist/index.js')).href,
 })
-const required = await run('node-require', [node, '--input-type=commonjs', '-e', `require('lazy-gltf-loader')`])
+const required = await run('node-require', [node, '--input-type=commonjs', '-e', `require('@prasiddhnaik/lazy-gltf-loader')`])
 check('the package is ESM only', [required.code, required.log.includes('ERR_PACKAGE_PATH_NOT_EXPORTED')], [1, true])
 
 const runtimes = {

@@ -27,8 +27,7 @@
 </head>
 <body>
 <h1>Moving from v1 to v2</h1>
-<p class="note">This guide covers <code>2.0.0-experimental.1</code>. It is a local test build, marked private and not on any
-package registry. The API can still change. Keep v1 if you need something from the
+<p class="note">This guide covers <code>2.0.0-experimental.2</code>. The API can still change. Keep v1 if you need something from the
 <a href="#unsupported">unsupported list</a>.</p>
 
 <h2>What changes</h2>
@@ -36,19 +35,19 @@ package registry. The API can still change. Keep v1 if you need something from t
 <li>v1 gave you its own loader class. v2 gives you <code>createOpen</code>, which takes a standard Three.js
 <code>GLTFLoader</code> that your app creates and configures.</li>
 <li>Opening a file returns a session. The session holds the scene, loads optional nodes and clips, and frees what it created.</li>
-<li>v2 needs Three.js <code>0.187.0</code> exactly. Your app installs it. v1 brought its own copy of r129.</li>
+<li>v2 needs Three.js <code>0.187.0</code> or later. Only r187 has been tested. Your app installs it. v1 brought its own copy of r129.</li>
 <li>The package is ESM only. The v1 CommonJS, UMD and mini program files have no v2 equivalent.</li>
 </ul>
 
 <h2>Install</h2>
 <p>Copy the tar file into your app folder. If the app already has v1, run <code>bun remove lazy-gltf-loader</code> first. Use these commands in a fresh app with ESM enabled.</p>
-<pre data-install tabindex="0">bun add ./lazy-gltf-loader-2.0.0-experimental.1.tgz three@0.187.0
+<pre data-install tabindex="0">bun add ./prasiddhnaik-lazy-gltf-loader-2.0.0-experimental.2.tgz three@0.187.0
 bun add --dev @types/three@0.187.0 typescript@6.0.3</pre>
 <p>The second line is for TypeScript apps. The declarations refer to Three.js types, so <code>@types/three</code> is
 required there. Set <code>module</code> to <code>NodeNext</code>, or <code>moduleResolution</code> to <code>bundler</code>.
 Include <code>DOM</code> in <code>lib</code>.</p>
 <p>If you later replace the tar with a rebuilt one of the same name, <code>bun install</code> keeps the old contents.
-Run <code>bun remove lazy-gltf-loader</code> and then add the file again.</p>
+Run <code>bun remove @prasiddhnaik/lazy-gltf-loader</code> and then add the file again.</p>
 
 <h2>Open a file</h2>
 <p class="label">v1</p>
@@ -59,7 +58,7 @@ scene.add(gltf.scene)</pre>
 <p class="label">v2</p>
 <pre data-example tabindex="0">import { Scene } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { createOpen } from 'lazy-gltf-loader'
+import { createOpen } from '@prasiddhnaik/lazy-gltf-loader'
 
 const scene = new Scene()
 const open = createOpen(new GLTFLoader())
@@ -148,7 +147,7 @@ paint.dispose()</pre>
 <h2>Retry and cancel</h2>
 <p>v1 remembered a failed node load, so calling <code>lazyNode</code> again failed again. In v2 you call the same method again
 on the same session. A retry may fetch the affected binary again, including any resources stored in the same file. v2 does not retry by itself.</p>
-<pre data-example tabindex="0">import { SelectionError } from 'lazy-gltf-loader'
+<pre data-example tabindex="0">import { SelectionError } from '@prasiddhnaik/lazy-gltf-loader'
 
 async function loadWithRetry(name: string, signal?: AbortSignal) {
   for (let attempt = 1; ; attempt++) {
@@ -252,7 +251,8 @@ does not own the WebGL context. This check measures JavaScript reachability, not
 <h2 id="unsupported">Unsupported</h2>
 <p>These cases raise <code>UNSUPPORTED</code> when encountered.</p>
 <ul>
-<li>Any Three.js revision other than r187, or a GLTFLoader built against a different copy, even at r187. Before the first request, <code>open()</code> checks the revision and the loader’s base class and rejects with <code>UNSUPPORTED</code> on a mismatch. Configure the app and loader to share one instance of Three.js <code>0.187.0</code>.</li>
+<li>Three.js revisions below r187, or a GLTFLoader built against a different copy, even at r187. Before the first request, <code>open()</code> checks the revision and the loader’s base class and rejects with <code>UNSUPPORTED</code> for older revisions or a different copy. Newer revisions proceed with one warning. Configure the app and loader to share one instance of Three.js <code>0.187.0</code>.</li>
+<li>Buffer or image URLs on origins outside the model and the resource path configured by your app.</li>
 <li>GLB files and embedded buffers. A required Meshopt placeholder can omit its URI when every view has an external compressed source. Export a <code>.gltf</code> file with separate files.</li>
 <li>Files with no scene or more than one scene.</li>
 <li>An excluded node inside another excluded node, or the first child of a node that has a <code>pivot</code> in its extras.</li>

@@ -1,14 +1,14 @@
+import { archivePath } from '../../scripts/archive'
 import assert from 'node:assert/strict'
 import { chromium, webkit, expect } from '@playwright/test'
 import { hardware } from '../lab/browser'
 import { serve } from '../lab/server'
 import { variants } from '../../tests/extensions/resources.json'
-import manifest from '../../package.json'
 import type {} from './client'
 
 // Substitute the exact ESM member of the local archive, leaving all Three
 // imports to the application. The interactive dashboard normally uses src.
-const bytes = await Bun.file('output/lazy-gltf-loader-' + manifest.version + '.tgz').bytes()
+const bytes = await Bun.file(archivePath).bytes()
 const files = await new Bun.Archive(bytes).files()
 const esm = await files.get('package/dist/index.js')!.text()
 let replaced = 0

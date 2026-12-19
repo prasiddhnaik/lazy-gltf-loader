@@ -6,7 +6,7 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import {
   createOpen, SelectionError, type AnimationSession, type ClipTiming, type Resource,
-} from 'lazy-gltf-loader'
+} from '@prasiddhnaik/lazy-gltf-loader'
 
 const passed: string[] = []
 const failed: string[] = []

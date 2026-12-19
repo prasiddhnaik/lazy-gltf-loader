@@ -1,7 +1,6 @@
 {
-  "name": "lazy-gltf-loader",
-  "version": "2.0.0-experimental.1",
-  "private": true,
+  "name": "@prasiddhnaik/lazy-gltf-loader",
+  "version": "2.0.0-experimental.2",
   "description": "On-demand glTF branches and animation clips for Three.js r187",
   "license": "MIT",
   "type": "module",
@@ -24,8 +23,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && bun scripts/build.ts",
-    "prepack": "bun run build",
-    "package:local": "bun pm pack --filename output/lazy-gltf-loader-2.0.0-experimental.1.tgz",
+    "package:local": "bun run build && bun scripts/pack.ts",
     "typecheck": "tsc --noEmit",
     "unit": "bun test ./tests/unit/",
     "browser": "playwright test tests/browser",
@@ -55,7 +53,7 @@
     "extensions": "playwright test tests/extensions",
     "extensions:hardware": "playwright test -c benchmarks/lab/hardware.config.ts tests/extensions",
     "extensions:webkit": "playwright test -c benchmarks/compression/webkit.config.ts tests/extensions",
-    "package:check": "bun run package:local && bun scripts/audit.ts && bun tests/consumer/check.ts output/lazy-gltf-loader-2.0.0-experimental.1.tgz && bun benchmarks/compression/check.ts",
+    "package:check": "bun run package:local && bun scripts/audit.ts && bun tests/consumer/check.ts && bun benchmarks/compression/check.ts",
     "characters:prepare": "bun benchmarks/characters/prepare.mjs",
     "characters:check": "bun benchmarks/characters/check.ts",
     "endurance:ui": "bun benchmarks/hardening/ui.ts",
@@ -63,11 +61,11 @@
     "endurance:safari": "bun benchmarks/hardening/safari.ts",
     "endurance:hardware": "bun benchmarks/characters/check.ts chrome && bun benchmarks/hardening/run.ts chrome && bun benchmarks/characters/check.ts brave && bun benchmarks/hardening/run.ts brave",
     "endurance:webkit": "bun benchmarks/characters/check.ts webkit && bun benchmarks/hardening/run.ts webkit",
-    "compatibility": "bun tests/compatibility/check.ts output/lazy-gltf-loader-2.0.0-experimental.1.tgz",
+    "compatibility": "bun tests/compatibility/check.ts",
     "hardening": "(cd .. && bun run test) && bun run characters:prepare && bun run characters:check && bun run endurance:ui && bun benchmarks/hardening/run.ts software && bun run compatibility"
   },
   "peerDependencies": {
-    "three": "0.187.0"
+    "three": ">=0.187.0"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",
@@ -83,5 +81,21 @@
     "three": "0.187.0",
     "three-legacy": "npm:three@0.129.0",
     "typescript": "6.0.3"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prasiddhnaik/lazy-gltf-loader.git",
+    "directory": "v2"
+  },
+  "homepage": "https://prasiddhnaik.github.io/lazy-gltf-loader/",
+  "bugs": {
+    "url": "https://github.com/prasiddhnaik/lazy-gltf-loader/issues"
+  },
+  "keywords": [
+    "threejs",
+    "gltf",
+    "lazy-loading",
+    "webgl",
+    "three"
+  ]
 }

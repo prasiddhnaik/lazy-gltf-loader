@@ -7,7 +7,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
-import { createOpen, SelectionError } from 'lazy-gltf-loader'
+import { createOpen, SelectionError } from '@prasiddhnaik/lazy-gltf-loader'
 import { capture } from './capture'
 
 const draco = new DRACOLoader().setDecoderPath('/decoders/draco/')
