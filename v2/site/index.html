@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; worker-src blob:; img-src 'self' blob: data:; connect-src 'self' blob: data:">
+<title>Load a fox in stages · lazy-gltf-loader</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script type="module" src="demo.js"></script>
+<main>
+<header><strong>lazy-gltf-loader / v2</strong><a href="case-study.html">Case study ↗</a></header>
+<h1>Load a model in stages</h1>
+<p>Ask for one part at a time. Watch which files stay on the server.</p>
+<nav aria-label="Model"><button id="fox" aria-pressed="true">Fox</button><button id="vehicle" aria-pressed="false">Vehicle</button></nav>
+<section>
+<figure><canvas aria-label="3D model"></canvas><figcaption>Open the fox to see its 24-joint rig.</figcaption></figure>
+<aside>
+<div id="steps"><button id="open">Open</button><button id="mesh" disabled>Load mesh</button><button id="run" disabled>Play Run</button></div>
+<button hidden id="interior">Show interior</button>
+<p role="status">Ready to open</p>
+<div id="counter">
+<div class="numbers"><span><b id="received">0</b>Bytes fetched</span><span><b id="pending"></b>Bytes deferred</span></div>
+<progress aria-label="Fox files fetched"></progress>
+<strong>Waiting on server</strong>
+<div id="waiting"></div>
+<small>Fox files only. Transfers include headers when available. Cached files use encoded size. Deferred bytes use original file sizes.</small>
+</div>
+<label><input id="slow" type="checkbox"> Simulate slow network (+600 ms per fetch)</label>
+</aside>
+</section>
+<h2>When it helps</h2>
+<p>Median first frame at 100 Mbps with a cold cache. The last column shows the extra combined wait if you open the optional part.</p>
+<table>
+<thead><tr><th>Model</th><th>Stock</th><th>Lazy</th><th>Extra wait</th></tr></thead>
+<tbody><tr><th>Antique camera</th><td>1,553.5 ms</td><td>869.4 ms</td><td>+67.3 ms</td></tr>
+<tr><th>Toy car</th><td>552.6 ms</td><td>483.2 ms</td><td>+28.3 ms</td></tr></tbody>
+</table>
+<h2>When it doesn’t</h2>
+<p>Small assets showed no clear gain. Manually split GLBs matched or beat lazy loading in several cases. This loader supports external .gltf files only. It cannot open GLB files.</p>
+<footer>
+The illustration and animation use <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Fox">Fox</a> by <a href="https://opengameart.org/content/fox-and-shiba">PixelMannen</a>, <a href="https://sketchfab.com/3d-models/low-poly-fox-by-pixelmannen-animated-371dea88d7e04a76af5763f2a36866bc">tomkranis</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Models/pull/150#issuecomment-406300118">Asobo Studio and scurest</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We split and compressed the model, rendered the poses and running animation, and added the joint diagram.
+</footer></main></html>

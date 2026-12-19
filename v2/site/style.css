@@ -1,0 +1,43 @@
+:root { color-scheme:light dark; --paper:#faf9f5; --ink:#202822; --muted:#515d56; --line:#d4d9d3; --accent:#14624d; --panel:white; --stage:#e7eee8 }
+@media(prefers-color-scheme:dark) {
+ :root { --paper:#131816; --ink:#edf3ef; --muted:#b4c3ba; --line:#39483f; --accent:#8de3bc; --panel:#1c2420; --stage:#28372f }
+}
+* { box-sizing:border-box }
+body { margin:0; font:16px/1.55 system-ui,sans-serif; color:var(--ink); background:var(--paper) }
+main { max-width:980px; margin:auto; padding:24px 16px 48px }
+.article { max-width:720px }
+header,.numbers,nav,#steps:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:6px }
+header,footer,small,label { font-size:14px }
+header { border-bottom:1px solid var(--line); padding-bottom:18px }
+a,b { color:var(--accent) }
+h1,h2 { letter-spacing:-.04em; line-height:1.1; margin:1.35em 0 .3em }
+h1 { font-size:clamp(32px,5vw,49px) }
+p,small,label,footer { color:var(--muted) }
+p { margin:.6em 0 1.2em }
+nav { justify-content:start; margin:24px 0 12px }
+button { font:600 14px system-ui; border:1px solid var(--line); border-radius:8px; padding:0 12px; min-height:44px; cursor:pointer; background:var(--panel); color:var(--ink) }
+button:enabled:hover { border-color:var(--accent) }
+button[aria-pressed=true],aside button:enabled { color:var(--paper); background:var(--accent) }
+button:disabled { color:var(--muted); cursor:default; opacity:.65 }
+section { display:grid; grid-template-columns:1.3fr 1fr; border:1px solid var(--line); border-radius:15px; overflow:hidden; background:var(--panel) }
+figure { margin:0; position:relative; min-height:300px; background:var(--stage) }
+canvas,figcaption { position:absolute; width:100%; height:100% }
+figcaption { padding:20px; text-align:center; align-content:center; pointer-events:none }
+aside { padding:22px; font-size:14px }
+#steps button { flex:1 auto; padding:0 6px }
+.numbers { font-variant-numeric:tabular-nums }
+b { display:block; font-size:26px }
+progress { width:100%; accent-color:var(--accent); margin:12px 0 20px }
+#waiting { font:14px/1.7 monospace; margin:6px 0 14px }
+small,label { display:block; font-size:13px }
+label,footer { margin-top:22px; padding-top:16px; border-top:1px solid var(--line) }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:clamp(12px,2.6vw,16px) }
+th,td { border-bottom:1px solid var(--line); text-align:right; padding:10px 2px }
+th:first-child { text-align:left }
+li { margin-bottom:16px }
+@media(max-width:760px) {
+ section { grid-template-columns:100% }
+ figure { min-height:220px }
+ aside { padding:14px }
+ header { font-size:13px }
+}

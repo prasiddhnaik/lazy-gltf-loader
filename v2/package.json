@@ -22,6 +22,8 @@
     "migration.html"
   ],
   "scripts": {
+    "site:build": "bun scripts/site.ts",
+    "site:test": "tsc -p site && playwright test -c site/tests/playwright.config.ts",
     "build": "tsc -p tsconfig.build.json && bun scripts/build.ts",
     "package:local": "bun run build && bun scripts/pack.ts",
     "typecheck": "tsc --noEmit",

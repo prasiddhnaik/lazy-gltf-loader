@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is deferring a mesh worth it? · lazy-gltf-loader</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<main class="article">
+<header><strong>lazy-gltf-loader / v2</strong><a href="./">Try the demo ↗</a></header>
+<h1>Is deferring a mesh worth it?</h1>
+<p>A camera viewer can show the body before anyone asks for a detailed part. Downloading both up front makes everyone wait for a feature some visitors may never use.</p>
+<h2>Measure both waits</h2>
+<p>An early vehicle test showed a 51.4% cold-start regression. Two controlled viewer comparisons failed to reproduce it. The follow-up compared stock Three.js, lazy loading and manually split files, checking rendered output as well as timing.</p>
+<p>The loader keeps the scene hierarchy and postpones requests for selected branches. To test the trade-off, the study measured the first frame and then activated the missing part. The figures below use 20 trials per row with a cold HTTP cache, 100 Mbps and 25 ms latency.</p>
+<h2>Three results</h2>
+<ol>
+<li><strong>Large independent files helped most.</strong> The antique camera deferred 8,411,655 bytes. Median first frame fell from 1,553.5 to 869.4 ms. The toy car went from 552.6 to 483.2 ms.</li>
+<li><strong>Opening everything cost more.</strong> Comparing combined waits within each round, lazy loading added a median 67.3 ms for the camera and 28.3 ms for the car.</li>
+<li><strong>A manual split could win.</strong> The split car appeared in 430.3 ms. Its detail took 168.3 ms to load, compared with 133.5 ms for lazy loading. Camera startup was close for both approaches.</li>
+</ol>
+<h2>Limits</h2>
+<p>The two smallest assets showed no clear first-frame gain. Shared dependencies can still download with the first visible mesh. Check your file layout and measure how often people open the extra part. The loader requires external .gltf resources and does not accept GLB.</p>
+<footer><a href="results/stage-2.5/index.html">First-frame and activation measurements</a> · <a href="results/stage-4.5/index.html">Compressed rigs and lifecycle checks</a></footer>
+</main></html>
