@@ -2,9 +2,9 @@
 
 **Load glTF models and animations on demand in Three.js.** Show the first scene, fetch individual parts or clips when needed, and release them when they leave the scene.
 
-**v2 is experimental.** It uses a single shared copy of Three.js `0.187.0` and ships as a local ESM package. The original r129 loader is still available in [v1](#legacy-v1).
+**v2 is experimental.** It is tested with Three.js `0.187.0` (r187) and ships as an ESM package. The original r129 loader is still available in [v1](#legacy-v1).
 
-[Try the demo](#try-the-demo) · [Use it in your app](#use-it-in-your-app) · [API](#session-api) · [Validation](#validation)
+**[Open the live demo](https://prasiddhnaik.github.io/lazy-gltf-loader/)** · [Case study](https://prasiddhnaik.github.io/lazy-gltf-loader/case-study.html) · [Run the full dashboard](#try-the-demo) · [Use it in your app](#use-it-in-your-app) · [API](#session-api) · [Validation](#validation)
 
 ![Three stages of loading Fox. Open reads the rig, loadNode adds the textured fox, and loadClip supplies the Run animation.](docs/fox-loading.webp)
 
@@ -12,7 +12,7 @@ The diagram starts with the 24 joints that `open()` reads from `fox.gltf`. `load
 
 ## Try the demo
 
-With [Bun](https://bun.sh/) installed, run these commands in a terminal.
+The [live demo](https://prasiddhnaik.github.io/lazy-gltf-loader/) loads Fox in stages and counts the bytes that stay on the server. For the full benchmark dashboard, install [Bun](https://bun.sh/) and run these commands in a terminal.
 
 ```sh
 git clone https://github.com/prasiddhnaik/lazy-gltf-loader.git
@@ -33,12 +33,14 @@ Use **Recorded runs** for controlled cold and warm cache measurements. The live 
 
 ## Use it in your app
 
-From `v2/`, run `bun run package:local`. Copy the resulting archive from `v2/output/` into an ESM app, then install it there. Installing by package name alone gets the legacy API.
+Install the scoped v2 package. The unscoped `lazy-gltf-loader` on npm is the original r129 version.
 
 ```sh
-bun add ./lazy-gltf-loader-2.0.0-experimental.1.tgz three@0.187.0
+bun add @prasiddhnaik/lazy-gltf-loader@experimental three@0.187.0
 bun add --dev @types/three@0.187.0  # TypeScript apps
 ```
+
+Installing runs no scripts, and the package has no runtime dependencies besides `three`. Three.js r187 is the tested version. Older revisions are refused before any request. Newer revisions log one warning per page and are untested.
 
 ### Load an optional part
 
@@ -46,7 +48,7 @@ Copy the [vehicle fixture](v2/tests/fixtures/vehicle) to your app’s public `/v
 
 ```ts
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { createOpen } from 'lazy-gltf-loader'
+import { createOpen } from '@prasiddhnaik/lazy-gltf-loader'
 
 const open = createOpen(new GLTFLoader())
 const car = await open('/vehicle/vehicle.gltf', { exclude: ['Interior'] })
@@ -71,7 +73,7 @@ import { AnimationMixer } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
-import { createOpen } from 'lazy-gltf-loader'
+import { createOpen } from '@prasiddhnaik/lazy-gltf-loader'
 
 const basis = new KTX2Loader().setTranscoderPath('/basis/').detectSupport(renderer)
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(basis)
@@ -111,6 +113,8 @@ Use exact glTF node names in `exclude`. Pass `[]` to load every node immediately
 A loader can skip a file only if nothing in the initial scene needs it. If the car body and interior share one binary, opening the car still fetches that entire binary. Export optional meshes, textures and motion data into separate files to defer their transfer.
 
 v2 supports one scene in an external `.gltf` document. The lazy loader does not accept GLB or embedded binary buffers. Configure the matching decoders on your `GLTFLoader` for compressed assets. See the [migration guide](v2/migration.html) for setup, cleanup and unsupported cases.
+
+Like stock `GLTFLoader`, the loader fetches the resource URIs written in the model, using your loader's `requestHeader` and `withCredentials` settings. Don't set auth headers or credentials on a loader that opens models you don't trust.
 
 ## Validation
 
