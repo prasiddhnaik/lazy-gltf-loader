@@ -16,7 +16,7 @@ const bundle = await Bun.build({
 })
 if (!bundle.success) throw new AggregateError(bundle.logs)
 await Promise.all([
-  copy('site/index.html', 'index.html'), copy('site/case-study.html', 'case-study.html'),
+  copy('site/index.html', 'index.html'), copy('site/case-study.html', 'case-study.html'), copy('migration.html'),
   copy('output/characters/fox', 'fox'),
   copy('tests/fixtures/vehicle', 'vehicle'),
   ...['js', 'wasm'].map(ext => copy('node_modules/three/examples/jsm/libs/basis/basis_transcoder.' + ext, 'basis/basis_transcoder.' + ext)),
