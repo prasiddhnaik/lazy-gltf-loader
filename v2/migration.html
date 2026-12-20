@@ -248,11 +248,12 @@ r187 can keep the previous geometry’s vertex attributes in the renderer’s cu
 endurance check, calling <code>renderer.resetState()</code> between frames made that final buffer collectible.
 Only the application should reset a shared renderer, after all render passes have finished. The loader
 does not own the WebGL context. This check measures JavaScript reachability, not physical GPU bytes.</p>
+<p>Like stock <code>GLTFLoader</code>, the loader fetches the buffer and image URLs written in the model, on any origin, using your loader’s <code>requestHeader</code> and <code>withCredentials</code> settings. Don’t set auth headers or credentials on a loader that opens models you don’t trust.</p>
+
 <h2 id="unsupported">Unsupported</h2>
 <p>These cases raise <code>UNSUPPORTED</code> when encountered.</p>
 <ul>
 <li>Three.js revisions below r187, or a GLTFLoader built against a different copy, even at r187. Before the first request, <code>open()</code> checks the revision and the loader’s base class and rejects with <code>UNSUPPORTED</code> for older revisions or a different copy. Newer revisions proceed with one warning. Configure the app and loader to share one instance of Three.js <code>0.187.0</code>.</li>
-<li>Buffer or image URLs on origins outside the model and the resource path configured by your app.</li>
 <li>GLB files and embedded buffers. A required Meshopt placeholder can omit its URI when every view has an external compressed source. Export a <code>.gltf</code> file with separate files.</li>
 <li>Files with no scene or more than one scene.</li>
 <li>An excluded node inside another excluded node, or the first child of a node that has a <code>pivot</code> in its extras.</li>
