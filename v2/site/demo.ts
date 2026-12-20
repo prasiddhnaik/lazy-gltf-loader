@@ -17,7 +17,17 @@ function updateCounter() {
   select('#received').textContent = [...transfers.values()].reduce((sum, bytes) => sum + bytes, 0).toLocaleString('en-US')
   select('#pending').textContent = deferred.toLocaleString('en-US')
   select<HTMLProgressElement>('progress').value = 1 - deferred / total
-  select('#waiting').textContent = remaining.map(([name]) => name).join(' · ')
+  select('#files').replaceChildren(...files.map(([name, bytes]) => {
+    const item = document.createElement('li')
+    item.dataset.state = transfers.has(name) ? 'fetched' : 'waiting'
+    const size = (bytes / 1024).toFixed(bytes < 10240 ? 1 : 0) + ' KB'
+    for (const [className, text] of [['name', name], ['size', size], ['state', transfers.has(name) ? 'fetched' : 'on server']]) {
+      const cell = item.appendChild(document.createElement('span'))
+      cell.className = className
+      cell.textContent = text
+    }
+    return item
+  }))
 }
 const observer = new PerformanceObserver(list => {
   for (const entry of list.getEntries() as PerformanceResourceTiming[]) {
@@ -28,6 +38,16 @@ const observer = new PerformanceObserver(list => {
 })
 observer.observe({ type: 'resource', buffered: true })
 updateCounter()
+
+button('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(select('#install').textContent!)
+    button('copy').textContent = 'Copied'
+  } catch {
+    button('copy').textContent = 'Select and copy'
+  }
+  setTimeout(() => { button('copy').textContent = 'Copy' }, 1600)
+}
 
 const originalFetch = window.fetch
 const slow = select<HTMLInputElement>('#slow')
@@ -41,7 +61,7 @@ const context = canvas.getContext('webgl2', { antialias: true, alpha: true })
 if (!context) {
   select('figcaption').textContent = 'This viewer requires WebGL 2.'
   status.textContent = 'The measurements and case study are still available below.'
-  document.querySelectorAll('button, input').forEach(control => control.setAttribute('disabled', ''))
+  document.querySelectorAll('aside button, .tabs button, input').forEach(control => control.setAttribute('disabled', ''))
   observer.disconnect()
   window.fetch = originalFetch
 } else {
@@ -58,6 +78,14 @@ function start(context: WebGL2RenderingContext) {
   light.position.set(3, 5, 4)
   scene.add(light, new T.HemisphereLight(0xffffff, 0xb5cabc, 2))
   const camera = new T.PerspectiveCamera(35)
+  const floor = (size: number) => {
+    const grid = new T.GridHelper(size, 16, 0x3c5a4c, 0x23342c)
+    scene.add(grid)
+    return grid
+  }
+  const foxFloor = floor(420)
+  const vehicleFloor = floor(8)
+  vehicleFloor.visible = false
   let fox: AnimationSession | undefined
   let vehicle: AnimationSession | undefined
   let rig: T.SkeletonHelper | undefined
@@ -107,6 +135,8 @@ function start(context: WebGL2RenderingContext) {
     if (vehicle) vehicle.scene.visible = !showingFox
     select('figcaption').hidden = !showingFox || !!fox
     if (rig) rig.visible = showingFox
+    foxFloor.visible = showingFox
+    vehicleFloor.visible = !showingFox
     layout()
   }
 
@@ -130,12 +160,14 @@ function start(context: WebGL2RenderingContext) {
     if (disposed) { fox.dispose(); return '' }
     rig = new T.SkeletonHelper(fox.scene)
     scene.add(fox.scene, rig)
+    button('open').classList.add('done')
     button('mesh').disabled = false
     return '24 joints ready. Mesh and clips deferred.'
   })
   button('mesh').onclick = () => act(button('mesh'), async () => {
     await fox!.loadNode('fox')
     if (rig) { scene.remove(rig); rig.dispose(); rig = undefined }
+    button('mesh').classList.add('done')
     button('run').disabled = false
     return 'Mesh ready. All three clips deferred.'
   })
@@ -149,11 +181,14 @@ function start(context: WebGL2RenderingContext) {
     playing = !playing
     previous = 0
     button('run').disabled = false
-    button('run').textContent = playing ? 'Pause' : 'Play Run'
+    const label = playing ? 'Pause' : 'Play Run'
+    button('run').setAttribute('aria-label', label)
+    select('#run .t').textContent = label
     return playing ? 'Running. Walk and Survey stay deferred.' : 'Paused'
   })
   button('interior').onclick = () => act(button('interior'), async () => {
     await vehicle!.loadNode('Interior')
+    button('interior').classList.add('done')
     return 'Interior and seat loaded.'
   })
   let foxStatus = status.textContent
@@ -163,7 +198,7 @@ function start(context: WebGL2RenderingContext) {
     button('fox').setAttribute('aria-pressed', String(isFox))
     button('vehicle').setAttribute('aria-pressed', String(!isFox))
     select('#steps').hidden = select('#counter').hidden = !isFox
-    button('interior').hidden = isFox
+    select('#vehicle-steps').hidden = isFox
     refresh()
   }
   button('vehicle').onclick = () => {
@@ -175,8 +210,10 @@ function start(context: WebGL2RenderingContext) {
         vehicle = await open('./vehicle/vehicle.gltf', { exclude: ['Interior'] })
         if (disposed) { vehicle.dispose(); return '' }
         scene.add(vehicle.scene)
+        vehicleFloor.position.y = new T.Box3().setFromObject(vehicle.scene).min.y
       }
       button('interior').disabled = !!vehicle.scene.getObjectByName('Interior')
+      button('interior').classList.toggle('done', button('interior').disabled)
       return button('interior').disabled ? 'Interior and seat loaded.' : 'Body ready. Interior deferred.'
     })
   }

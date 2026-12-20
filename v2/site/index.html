@@ -3,40 +3,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; worker-src blob:; img-src 'self' blob: data:; connect-src 'self' blob: data:">
-<title>Load a fox in stages · lazy-gltf-loader</title>
+<meta name="description" content="Lazy-load parts of a glTF scene in Three.js. Open the scene graph first, then fetch meshes and animation clips only when they are needed.">
+<title>lazy-gltf-loader · load glTF scenes in stages</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:,">
 <script type="module" src="demo.js"></script>
+<header class="bar">
+  <a class="brand" href="./">lazy-gltf-loader <span class="pill">v2 experimental</span></a>
+  <nav aria-label="Site">
+    <a href="case-study.html">Case study</a>
+    <a href="https://github.com/prasiddhnaik/lazy-gltf-loader">GitHub</a>
+    <a href="https://www.npmjs.com/package/@prasiddhnaik/lazy-gltf-loader">npm</a>
+  </nav>
+</header>
 <main>
-<header><strong>lazy-gltf-loader / v2</strong><a href="case-study.html">Case study ↗</a></header>
-<h1>Load a model in stages</h1>
-<p>Ask for one part at a time. Watch which files stay on the server.</p>
-<nav aria-label="Model"><button id="fox" aria-pressed="true">Fox</button><button id="vehicle" aria-pressed="false">Vehicle</button></nav>
-<section>
-<figure><canvas aria-label="3D model"></canvas><figcaption>Open the fox to see its 24-joint rig.</figcaption></figure>
-<aside>
-<div id="steps"><button id="open">Open</button><button id="mesh" disabled>Load mesh</button><button id="run" disabled>Play Run</button></div>
-<button hidden id="interior">Show interior</button>
-<p role="status">Ready to open</p>
-<div id="counter">
-<div class="numbers"><span><b id="received">0</b>Bytes fetched</span><span><b id="pending"></b>Bytes deferred</span></div>
-<progress aria-label="Fox files fetched"></progress>
-<strong>Waiting on server</strong>
-<div id="waiting"></div>
-<small>Fox files only. Transfers include headers when available. Cached files use encoded size. Deferred bytes use original file sizes.</small>
-</div>
-<label><input id="slow" type="checkbox"> Simulate slow network (+600 ms per fetch)</label>
-</aside>
+<section class="hero">
+  <h1>Download the parts of a model people actually look at.</h1>
+  <p class="lede">A thin layer over Three.js <code>GLTFLoader</code>. Open the scene graph first, then fetch meshes and animation clips one at a time, when your app asks for them.</p>
+  <div class="install">
+    <code id="install">bun add @prasiddhnaik/lazy-gltf-loader@experimental three@0.187.0</code>
+    <button id="copy" type="button" aria-label="Copy install command">Copy</button>
+  </div>
 </section>
-<h2>When it helps</h2>
-<p>Median first frame at 100 Mbps with a cold cache. The last column shows the extra combined wait if you open the optional part.</p>
-<table>
-<thead><tr><th>Model</th><th>Stock</th><th>Lazy</th><th>Extra wait</th></tr></thead>
-<tbody><tr><th>Antique camera</th><td>1,553.5 ms</td><td>869.4 ms</td><td>+67.3 ms</td></tr>
-<tr><th>Toy car</th><td>552.6 ms</td><td>483.2 ms</td><td>+28.3 ms</td></tr></tbody>
-</table>
-<h2>When it doesn’t</h2>
-<p>Small assets showed no clear gain. Manually split GLBs matched or beat lazy loading in several cases. This loader supports external .gltf files only. It cannot open GLB files.</p>
+
+<section class="demo" aria-labelledby="demo-title">
+  <div class="demo-head">
+    <h2 id="demo-title">Try it: ask for one part at a time</h2>
+    <div class="tabs" role="group" aria-label="Model"><button id="fox" aria-pressed="true">Fox</button><button id="vehicle" aria-pressed="false">Vehicle</button></div>
+  </div>
+  <div class="panel">
+    <figure class="stage"><canvas aria-label="3D model"></canvas><figcaption>Nothing downloaded yet.<br><span>Press <b>Open</b> to fetch only the skeleton.</span></figcaption></figure>
+    <aside>
+      <ol id="steps">
+        <li><button id="open" aria-label="Open"><span class="n">1</span><span class="t">Open</span><code>open('fox.gltf', { exclude: ['fox'] })</code></button></li>
+        <li><button id="mesh" aria-label="Load mesh" disabled><span class="n">2</span><span class="t">Load mesh</span><code>fox.loadNode('fox')</code></button></li>
+        <li><button id="run" aria-label="Play Run" disabled><span class="n">3</span><span class="t">Play Run</span><code>fox.loadClip('Run')</code></button></li>
+      </ol>
+      <div id="vehicle-steps" hidden>
+        <ol><li><button id="interior" aria-label="Show interior"><span class="n">1</span><span class="t">Show interior</span><code>car.loadNode('Interior')</code></button></li></ol>
+        <p class="hint">The body opens with <code>exclude: ['Interior']</code>. The seat's buffer and its texture stay on the server until you press the button, then attach in place in the same scene graph.</p>
+      </div>
+      <p role="status">Ready to open</p>
+      <div id="counter">
+        <div class="numbers">
+          <div><b id="received">0</b><span>bytes fetched</span></div>
+          <div><b id="pending"></b><span>bytes still on the server</span></div>
+        </div>
+        <progress aria-label="Fox files fetched"></progress>
+        <ul id="files" aria-label="Fox files"></ul>
+      </div>
+      <label class="slow"><input id="slow" type="checkbox"> Simulate slow network (+600 ms per fetch)</label>
+    </aside>
+  </div>
+  <p class="note">Counts come from the browser's own resource timings for the fox files. Walk and Survey are never requested.</p>
+</section>
+
+<section aria-labelledby="results-title">
+  <h2 id="results-title">Measured, not promised</h2>
+  <p>Median time to first frame, 20 cold-cache trials per model at 100 Mbps and 25 ms latency.</p>
+  <div class="tiles">
+    <article class="tile">
+      <h3>Antique camera</h3>
+      <p class="big">44% <span>faster first frame</span></p>
+      <div class="bars camera">
+        <div class="row"><span>Stock</span><i class="stock"></i><span>1,553.5 ms</span></div>
+        <div class="row"><span>Lazy</span><i class="lazy"></i><span>869.4 ms</span></div>
+      </div>
+      <p class="cost">Opening the deferred part later costs +67.3 ms in total.</p>
+    </article>
+    <article class="tile">
+      <h3>Toy car</h3>
+      <p class="big">13% <span>faster first frame</span></p>
+      <div class="bars car">
+        <div class="row"><span>Stock</span><i class="stock"></i><span>552.6 ms</span></div>
+        <div class="row"><span>Lazy</span><i class="lazy"></i><span>483.2 ms</span></div>
+      </div>
+      <p class="cost">Opening the deferred part later costs +28.3 ms in total.</p>
+    </article>
+  </div>
+  <p class="legend">Bars share one scale. <span><i class="stock"></i> Stock GLTFLoader</span> <span><i class="lazy"></i> lazy-gltf-loader</span></p>
+</section>
+
+<section class="limits" aria-labelledby="limits-title">
+  <h2 id="limits-title">When not to use it</h2>
+  <ul>
+    <li><strong>Small models.</strong> The two smallest test assets showed no clear gain.</li>
+    <li><strong>GLB files.</strong> It needs a <code>.gltf</code> with external buffers and textures.</li>
+    <li><strong>You can split files yourself.</strong> Hand-split models matched or beat it in several cases.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="use-title">
+  <h2 id="use-title">Use it in your app</h2>
+<pre><code>import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { createOpen } from '@prasiddhnaik/lazy-gltf-loader'
+
+const open = createOpen(new GLTFLoader())
+const car = await open('/vehicle/vehicle.gltf', { exclude: ['Interior'] })
+scene.add(car.scene)
+
+// Later, when someone opens the door:
+await car.loadNode('Interior')</code></pre>
+  <p>The full API, the migration guide and the validation reports are in the <a href="https://github.com/prasiddhnaik/lazy-gltf-loader#readme">README</a>.</p>
+</section>
+</main>
 <footer>
-The illustration and animation use <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Fox">Fox</a> by <a href="https://opengameart.org/content/fox-and-shiba">PixelMannen</a>, <a href="https://sketchfab.com/3d-models/low-poly-fox-by-pixelmannen-animated-371dea88d7e04a76af5763f2a36866bc">tomkranis</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Models/pull/150#issuecomment-406300118">Asobo Studio and scurest</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We split and compressed the model, rendered the poses and running animation, and added the joint diagram.
-</footer></main></html>
+  <p><a href="https://github.com/prasiddhnaik/lazy-gltf-loader">Source on GitHub</a> · MIT licence · Built on <a href="https://github.com/deepkolos/lazy-gltf-loader">deepkolos/lazy-gltf-loader</a></p>
+  <p class="credit">Fox model by <a href="https://opengameart.org/content/fox-and-shiba">PixelMannen</a>, <a href="https://sketchfab.com/3d-models/low-poly-fox-by-pixelmannen-animated-371dea88d7e04a76af5763f2a36866bc">tomkranis</a>, <a href="https://github.com/KhronosGroup/glTF-Sample-Models/pull/150#issuecomment-406300118">Asobo Studio and scurest</a>, from the <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Fox">Khronos samples</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We split and compressed it.</p>
+</footer>
+</html>

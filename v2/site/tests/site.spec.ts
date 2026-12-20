@@ -17,6 +17,7 @@ for (const [name, width, height] of [['phone', 375, 812], ['desktop', 1280, 900]
     const screenshot = (suffix = '') => page.screenshot({ path: `output/site-${name}${suffix}.png`, fullPage: true })
     await expect(control('Load mesh')).toBeDisabled()
     await expect(control('Play Run')).toBeDisabled()
+    await screenshot('-start')
     for (const [step, file] of [['Open', 'fox.gltf'], ['Load mesh', 'mesh.bin'], ['Play Run', 'run.bin']]) {
       expect(requests.some(url => url.endsWith(file))).toBe(false)
       const before = await counter('#received')
@@ -33,7 +34,7 @@ for (const [name, width, height] of [['phone', 375, 812], ['desktop', 1280, 900]
     }
     await expect(control('Pause')).toBeVisible()
     await expect(page.locator('#pending')).toHaveText('23,088')
-    await expect(page.locator('#waiting')).toHaveText('survey.bin · walk.bin')
+    await expect(page.locator('#files li[data-state=waiting] .name')).toHaveText(['survey.bin', 'walk.bin'])
     await screenshot()
     await control('Pause').click()
     await control('Vehicle').click()
