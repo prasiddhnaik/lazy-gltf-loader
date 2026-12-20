@@ -33,10 +33,10 @@ Use **Recorded runs** for controlled cold and warm cache measurements. The live 
 
 ## Use it in your app
 
-Install the scoped v2 package. The unscoped `lazy-gltf-loader` on npm is the original r129 version.
+v2 is not on npm. Install it from the [GitHub release](https://github.com/prasiddhnaik/lazy-gltf-loader/releases). The unscoped `lazy-gltf-loader` on npm is the original r129 version.
 
 ```sh
-bun add @prasiddhnaik/lazy-gltf-loader@experimental three@0.187.0
+bun add three@0.187.0 https://github.com/prasiddhnaik/lazy-gltf-loader/releases/download/v2.0.0-experimental.2/prasiddhnaik-lazy-gltf-loader-2.0.0-experimental.2.tgz
 bun add --dev @types/three@0.187.0  # TypeScript apps
 ```
 

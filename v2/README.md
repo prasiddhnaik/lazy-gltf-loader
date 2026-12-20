@@ -7,10 +7,10 @@ Load the parts of a glTF scene people actually look at. A thin layer over Three.
 > **Experimental.** Tested with Three.js r187. Older revisions are refused; newer ones log one warning and are untested.
 
 ```sh
-bun add @prasiddhnaik/lazy-gltf-loader@experimental three@0.187.0
+bun add three@0.187.0 https://github.com/prasiddhnaik/lazy-gltf-loader/releases/download/v2.0.0-experimental.2/prasiddhnaik-lazy-gltf-loader-2.0.0-experimental.2.tgz
 ```
 
-Installing runs no scripts, and `three` is the only dependency (a peer). TypeScript apps also need `@types/three@0.187.0`.
+It installs from the [GitHub release](https://github.com/prasiddhnaik/lazy-gltf-loader/releases), not npm, and works the same with npm or pnpm. Installing runs no scripts, and `three` is the only dependency (a peer). TypeScript apps also need `@types/three@0.187.0`.
 
 ## Use it
 
